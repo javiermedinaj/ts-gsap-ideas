@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Cinematic Reels | Film Production Experience - MOTVN Studio</title>
+    <meta name="description" content="Immersive cinematic experience showcasing short film production. Video-driven storytelling with scroll-based reveals and theatrical transitions.">
+    <meta name="keywords" content="cinema, film production, short films, video, cinematography, GSAP, scroll animation, theatrical">
+    <meta name="author" content="MOTVN Studio">
+    <meta property="og:title" content="Cinematic Reels | MOTVN Studio">
+    <meta property="og:description" content="Immersive cinematic experience showcasing short film production">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1200&h=630&fit=crop">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://motvn.studio/project7">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-bg: #0a0a0a;
+            --color-bg-secondary: #111111;
+            --color-text: #f5f5f3;
+            --color-text-muted: #7a7a7a;
+            --color-accent: #e8d5b5;
+            --color-border: rgba(245, 245, 243, 0.06);
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-bg);
+            color: var(--color-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img, video {
+            display: block;
+            max-width: 100%;
+        }
+
+        /* Film Grain Overlay */
+        .film-grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Curtain Opening Effect */
+        .curtain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            display: flex;
+            pointer-events: none;
+        }
+
+        .curtain-left, .curtain-right {
+            width: 50%;
+            height: 100%;
+            background: var(--color-bg);
+            position: relative;
+        }
+
+        .curtain-left::after, .curtain-right::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 50px;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(0,0,0,0.5));
+        }
+
+        .curtain-left::after {
+            right: 0;
+        }
+
+        .curtain-right::after {
+            left: 0;
+            background: linear-gradient(to left, transparent, rgba(0,0,0,0.5));
+        }
+
+        .curtain-logo {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10000;
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            opacity: 0;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 25px 50px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 50px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--color-text);
+            transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Back Button */
+        .back-home {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 30px;
+            background: var(--color-text);
+            color: var(--color-bg);
+            font-family: var(--font-display);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 100px;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .back-home.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-home:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-home svg {
+            width: 18px;
+            height: 18px;
+            transform: rotate(180deg);
+        }
+
+        /* Hero Video Section */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-video::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                rgba(10, 10, 10, 0.3) 0%,
+                rgba(10, 10, 10, 0.1) 50%,
+                rgba(10, 10, 10, 0.8) 100%
+            );
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 1100px;
+            padding: 0 40px;
+        }
+
+        .hero-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            color: var(--color-accent);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 10vw, 9rem);
+            font-weight: 800;
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+            margin-bottom: 40px;
+        }
+
+        .hero-title .line {
+            display: block;
+            overflow: hidden;
+        }
+
+        .hero-title .line span {
+            display: inline-block;
+            transform: translateY(100%);
+        }
+
+        .hero-subtitle {
+            max-width: 650px;
+            margin: 0 auto;
+            font-size: 1.125rem;
+            color: var(--color-text-muted);
+            line-height: 1.9;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            opacity: 0;
+        }
+
+        .hero-scroll span {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--color-text-muted);
+        }
+
+        .hero-scroll-icon {
+            width: 24px;
+            height: 40px;
+            border: 1px solid var(--color-text-muted);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .hero-scroll-icon::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 8px;
+            background: var(--color-accent);
+            border-radius: 2px;
+            animation: scrollBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+            50% { transform: translateX(-50%) translateY(12px); opacity: 0.3; }
+        }
+
+        /* Showreel Section */
+        .showreel {
+            padding: 200px 50px;
+            position: relative;
+        }
+
+        .showreel-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .showreel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 80px;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .showreel-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-text-muted);
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .showreel-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .showreel-description {
+            max-width: 400px;
+            font-size: 1rem;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        /* Video Player */
+        .video-player {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 21/9;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--color-bg-secondary);
+            opacity: 0;
+            transform: translateY(60px);
+        }
+
+        .video-player video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-player-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(10, 10, 10, 0.4);
+            cursor: pointer;
+            transition: background 0.4s ease;
+        }
+
+        .video-player:hover .video-player-overlay {
+            background: rgba(10, 10, 10, 0.2);
+        }
+
+        .play-button {
+            width: 100px;
+            height: 100px;
+            border: 2px solid var(--color-text);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        .play-button svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--color-text);
+            margin-left: 5px;
+        }
+
+        .video-player:hover .play-button {
+            transform: scale(1.1);
+            background: var(--color-text);
+        }
+
+        .video-player:hover .play-button svg {
+            fill: var(--color-bg);
+        }
+
+        /* Films Grid */
+        .films {
+            padding: 150px 50px;
+            background: var(--color-bg-secondary);
+        }
+
+        .films-container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .films-header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .films-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-text-muted);
+            margin-bottom: 20px;
+        }
+
+        .films-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .films-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .film-card {
+            position: relative;
+            aspect-ratio: 16/10;
+            border-radius: 12px;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(50px);
+            cursor: pointer;
+        }
+
+        .film-card:nth-child(1) {
+            grid-column: span 2;
+            aspect-ratio: 21/10;
+        }
+
+        .film-card video,
+        .film-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .film-card:hover video,
+        .film-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .film-card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.9), transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .film-card:hover .film-card-overlay {
+            opacity: 1;
+        }
+
+        .film-card-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-accent);
+            margin-bottom: 10px;
+        }
+
+        .film-card-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .film-card-duration {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 200px 50px;
+        }
+
+        .services-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .services-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-text-muted);
+            margin-bottom: 20px;
+        }
+
+        .services-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .service-card {
+            padding: 50px;
+            background: var(--color-bg-secondary);
+            border-radius: 16px;
+            border: 1px solid var(--color-border);
+            opacity: 0;
+            transform: translateY(40px);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--color-accent) 0%, #bfa77d 100%);
+            border-radius: 16px;
+        }
+
+        .service-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: var(--color-bg);
+        }
+
+        .service-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .service-text {
+            font-size: 0.9375rem;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            padding: 200px 50px;
+            background: var(--color-bg-secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .quote-bg video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.15;
+        }
+
+        .quote-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-marks {
+            font-family: var(--font-display);
+            font-size: 8rem;
+            line-height: 1;
+            color: var(--color-accent);
+            opacity: 0.3;
+            margin-bottom: -40px;
+        }
+
+        .quote-text {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 600;
+            line-height: 1.4;
+            letter-spacing: -0.02em;
+            margin-bottom: 50px;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .quote-text span {
+            color: var(--color-accent);
+        }
+
+        .quote-author {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            opacity: 0;
+        }
+
+        /* Process Section */
+        .process {
+            padding: 200px 50px;
+        }
+
+        .process-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .process-header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .process-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-text-muted);
+            margin-bottom: 20px;
+        }
+
+        .process-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .process-timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--color-border);
+        }
+
+        .process-step {
+            flex: 1;
+            text-align: center;
+            padding: 0 30px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .process-step-number {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            position: relative;
+            z-index: 1;
+            transition: all 0.4s ease;
+        }
+
+        .process-step:hover .process-step-number {
+            background: var(--color-accent);
+            color: var(--color-bg);
+            border-color: var(--color-accent);
+        }
+
+        .process-step-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .process-step-text {
+            font-size: 0.9375rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 200px 50px;
+            background: var(--color-bg-secondary);
+            text-align: center;
+        }
+
+        .cta-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .cta-title span {
+            color: var(--color-accent);
+        }
+
+        .cta-text {
+            font-size: 1.125rem;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+            margin-bottom: 50px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 22px 55px;
+            background: var(--color-text);
+            color: var(--color-bg);
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-radius: 100px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(232, 213, 181, 0.15);
+        }
+
+        .cta-button svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 80px 50px 50px;
+            background: var(--color-bg);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-brand {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: 50px;
+        }
+
+        .footer-nav a {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav a:hover {
+            color: var(--color-text);
+        }
+
+        .footer-copyright {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .films-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .film-card:nth-child(1) {
+                grid-column: span 2;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-timeline {
+                flex-direction: column;
+                gap: 60px;
+            }
+
+            .process-timeline::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 20px 25px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .showreel,
+            .films,
+            .services,
+            .quote-section,
+            .process,
+            .cta {
+                padding: 100px 25px;
+            }
+
+            .films-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .film-card:nth-child(1) {
+                grid-column: span 1;
+                aspect-ratio: 16/10;
+            }
+
+            .footer {
+                padding: 50px 25px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 25px;
+            }
+
+            .back-home {
+                left: 50%;
+                transform: translateX(-50%) translateY(20px);
+            }
+
+            .back-home.visible {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            .curtain-logo {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Film Grain -->
+    <div class="film-grain"></div>
+
+    <!-- Curtain Opening -->
+    <div class="curtain" id="curtain">
+        <div class="curtain-left"></div>
+        <div class="curtain-right"></div>
+    </div>
+    <div class="curtain-logo" id="curtainLogo">REELS</div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="../index.html" class="logo">MOTVN</a>
+        <ul class="nav-links">
+            <li><a href="#showreel">Showreel</a></li>
+            <li><a href="#films">Films</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="../index.html">All Projects</a></li>
+        </ul>
+    </nav>
+
+    <!-- Back to Home Button -->
+    <a href="../index.html" class="back-home" id="backHome">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+        Back to Projects
+    </a>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-video">
+            <video autoplay muted loop playsinline>
+                <source src="https://videos.pexels.com/video-files/3571264/3571264-uhd_2560_1440_30fps.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="hero-content">
+            <p class="hero-label">Project 07 - Cinematic Experience</p>
+            <h1 class="hero-title">
+                <span class="line"><span>Cinematic</span></span>
+                <span class="line"><span>Reels</span></span>
+            </h1>
+            <p class="hero-subtitle">We craft short films that captivate audiences and tell unforgettable stories. Every frame is composed with intention, every moment designed to resonate.</p>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="hero-scroll-icon"></div>
+        </div>
+    </section>
+
+    <!-- Showreel Section -->
+    <section class="showreel" id="showreel">
+        <div class="showreel-container">
+            <div class="showreel-header">
+                <div>
+                    <p class="showreel-label">Featured Work</p>
+                    <h2 class="showreel-title">Our Showreel</h2>
+                </div>
+                <p class="showreel-description">A curated collection of our finest cinematic moments, showcasing the range and depth of our visual storytelling.</p>
+            </div>
+            <div class="video-player">
+                <video muted loop playsinline poster="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1920&h=800&fit=crop&q=80">
+                    <source src="https://videos.pexels.com/video-files/5752729/5752729-uhd_2560_1440_30fps.mp4" type="video/mp4">
+                </video>
+                <div class="video-player-overlay">
+                    <div class="play-button">
+                        <svg viewBox="0 0 24 24">
+                            <polygon points="5,3 19,12 5,21"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Films Grid -->
+    <section class="films" id="films">
+        <div class="films-container">
+            <div class="films-header">
+                <p class="films-label">Selected Works</p>
+                <h2 class="films-title">Recent Films</h2>
+            </div>
+            <div class="films-grid">
+                <article class="film-card">
+                    <video autoplay muted loop playsinline>
+                        <source src="https://videos.pexels.com/video-files/35154911/14892741_1920_1080_25fps.mp4" type="video/mp4">
+                    </video>
+                    <div class="film-card-overlay">
+                        <span class="film-card-category">Documentary</span>
+                        <h3 class="film-card-title">Urban Rhythms</h3>
+                        <span class="film-card-duration">12:34</span>
+                    </div>
+                </article>
+                <article class="film-card">
+                    <video autoplay muted loop playsinline>
+                        <source src="https://videos.pexels.com/video-files/6394054/6394054-uhd_2560_1440_25fps.mp4" type="video/mp4">
+                    </video>
+                    <div class="film-card-overlay">
+                        <span class="film-card-category">Fashion</span>
+                        <h3 class="film-card-title">Noir Collection</h3>
+                        <span class="film-card-duration">3:45</span>
+                    </div>
+                </article>
+                <article class="film-card">
+                    <video autoplay muted loop playsinline>
+                        <source src="https://videos.pexels.com/video-files/5547070/5547070-uhd_2560_1440_25fps.mp4" type="video/mp4">
+                    </video>
+                    <div class="film-card-overlay">
+                        <span class="film-card-category">Commercial</span>
+                        <h3 class="film-card-title">Dawn Brewing</h3>
+                        <span class="film-card-duration">1:30</span>
+                    </div>
+                </article>
+                <article class="film-card">
+                    <video autoplay muted loop playsinline>
+                        <source src="https://videos.pexels.com/video-files/3209828/3209828-uhd_2560_1440_25fps.mp4" type="video/mp4">
+                    </video>
+                    <div class="film-card-overlay">
+                        <span class="film-card-category">Music Video</span>
+                        <h3 class="film-card-title">Echoes</h3>
+                        <span class="film-card-duration">4:12</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="services-container">
+            <div class="services-header">
+                <p class="services-label">What We Do</p>
+                <h2 class="services-title">Our Expertise</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M23 7l-7 5 7 5V7z"/>
+                            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Direction</h3>
+                    <p class="service-text">Visionary direction that brings stories to life. We craft narratives that resonate emotionally and visually captivate audiences.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <circle cx="12" cy="12" r="4"/>
+                            <line x1="21.17" y1="8" x2="12" y2="8"/>
+                            <line x1="3.95" y1="6.06" x2="8.54" y2="14"/>
+                            <line x1="10.88" y1="21.94" x2="15.46" y2="14"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Cinematography</h3>
+                    <p class="service-text">Every frame is a composition. Our cinematographers capture light, movement, and emotion with technical precision and artistic vision.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Sound Design</h3>
+                    <p class="service-text">Immersive audio landscapes that enhance the visual story. From dialogue to score, every sound is crafted with intention.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="quote-section">
+        <div class="quote-bg">
+            <video autoplay muted loop playsinline>
+                <source src="https://videos.pexels.com/video-files/4763824/4763824-uhd_2560_1440_24fps.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="quote-container">
+            <div class="quote-marks">"</div>
+            <p class="quote-text">Cinema is a matter of what's in the frame and what's <span>out of it</span>.</p>
+            <p class="quote-author">Martin Scorsese</p>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="process-container">
+            <div class="process-header">
+                <p class="process-label">How We Work</p>
+                <h2 class="process-title">Our Process</h2>
+            </div>
+            <div class="process-timeline">
+                <div class="process-step">
+                    <div class="process-step-number">01</div>
+                    <h3 class="process-step-title">Concept</h3>
+                    <p class="process-step-text">We begin with your vision and transform it into a compelling narrative framework.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-step-number">02</div>
+                    <h3 class="process-step-title">Pre-Production</h3>
+                    <p class="process-step-text">Storyboards, location scouting, casting, and detailed planning for flawless execution.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-step-number">03</div>
+                    <h3 class="process-step-title">Production</h3>
+                    <p class="process-step-text">Capturing moments with precision equipment and experienced crews.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-step-number">04</div>
+                    <h3 class="process-step-title">Post-Production</h3>
+                    <p class="process-step-text">Editing, color grading, sound design, and visual effects that elevate the final piece.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-container">
+            <h2 class="cta-title">Ready to tell your <span>story</span>?</h2>
+            <p class="cta-text">Every great film begins with a conversation. Let's discuss your vision and create something extraordinary together.</p>
+            <a href="../index.html" class="cta-button">
+                Start a Project
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">MOTVN</div>
+            <nav class="footer-nav">
+                <a href="../project1/index.html">Parallax</a>
+                <a href="../project2/index.html">Horizontal</a>
+                <a href="../project3/index.html">Reveals</a>
+                <a href="../project4/index.html">Morphing</a>
+                <a href="../project5/index.html">Fixed</a>
+                <a href="../project6/index.html">Brands</a>
+                <a href="../project7/index.html">Cinema</a>
+            </nav>
+            <p class="footer-copyright">2024 MOTVN Studio</p>
+        </div>
+    </footer>
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1/bundled/lenis.min.js"></script>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script>
+        // Curtain Opening Animation
+        const curtainTl = gsap.timeline();
+        
+        curtainTl.to('#curtainLogo', {
+            opacity: 1,
+            duration: 0.8,
+            ease: 'power2.out'
+        })
+        .to('#curtainLogo', {
+            opacity: 0,
+            duration: 0.5,
+            delay: 0.8
+        })
+        .to('.curtain-left', {
+            xPercent: -100,
+            duration: 1.5,
+            ease: 'power4.inOut'
+        }, '-=0.3')
+        .to('.curtain-right', {
+            xPercent: 100,
+            duration: 1.5,
+            ease: 'power4.inOut'
+        }, '<')
+        .to('#curtain', {
+            display: 'none'
+        })
+        .add(() => {
+            animateHero();
+        }, '-=0.5');
+
+        // Initialize Lenis
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            gestureOrientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Connect Lenis to GSAP
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Animations
+        function animateHero() {
+            const heroTl = gsap.timeline();
+            
+            heroTl.to('.hero-label', {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: 'power3.out'
+            })
+            .to('.hero-title .line span', {
+                y: 0,
+                duration: 1.2,
+                stagger: 0.15,
+                ease: 'power3.out'
+            }, '-=0.7')
+            .to('.hero-subtitle', {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: 'power3.out'
+            }, '-=0.6')
+            .to('.hero-scroll', {
+                opacity: 1,
+                duration: 0.8,
+                ease: 'power2.out'
+            }, '-=0.4');
+        }
+
+        // Hero Video Parallax
+        gsap.to('.hero-video video', {
+            yPercent: 30,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '.hero',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true
+            }
+        });
+
+        // Showreel Section
+        gsap.to('.showreel-label', {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '.showreel',
+                start: 'top 80%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        gsap.to('.showreel-title', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '.showreel',
+                start: 'top 75%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        gsap.to('.showreel-description', {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '.showreel',
+                start: 'top 70%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        gsap.to('.video-player', {
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '.video-player',
+                start: 'top 80%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        // Video Player interaction
+        const videoPlayer = document.querySelector('.video-player');
+        const mainVideo = videoPlayer.querySelector('video');
+        const overlay = videoPlayer.querySelector('.video-player-overlay');
+
+        overlay.addEventListener('click', () => {
+            if (mainVideo.paused) {
+                mainVideo.play();
+                overlay.style.opacity = '0';
+            } else {
+                mainVideo.pause();
+                overlay.style.opacity = '1';
+            }
+        });
+
+        mainVideo.addEventListener('ended', () => {
+            overlay.style.opacity = '1';
+        });
+
+        // Film Cards
+        gsap.utils.toArray('.film-card').forEach((card, i) => {
+            gsap.to(card, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: 'power3.out',
+                delay: i * 0.1,
+                scrollTrigger: {
+                    trigger: '.films-grid',
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+        // Service Cards
+        gsap.utils.toArray('.service-card').forEach((card, i) => {
+            gsap.to(card, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: 'power3.out',
+                delay: i * 0.15,
+                scrollTrigger: {
+                    trigger: '.services-grid',
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+        // Quote Section
+        gsap.to('.quote-text', {
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '.quote-section',
+                start: 'top 70%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        gsap.to('.quote-author', {
+            opacity: 1,
+            duration: 0.8,
+            ease: 'power2.out',
+            scrollTrigger: {
+                trigger: '.quote-section',
+                start: 'top 60%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        // Process Steps
+        gsap.utils.toArray('.process-step').forEach((step, i) => {
+            gsap.to(step, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: 'power3.out',
+                delay: i * 0.15,
+                scrollTrigger: {
+                    trigger: '.process-timeline',
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+        // CTA Section
+        gsap.to('.cta-title', {
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '.cta',
+                start: 'top 70%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        gsap.to('.cta-text', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '.cta',
+                start: 'top 60%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        gsap.to('.cta-button', {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '.cta',
+                start: 'top 50%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        // Back to Home Button
+        const backHome = document.getElementById('backHome');
+        
+        lenis.on('scroll', ({ scroll }) => {
+            if (scroll > 400) {
+                backHome.classList.add('visible');
+            } else {
+                backHome.classList.remove('visible');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    lenis.scrollTo(target, { duration: 1.5, offset: -50 });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

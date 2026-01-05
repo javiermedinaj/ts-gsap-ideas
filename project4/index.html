@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Morphing Forms | Organic Shape Animation - MOTVN Studio</title>
+    <meta name="description" content="Organic blob animations with custom cursor interactions. Glassmorphism layers create depth and visual interest throughout the experience.">
+    <meta name="keywords" content="morphing shapes, blob animation, GSAP, cursor effects, glassmorphism, organic animation">
+    <meta name="author" content="MOTVN Studio">
+    <meta property="og:title" content="Morphing Forms | MOTVN Studio">
+    <meta property="og:description" content="Organic blob animations with custom cursor interactions">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1634017839464-5c339bbe3c2d?w=1200&h=630&fit=crop">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://motvn.studio/project4">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-bg: #0c0c0c;
+            --color-bg-secondary: #141414;
+            --color-text: #f5f5f3;
+            --color-text-muted: #888888;
+            --color-accent: #c9a962;
+            --color-border: rgba(245, 245, 243, 0.08);
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-bg);
+            color: var(--color-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            cursor: none;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            cursor: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--color-text);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease, opacity 0.15s ease, background 0.3s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor.active {
+            transform: scale(2.5);
+            background: var(--color-text);
+        }
+
+        .cursor-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--color-text);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 25px 50px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 50px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--color-text);
+            transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Back Button */
+        .back-home {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 30px;
+            background: var(--color-text);
+            color: var(--color-bg);
+            font-family: var(--font-display);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 100px;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .back-home.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-home:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-home svg {
+            width: 18px;
+            height: 18px;
+            transform: rotate(180deg);
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Morphing Shapes */
+        .morphing-shape {
+            position: absolute;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            opacity: 0.4;
+            filter: blur(80px);
+        }
+
+        .shape-1 {
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, #3a3a3a 0%, #1a1a1a 100%);
+            top: -10%;
+            left: -5%;
+            animation: morph1 15s ease-in-out infinite;
+        }
+
+        .shape-2 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, var(--color-accent) 0%, #8b7355 100%);
+            bottom: -10%;
+            right: -5%;
+            animation: morph2 18s ease-in-out infinite;
+        }
+
+        .shape-3 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #4a4a4a 0%, #2a2a2a 100%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: morph3 12s ease-in-out infinite;
+        }
+
+        @keyframes morph1 {
+            0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            25% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+            50% { border-radius: 30% 70% 70% 30% / 70% 30% 30% 70%; }
+            75% { border-radius: 70% 30% 30% 70% / 30% 70% 70% 30%; }
+        }
+
+        @keyframes morph2 {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            33% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+            66% { border-radius: 70% 30% 50% 50% / 30% 50% 50% 70%; }
+        }
+
+        @keyframes morph3 {
+            0%, 100% { border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%; transform: translate(-50%, -50%) scale(1); }
+            50% { border-radius: 40% 60% 60% 40% / 60% 40% 60% 40%; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 1000px;
+            padding: 0 40px;
+        }
+
+        .hero-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--color-accent);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 800;
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            margin-bottom: 30px;
+        }
+
+        .hero-title .line {
+            display: block;
+            overflow: hidden;
+        }
+
+        .hero-title .line span {
+            display: inline-block;
+            transform: translateY(100%);
+        }
+
+        .hero-subtitle {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.125rem;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* Blob Section */
+        .blob-section {
+            min-height: 100vh;
+            padding: 150px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blob-container {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            height: 600px;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.6;
+            transition: transform 0.5s ease;
+        }
+
+        .blob-1 {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, var(--color-accent) 0%, #a08050 100%);
+            top: 0;
+            left: 10%;
+        }
+
+        .blob-2 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #4a4a4a 0%, #2a2a2a 100%);
+            bottom: 0;
+            right: 10%;
+        }
+
+        .blob-3 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #3a3a3a 0%, #1a1a1a 100%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Glass Cards */
+        .glass-section {
+            padding: 200px 50px;
+            position: relative;
+        }
+
+        .glass-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .glass-header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .glass-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-text-muted);
+            margin-bottom: 20px;
+        }
+
+        .glass-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .glass-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .glass-card {
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid var(--color-border);
+            opacity: 0;
+            transform: translateY(50px) scale(0.95);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px) scale(1);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--color-accent) 0%, #a08050 100%);
+            border-radius: 16px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .glass-card-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--color-bg);
+        }
+
+        .glass-card-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .glass-card-text {
+            font-size: 0.9375rem;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+        }
+
+        /* Interactive Section */
+        .interactive-section {
+            padding: 200px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .interactive-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201, 169, 98, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .interactive-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .interactive-title span {
+            color: var(--color-accent);
+        }
+
+        .interactive-text {
+            max-width: 600px;
+            margin: 0 auto 50px;
+            font-size: 1.125rem;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .interactive-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 50px;
+            background: var(--color-text);
+            color: var(--color-bg);
+            font-family: var(--font-display);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-radius: 100px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+
+        .interactive-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(201, 169, 98, 0.2);
+        }
+
+        .interactive-cta svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 80px 50px 50px;
+            background: var(--color-bg-secondary);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-brand {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: 50px;
+        }
+
+        .footer-nav a {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav a:hover {
+            color: var(--color-text);
+        }
+
+        .footer-copyright {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .glass-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                cursor: auto;
+            }
+
+            .cursor, .cursor-dot {
+                display: none;
+            }
+
+            .navbar {
+                padding: 20px 25px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .blob-section,
+            .glass-section,
+            .interactive-section {
+                padding: 100px 25px;
+            }
+
+            .footer {
+                padding: 50px 25px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 25px;
+            }
+
+            .back-home {
+                left: 50%;
+                transform: translateX(-50%) translateY(20px);
+                cursor: auto;
+            }
+
+            .back-home.visible {
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="../index.html" class="logo">MOTVN</a>
+        <ul class="nav-links">
+            <li><a href="#glass">Effects</a></li>
+            <li><a href="../index.html">All Projects</a></li>
+        </ul>
+    </nav>
+
+    <!-- Back to Home Button -->
+    <a href="../index.html" class="back-home" id="backHome">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+        Back to Projects
+    </a>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="morphing-shape shape-1"></div>
+        <div class="morphing-shape shape-2"></div>
+        <div class="morphing-shape shape-3"></div>
+        <div class="hero-content">
+            <p class="hero-label">Project 04</p>
+            <h1 class="hero-title">
+                <span class="line"><span>Morphing</span></span>
+                <span class="line"><span>Forms</span></span>
+            </h1>
+            <p class="hero-subtitle">Organic blob animations with custom cursor interactions. Glassmorphism layers create depth and visual interest throughout the experience.</p>
+        </div>
+    </section>
+
+    <!-- Blob Section -->
+    <section class="blob-section">
+        <div class="blob-container">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+    </section>
+
+    <!-- Glass Cards Section -->
+    <section class="glass-section" id="glass">
+        <div class="glass-container">
+            <div class="glass-header">
+                <p class="glass-label">Techniques</p>
+                <h2 class="glass-title">Glassmorphism Effects</h2>
+            </div>
+            <div class="glass-grid">
+                <div class="glass-card">
+                    <div class="glass-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+                    <h3 class="glass-card-title">Blur Effects</h3>
+                    <p class="glass-card-text">Backdrop-filter blur creates the frosted glass effect, making elements feel like they float above the content behind them.</p>
+                </div>
+                <div class="glass-card">
+                    <div class="glass-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3 class="glass-card-title">Layered Depth</h3>
+                    <p class="glass-card-text">Multiple translucent layers stacked together create a sense of depth and dimension that draws users in.</p>
+                </div>
+                <div class="glass-card">
+                    <div class="glass-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        </svg>
+                    </div>
+                    <h3 class="glass-card-title">Organic Shapes</h3>
+                    <p class="glass-card-text">CSS animations on border-radius properties create fluid, organic shape morphing that feels alive and dynamic.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Section -->
+    <section class="interactive-section">
+        <div class="interactive-bg"></div>
+        <h2 class="interactive-title">Move your cursor <span>everywhere</span></h2>
+        <p class="interactive-text">The custom cursor follows your movement with smooth interpolation, creating a fluid connection between user input and visual feedback.</p>
+        <a href="../index.html" class="interactive-cta">
+            Explore More Projects
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">MOTVN</div>
+            <nav class="footer-nav">
+                <a href="../project1/index.html">Parallax</a>
+                <a href="../project2/index.html">Horizontal</a>
+                <a href="../project3/index.html">Reveals</a>
+                <a href="../project5/index.html">Fixed</a>
+                <a href="../project6/index.html">Brands</a>
+                <a href="../project7/index.html">Cinema</a>
+            </nav>
+            <p class="footer-copyright">2024 MOTVN Studio</p>
+        </div>
+    </footer>
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1/bundled/lenis.min.js"></script>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        const cursorDot = document.getElementById('cursorDot');
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.1;
+            cursorY += (mouseY - cursorY) * 0.1;
+            
+            cursor.style.left = cursorX - 10 + 'px';
+            cursor.style.top = cursorY - 10 + 'px';
+            
+            cursorDot.style.left = mouseX - 3 + 'px';
+            cursorDot.style.top = mouseY - 3 + 'px';
+            
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Cursor hover effects
+        document.querySelectorAll('a, button, .glass-card').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('active'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+        });
+
+        // Initialize Lenis
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            gestureOrientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Connect Lenis to GSAP
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Animations
+        const heroTl = gsap.timeline({ delay: 0.5 });
+        
+        heroTl.to('.hero-label', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out'
+        })
+        .to('.hero-title .line span', {
+            y: 0,
+            duration: 1.2,
+            stagger: 0.15,
+            ease: 'power3.out'
+        }, '-=0.7')
+        .to('.hero-subtitle', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out'
+        }, '-=0.6');
+
+        // Morphing shapes parallax
+        gsap.to('.shape-1', {
+            x: 100,
+            y: 50,
+            rotation: 180,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '.hero',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true
+            }
+        });
+
+        gsap.to('.shape-2', {
+            x: -100,
+            y: -50,
+            rotation: -180,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '.hero',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true
+            }
+        });
+
+        // Blob animations
+        gsap.utils.toArray('.blob').forEach((blob, i) => {
+            gsap.to(blob, {
+                x: () => Math.random() * 100 - 50,
+                y: () => Math.random() * 100 - 50,
+                scale: () => 0.8 + Math.random() * 0.4,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.blob-section',
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+        });
+
+        // Glass Cards
+        gsap.utils.toArray('.glass-card').forEach((card, i) => {
+            gsap.to(card, {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                duration: 0.8,
+                ease: 'power3.out',
+                delay: i * 0.15,
+                scrollTrigger: {
+                    trigger: '.glass-section',
+                    start: 'top 70%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+        // Interactive Section
+        gsap.to('.interactive-title', {
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '.interactive-section',
+                start: 'top 70%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        gsap.to('.interactive-text', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '.interactive-section',
+                start: 'top 60%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        gsap.to('.interactive-cta', {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '.interactive-section',
+                start: 'top 50%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        // Back to Home Button
+        const backHome = document.getElementById('backHome');
+        
+        lenis.on('scroll', ({ scroll }) => {
+            if (scroll > 400) {
+                backHome.classList.add('visible');
+            } else {
+                backHome.classList.remove('visible');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    lenis.scrollTo(target, { duration: 1.5, offset: -50 });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

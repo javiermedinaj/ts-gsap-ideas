@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación - Reveal Animations</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            line-height: 1.8;
+        }
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 50px;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .navbar a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 120px 50px 80px;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        h2 {
+            font-size: 2rem;
+            margin: 40px 0 20px;
+            color: #667eea;
+        }
+        h3 {
+            font-size: 1.5rem;
+            margin: 30px 0 15px;
+            color: #f093fb;
+        }
+        p {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .code-block {
+            background: #1a1a1a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        code {
+            font-family: 'Courier New', monospace;
+            color: #4facfe;
+            font-size: 0.9rem;
+            display: block;
+            white-space: pre;
+        }
+        ul {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .highlight {
+            background: rgba(102, 126, 234, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 10px 20px;
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px solid #667eea;
+            border-radius: 5px;
+            color: #667eea;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            background: rgba(102, 126, 234, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html">← Volver al Proyecto</a>
+    </nav>
+
+    <div class="container">
+        <h1>Documentación Técnica</h1>
+        <p><strong>Proyecto:</strong> Reveal Animations & Text Effects</p>
+        <p><strong>Tecnologías:</strong> GSAP 3.12, Lenis, ScrollTrigger, Text Splitting</p>
+
+        <h2>Animaciones de Revelado de Texto</h2>
+        <p>Las animaciones de revelado crean efectos dramáticos dividiendo el texto en caracteres o palabras y animándolos individualmente.</p>
+
+        <h2>Dividir Texto en Caracteres</h2>
+        <div class="code-block">
+            <code>function splitText(element) {
+    const text = element.textContent;
+    element.innerHTML = '';
+    const words = text.split(' ');
+    
+    words.forEach((word) => {
+        const wordSpan = document.createElement('span');
+        wordSpan.className = 'word';
+        
+        word.split('').forEach(char => {
+            const charSpan = document.createElement('span');
+            charSpan.className = 'char';
+            charSpan.textContent = char === ' ' ? '\u00A0' : char;
+            wordSpan.appendChild(charSpan);
+        });
+        
+        element.appendChild(wordSpan);
+    });
+}</code>
+        </div>
+
+        <h2>Animación Carácter por Carácter</h2>
+        <div class="code-block">
+            <code>const chars = gsap.utils.toArray('.char');
+gsap.to(chars, {
+    y: 0,
+    rotation: 0,
+    duration: 1,
+    ease: 'back.out(1.7)',
+    stagger: 0.05,
+    scrollTrigger: {
+        trigger: '.text-container',
+        start: 'top 80%',
+        scrub: 1
+    }
+});</code>
+        </div>
+        <p><strong>Efectos comunes:</strong></p>
+        <ul>
+            <li><span class="highlight">translateY(100%)</span> - Los caracteres entran desde abajo</li>
+            <li><span class="highlight">rotation</span> - Rotación para efecto dinámico</li>
+            <li><span class="highlight">stagger</span> - Delay entre cada carácter</li>
+            <li><span class="highlight">ease: 'back.out'</span> - Efecto de rebote</li>
+        </ul>
+
+        <h2>Animación Línea por Línea</h2>
+        <div class="code-block">
+            <code>const lines = gsap.utils.toArray('.line');
+lines.forEach((line, i) => {
+    const words = line.querySelectorAll('.word');
+    gsap.to(words, {
+        y: 0,
+        duration: 1,
+        stagger: 0.1,
+        scrollTrigger: {
+            trigger: line,
+            start: 'top 80%',
+            scrub: 1
+        }
+    });
+});</code>
+        </div>
+
+        <h2>Efectos Avanzados</h2>
+        <h3>Gradient Text</h3>
+        <div class="code-block">
+            <code>.gradient-text {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}</code>
+        </div>
+
+        <h3>Reveal con Mask</h3>
+        <div class="code-block">
+            <code>gsap.to('.mask', {
+    clipPath: 'inset(0% 0% 0% 0%)',
+    duration: 1,
+    scrollTrigger: {
+        trigger: '.text',
+        start: 'top 80%',
+        scrub: 1
+    }
+});</code>
+        </div>
+
+        <h2>Mejores Prácticas</h2>
+        <ul>
+            <li>Usa <span class="highlight">will-change: transform</span> para mejor rendimiento</li>
+            <li>Limita el número de caracteres animados simultáneamente</li>
+            <li>Usa <span class="highlight">scrub</span> para efectos vinculados al scroll</li>
+            <li>Considera usar <span class="highlight">SplitText</span> plugin de GSAP para mejor control</li>
+        </ul>
+
+        <a href="index.html" class="back-link">← Volver al Proyecto</a>
+    </div>
+</body>
+</html>
+
+

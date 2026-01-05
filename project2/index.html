@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Horizontal Flow | Editorial Scroll Experience - MOTVN Studio</title>
+    <meta name="description" content="Seamless horizontal scrolling experience with pinned sections. Navigate through content like flipping through a premium editorial magazine.">
+    <meta name="keywords" content="horizontal scroll, GSAP, Lenis, scroll horizontal, web animation, editorial, magazine">
+    <meta name="author" content="MOTVN Studio">
+    <meta property="og:title" content="Horizontal Flow | MOTVN Studio">
+    <meta property="og:description" content="Seamless horizontal scrolling experience with pinned sections">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=630&fit=crop">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://motvn.studio/project2">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-bg: #0c0c0c;
+            --color-bg-secondary: #141414;
+            --color-text: #f5f5f3;
+            --color-text-muted: #888888;
+            --color-accent: #c9a962;
+            --color-border: rgba(245, 245, 243, 0.08);
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-bg);
+            color: var(--color-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 25px 50px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 50px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--color-text);
+            transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Back Button */
+        .back-home {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 30px;
+            background: var(--color-text);
+            color: var(--color-bg);
+            font-family: var(--font-display);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 100px;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .back-home.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-home:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-home svg {
+            width: 18px;
+            height: 18px;
+            transform: rotate(180deg);
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--color-accent);
+            z-index: 1001;
+            width: 0%;
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--color-bg);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 1000px;
+            padding: 0 40px;
+        }
+
+        .hero-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--color-accent);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 800;
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            margin-bottom: 30px;
+        }
+
+        .hero-title .line {
+            display: block;
+            overflow: hidden;
+        }
+
+        .hero-title .line span {
+            display: inline-block;
+            transform: translateY(100%);
+        }
+
+        .hero-subtitle {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.125rem;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            opacity: 0;
+        }
+
+        .scroll-hint span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-text-muted);
+        }
+
+        .scroll-hint-line {
+            width: 80px;
+            height: 1px;
+            background: var(--color-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-hint-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 40px;
+            height: 100%;
+            background: var(--color-accent);
+            animation: scrollHint 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollHint {
+            0%, 100% { transform: translateX(-40px); }
+            50% { transform: translateX(80px); }
+        }
+
+        /* Horizontal Container */
+        .horizontal-container {
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .horizontal-wrapper {
+            display: flex;
+            height: 100vh;
+            width: fit-content;
+        }
+
+        /* Panels */
+        .panel {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            padding: 80px;
+            overflow: hidden;
+        }
+
+        .panel-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .panel-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .panel-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(12, 12, 12, 0.6);
+        }
+
+        .panel-content {
+            max-width: 700px;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .panel-number {
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--color-accent);
+            letter-spacing: 0.2em;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .panel-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .panel-text {
+            font-size: 1.0625rem;
+            color: var(--color-text-muted);
+            line-height: 1.9;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* Panel Specific Styles */
+        .panel-1 .panel-bg::after {
+            background: linear-gradient(135deg, rgba(12, 12, 12, 0.85), rgba(12, 12, 12, 0.6));
+        }
+
+        .panel-2 .panel-bg::after {
+            background: linear-gradient(135deg, rgba(12, 12, 12, 0.7), rgba(12, 12, 12, 0.5));
+        }
+
+        .panel-3 .panel-bg::after {
+            background: linear-gradient(135deg, rgba(12, 12, 12, 0.75), rgba(12, 12, 12, 0.55));
+        }
+
+        .panel-4 .panel-bg::after {
+            background: linear-gradient(135deg, rgba(12, 12, 12, 0.8), rgba(12, 12, 12, 0.5));
+        }
+
+        .panel-5 .panel-bg::after {
+            background: linear-gradient(135deg, rgba(12, 12, 12, 0.7), rgba(12, 12, 12, 0.6));
+        }
+
+        /* Outro Section */
+        .outro {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-bg-secondary);
+            position: relative;
+        }
+
+        .outro-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 0 40px;
+        }
+
+        .outro-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .outro-title span {
+            color: var(--color-accent);
+        }
+
+        .outro-text {
+            font-size: 1.125rem;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+            margin-bottom: 50px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .outro-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 50px;
+            background: var(--color-text);
+            color: var(--color-bg);
+            font-family: var(--font-display);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-radius: 100px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+
+        .outro-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(201, 169, 98, 0.2);
+        }
+
+        .outro-cta svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 80px 50px 50px;
+            background: var(--color-bg);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-brand {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: 50px;
+        }
+
+        .footer-nav a {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav a:hover {
+            color: var(--color-text);
+        }
+
+        .footer-copyright {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 20px 25px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .panel {
+                padding: 40px 25px;
+            }
+
+            .footer {
+                padding: 50px 25px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 25px;
+            }
+
+            .back-home {
+                left: 50%;
+                transform: translateX(-50%) translateY(20px);
+            }
+
+            .back-home.visible {
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="../index.html" class="logo">MOTVN</a>
+        <ul class="nav-links">
+            <li><a href="#panels">Experience</a></li>
+            <li><a href="../index.html">All Projects</a></li>
+        </ul>
+    </nav>
+
+    <!-- Back to Home Button -->
+    <a href="../index.html" class="back-home" id="backHome">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+        Back to Projects
+    </a>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <p class="hero-label">Project 02</p>
+            <h1 class="hero-title">
+                <span class="line"><span>Horizontal</span></span>
+                <span class="line"><span>Flow</span></span>
+            </h1>
+            <p class="hero-subtitle">Seamless horizontal scrolling experience with pinned sections. Navigate through content like flipping through a premium editorial magazine.</p>
+        </div>
+        <div class="scroll-hint">
+            <span>Scroll to explore</span>
+            <div class="scroll-hint-line"></div>
+        </div>
+    </section>
+
+    <!-- Horizontal Scroll Section -->
+    <section class="horizontal-container" id="panels">
+        <div class="horizontal-wrapper">
+            <!-- Panel 1 -->
+            <div class="panel panel-1">
+                <div class="panel-bg">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&h=1080&fit=crop&q=80" alt="Modern architecture interior">
+                </div>
+                <div class="panel-content">
+                    <span class="panel-number">01 / 05</span>
+                    <h2 class="panel-title">Breaking the Vertical Norm</h2>
+                    <p class="panel-text">Horizontal scrolling challenges conventional web navigation, creating a unique editorial experience that feels more like browsing a magazine than a website.</p>
+                </div>
+            </div>
+
+            <!-- Panel 2 -->
+            <div class="panel panel-2">
+                <div class="panel-bg">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&h=1080&fit=crop&q=80" alt="Minimalist office space">
+                </div>
+                <div class="panel-content">
+                    <span class="panel-number">02 / 05</span>
+                    <h2 class="panel-title">Pinned Precision</h2>
+                    <p class="panel-text">Using GSAP ScrollTrigger's pin feature, we lock the container in place while the content smoothly translates horizontally, creating a seamless experience.</p>
+                </div>
+            </div>
+
+            <!-- Panel 3 -->
+            <div class="panel panel-3">
+                <div class="panel-bg">
+                    <img src="https://images.unsplash.com/photo-1545239351-ef35f43d514b?w=1920&h=1080&fit=crop&q=80" alt="Modern building facade">
+                </div>
+                <div class="panel-content">
+                    <span class="panel-number">03 / 05</span>
+                    <h2 class="panel-title">Smooth Momentum</h2>
+                    <p class="panel-text">Lenis provides the base smooth scroll that makes the transition feel natural. The easing function mimics real-world physics for a premium feel.</p>
+                </div>
+            </div>
+
+            <!-- Panel 4 -->
+            <div class="panel panel-4">
+                <div class="panel-bg">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&h=1080&fit=crop&q=80" alt="Glass skyscraper">
+                </div>
+                <div class="panel-content">
+                    <span class="panel-number">04 / 05</span>
+                    <h2 class="panel-title">Perfect for Portfolios</h2>
+                    <p class="panel-text">This scrolling pattern is ideal for creative portfolios, case studies, and visual storytelling where linear progression enhances the narrative.</p>
+                </div>
+            </div>
+
+            <!-- Panel 5 -->
+            <div class="panel panel-5">
+                <div class="panel-bg">
+                    <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1920&h=1080&fit=crop&q=80" alt="Architectural detail">
+                </div>
+                <div class="panel-content">
+                    <span class="panel-number">05 / 05</span>
+                    <h2 class="panel-title">Memorable Experiences</h2>
+                    <p class="panel-text">Combining horizontal motion with synchronized animations creates memorable digital experiences that users remember long after they leave.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Outro Section -->
+    <section class="outro">
+        <div class="outro-content">
+            <h2 class="outro-title">Ready to explore <span>more</span>?</h2>
+            <p class="outro-text">Each project in our collection demonstrates different techniques and approaches to scroll-based animations and immersive web experiences.</p>
+            <a href="../index.html" class="outro-cta">
+                View All Projects
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">MOTVN</div>
+            <nav class="footer-nav">
+                <a href="../project1/index.html">Parallax</a>
+                <a href="../project3/index.html">Reveals</a>
+                <a href="../project4/index.html">Morphing</a>
+                <a href="../project5/index.html">Fixed</a>
+                <a href="../project6/index.html">Brands</a>
+                <a href="../project7/index.html">Cinema</a>
+            </nav>
+            <p class="footer-copyright">2024 MOTVN Studio</p>
+        </div>
+    </footer>
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1/bundled/lenis.min.js"></script>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script>
+        // Initialize Lenis
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            gestureOrientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Connect Lenis to GSAP
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Progress Bar
+        gsap.to('#progressBar', {
+            width: '100%',
+            ease: 'none',
+            scrollTrigger: {
+                trigger: 'body',
+                start: 'top top',
+                end: 'bottom bottom',
+                scrub: true
+            }
+        });
+
+        // Hero Animations
+        const heroTl = gsap.timeline({ delay: 0.5 });
+        
+        heroTl.to('.hero-label', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out'
+        })
+        .to('.hero-title .line span', {
+            y: 0,
+            duration: 1.2,
+            stagger: 0.15,
+            ease: 'power3.out'
+        }, '-=0.7')
+        .to('.hero-subtitle', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out'
+        }, '-=0.6')
+        .to('.scroll-hint', {
+            opacity: 1,
+            duration: 0.8,
+            ease: 'power2.out'
+        }, '-=0.4');
+
+        // Horizontal Scroll Setup
+        const horizontalWrapper = document.querySelector('.horizontal-wrapper');
+        const panels = gsap.utils.toArray('.panel');
+        const horizontalContainer = document.querySelector('.horizontal-container');
+
+        const totalWidth = panels.length * window.innerWidth;
+        gsap.set(horizontalWrapper, { width: totalWidth });
+
+        // Pin and animate horizontal scroll
+        let horizontalScroll = gsap.to(horizontalWrapper, {
+            x: -(totalWidth - window.innerWidth),
+            ease: 'none',
+            scrollTrigger: {
+                trigger: horizontalContainer,
+                start: 'top top',
+                end: () => `+=${totalWidth}`,
+                pin: true,
+                scrub: 1,
+                invalidateOnRefresh: true
+            }
+        });
+
+        // Animate panel content
+        panels.forEach((panel, i) => {
+            const number = panel.querySelector('.panel-number');
+            const title = panel.querySelector('.panel-title');
+            const text = panel.querySelector('.panel-text');
+
+            const contentTl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: panel,
+                    start: 'left 80%',
+                    end: 'left 30%',
+                    containerAnimation: horizontalScroll,
+                    scrub: 1
+                }
+            });
+
+            contentTl.to(number, {
+                opacity: 1,
+                y: 0,
+                duration: 0.5
+            })
+            .to(title, {
+                opacity: 1,
+                y: 0,
+                duration: 0.5
+            }, '-=0.3')
+            .to(text, {
+                opacity: 1,
+                y: 0,
+                duration: 0.5
+            }, '-=0.3');
+        });
+
+        // Outro Animations
+        gsap.to('.outro-title', {
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '.outro',
+                start: 'top 70%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        gsap.to('.outro-text', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '.outro',
+                start: 'top 60%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        gsap.to('.outro-cta', {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '.outro',
+                start: 'top 50%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        // Back to Home Button
+        const backHome = document.getElementById('backHome');
+        
+        lenis.on('scroll', ({ scroll }) => {
+            if (scroll > 400) {
+                backHome.classList.add('visible');
+            } else {
+                backHome.classList.remove('visible');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    lenis.scrollTo(target, { duration: 1.5, offset: -50 });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

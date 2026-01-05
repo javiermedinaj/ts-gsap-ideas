@@ -1,0 +1,12 @@
+
+services:
+  server:
+    build: .
+    container_name: ideas-gsap-server
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped

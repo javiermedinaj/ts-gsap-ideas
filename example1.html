@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluke - Design Agency Clone</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts - Inter Tight -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- GSAP Libraries -->
+    <script src="https://cdn.prod.website-files.com/gsap/3.13.0/gsap.min.js"></script>
+    <script src="https://cdn.prod.website-files.com/gsap/3.13.0/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.prod.website-files.com/gsap/3.13.0/SplitText.min.js"></script>
+    
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/lenis@1.3.1/dist/lenis.min.js"></script>
+    
+    <style>
+        * {
+            font-family: 'Inter Tight', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            overflow-x: hidden;
+        }
+        
+        .hero-text {
+            font-size: clamp(3rem, 12vw, 12rem);
+            line-height: 0.9;
+            font-weight: 400;
+        }
+        
+        .reveal-text {
+            overflow: hidden;
+        }
+        
+        .char {
+            display: inline-block;
+            transform: translateY(100%);
+            opacity: 0;
+        }
+        
+        .service-card {
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .work-item img {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .work-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .counter {
+            font-size: 4rem;
+            font-weight: 700;
+        }
+        
+        /* Scroll Color Effect */
+        .scroll-color-section {
+            position: relative;
+        }
+        
+        .scroll-text .scroll-line {
+            transition: color 0.3s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-text {
+                font-size: clamp(2rem, 15vw, 6rem);
+            }
+            
+            .counter {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm">
+        <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="text-2xl font-bold">
+                <img src="https://cdn.prod.website-files.com/68ae68d1a017ccf41fd5f812/68ae68d1a017ccf41fd5f91a_Logo.svg" alt="Logo" class="h-8">
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="hover:opacity-60 transition-opacity">About</a>
+                <a href="#services" class="hover:opacity-60 transition-opacity">Services</a>
+                <a href="#work" class="hover:opacity-60 transition-opacity">Work</a>
+                <a href="#contact" class="hover:opacity-60 transition-opacity">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center px-6 pt-20 pb-20 bg-white">
+        <div class="container mx-auto">
+            <div class="text-center">
+                <div class="hero-text reveal-text mb-4">Design</div>
+                <div class="hero-text reveal-text mb-4">that</div>
+                <div class="hero-text reveal-text mb-8">matter</div>
+            </div>
+            <p class="text-center text-xl md:text-2xl max-w-2xl mx-auto opacity-70">
+                Studio specialized in crafting identities and design strategy.
+            </p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6 bg-gray-50 scroll-color-section">
+        <div class="container mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div>
+                    <h2 class="text-5xl md:text-7xl font-light leading-tight mb-8 scroll-text">
+                        <span class="block scroll-line">We</span>
+                        <span class="block scroll-line">are a creative</span>
+                        <span class="block scroll-line">studio</span>
+                        <span class="block scroll-line">dedicated</span>
+                        <span class="block scroll-line">to craft a</span>
+                        <span class="block scroll-line">solution</span>
+                    </h2>
+                    <div class="flex gap-4 mt-8">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=200&h=200&fit=crop" alt="Design 1" class="w-20 h-20 rounded-lg object-cover">
+                        <img src="https://images.unsplash.com/photo-1592659762303-90081d34b277?w=200&h=200&fit=crop" alt="Design 2" class="w-20 h-20 rounded-lg object-cover">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&h=200&fit=crop" alt="Design 3" class="w-20 h-20 rounded-lg object-cover">
+                    </div>
+                </div>
+                
+                <!-- Services Grid -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="service-card bg-white p-6 rounded-lg shadow-sm cursor-pointer">
+                        <div class="text-sm opacity-50 mb-2">01.</div>
+                        <h3 class="text-2xl font-semibold mb-4">Advertising</h3>
+                        <img src="https://images.unsplash.com/photo-1564865878688-9a244444042a?w=400&h=300&fit=crop" alt="Advertising" class="w-full h-48 object-cover rounded-lg">
+                    </div>
+                    
+                    <div class="service-card bg-white p-6 rounded-lg shadow-sm cursor-pointer">
+                        <div class="text-sm opacity-50 mb-2">02.</div>
+                        <h3 class="text-2xl font-semibold mb-4">Graphic</h3>
+                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=300&fit=crop" alt="Graphic" class="w-full h-48 object-cover rounded-lg">
+                    </div>
+                    
+                    <div class="service-card bg-white p-6 rounded-lg shadow-sm cursor-pointer">
+                        <div class="text-sm opacity-50 mb-2">03.</div>
+                        <h3 class="text-2xl font-semibold mb-4">Branding</h3>
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop" alt="Branding" class="w-full h-48 object-cover rounded-lg">
+                    </div>
+                    
+                    <div class="service-card bg-white p-6 rounded-lg shadow-sm cursor-pointer">
+                        <div class="text-sm opacity-50 mb-2">04.</div>
+                        <h3 class="text-2xl font-semibold mb-4">Website</h3>
+                        <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=400&h=300&fit=crop" alt="Website" class="w-full h-48 object-cover rounded-lg">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 max-w-3xl">
+                <p class="text-xl md:text-2xl leading-relaxed">
+                    We introduce methodologies, processes, and learnings to drive digital innovation projects.
+                    <span class="block mt-4">Ensuring impactful experiences that drive growth and success.</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Section -->
+    <section id="work" class="py-20 px-6 bg-white">
+        <div class="container mx-auto">
+            <div class="mb-12">
+                <div class="text-sm uppercase tracking-wider opacity-60 mb-2">Discover.</div>
+                <h2 class="text-5xl md:text-7xl font-light">Our work</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Work Item 1 -->
+                <div class="work-item group cursor-pointer">
+                    <div class="overflow-hidden rounded-lg mb-4">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop" alt="Freight Line" class="w-full h-96 object-cover">
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Freight Line</h3>
+                    <p class="opacity-60">Website design</p>
+                </div>
+                
+                <!-- Work Item 2 -->
+                <div class="work-item group cursor-pointer">
+                    <div class="overflow-hidden rounded-lg mb-4">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=600&fit=crop" alt="Helvetica" class="w-full h-96 object-cover">
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Helvetica</h3>
+                    <p class="opacity-60">Ads Direction</p>
+                </div>
+                
+                <!-- Work Item 3 -->
+                <div class="work-item group cursor-pointer">
+                    <div class="overflow-hidden rounded-lg mb-4">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=600&fit=crop" alt="Marginal" class="w-full h-96 object-cover">
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Marginal</h3>
+                    <p class="opacity-60">Brand Identity</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 px-6 bg-gray-50">
+        <div class="container mx-auto">
+            <div class="mb-12">
+                <div class="text-sm uppercase tracking-wider opacity-60 mb-2">Why client</div>
+                <h2 class="text-5xl md:text-7xl font-light mb-8">choose us</h2>
+                <p class="text-xl max-w-3xl">
+                    We provide tailored solutions built on creativity, precision, and trust—ensuring quality results and a smooth experience every step of the way.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-12 mt-16">
+                <!-- Stat 1 -->
+                <div class="stat-item">
+                    <div class="counter text-6xl font-bold mb-4" data-target="98">0</div>
+                    <div class="text-4xl font-bold mb-2">%</div>
+                    <p class="opacity-70">Client satisfaction rate, fostering long-term relationships and repeat business</p>
+                </div>
+                
+                <!-- Stat 2 -->
+                <div class="stat-item">
+                    <div class="flex gap-2 mb-4">
+                        <img src="https://i.pravatar.cc/60?img=1" alt="User" class="w-12 h-12 rounded-full">
+                        <img src="https://i.pravatar.cc/60?img=2" alt="User" class="w-12 h-12 rounded-full">
+                        <img src="https://i.pravatar.cc/60?img=3" alt="User" class="w-12 h-12 rounded-full">
+                        <img src="https://i.pravatar.cc/60?img=4" alt="User" class="w-12 h-12 rounded-full">
+                    </div>
+                    <div class="counter text-6xl font-bold mb-2" data-target="150">0</div>
+                    <div class="text-4xl font-bold mb-2">+</div>
+                    <p class="opacity-70">Active users experiencing our design every day via products we made</p>
+                </div>
+                
+                <!-- Stat 3 -->
+                <div class="stat-item">
+                    <div class="text-6xl mb-4">⭐</div>
+                    <div class="counter text-6xl font-bold mb-2" data-target="50">0</div>
+                    <div class="text-4xl font-bold mb-2">K</div>
+                    <p class="opacity-70">Delivered a high-quality project with exceptional attention to detail</p>
+                </div>
+            </div>
+            
+            <div class="mt-16 p-8 bg-white rounded-lg max-w-2xl">
+                <p class="text-xl">
+                    We deliver creative solutions with quality results that make an impact.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 px-6 bg-black text-white">
+        <div class="container mx-auto">
+            <h2 class="text-4xl md:text-6xl font-light mb-16 text-center">
+                Testimonials from our clients.
+            </h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card bg-yellow-400 text-black p-8 rounded-lg">
+                    <img src="https://i.pravatar.cc/100?img=10" alt="Manuel Emano" class="w-20 h-20 rounded-full mb-6">
+                    <div class="flex gap-1 mb-4">
+                        <span>⭐</span>
+                        <span>⭐</span>
+                        <span>⭐</span>
+                        <span>⭐</span>
+                        <span>⭐</span>
+                        <span class="ml-2 opacity-60">(4.5/5)</span>
+                    </div>
+                    <p class="font-semibold mb-4">- Great design</p>
+                    <p class="mb-6 opacity-80">
+                        "Working with this team was effortless. They understood our vision and delivered designs that exceeded expectations."
+                    </p>
+                    <div class="font-semibold">Manuel Emano</div>
+                    <div class="opacity-60">Leader of Wob.</div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card bg-blue-500 text-white p-8 rounded-lg">
+                    <img src="https://i.pravatar.cc/100?img=11" alt="Michael Blanket" class="w-20 h-20 rounded-full mb-6">
+                    <div class="flex gap-1 mb-4">
+                        <span>⭐</span>
+                        <span>⭐</span>
+                        <span>⭐</span>
+                        <span>⭐</span>
+                        <span>⭐</span>
+                        <span class="ml-2 opacity-60">(4.5/5)</span>
+                    </div>
+                    <p class="font-semibold mb-4">- Fast Result</p>
+                    <p class="mb-6 opacity-80">
+                        "They brought clarity to our ideas and turned them into something tangible. The process felt collaborative and smooth."
+                    </p>
+                    <div class="font-semibold">Michael Blanket</div>
+                    <div class="opacity-60">CEO of Warden.</div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card bg-green-500 text-white p-8 rounded-lg">
+                    <img src="https://i.pravatar.cc/100?img=12" alt="Andrew Smith" class="w-20 h-20 rounded-full mb-6">
+                    <div class="flex gap-1 mb-4">
+                        <span>⭐</span>
+                        <span>⭐</span>
+                        <span>⭐</span>
+                        <span>⭐</span>
+                        <span>⭐</span>
+                        <span class="ml-2 opacity-60">(4.5/5)</span>
+                    </div>
+                    <p class="font-semibold mb-4">- Awesome Work</p>
+                    <p class="mb-6 opacity-80">
+                        "Professional, detail-oriented, and genuinely invested in our success. We couldn't have asked for a better partner."
+                    </p>
+                    <div class="font-semibold">Andrew Smith</div>
+                    <div class="opacity-60">Owner of Ajay.</div>
+                </div>
+                
+                <!-- Testimonial 4 -->
+                <div class="testimonial-card bg-red-500 text-white p-8 rounded-lg">
+                    <img src="https://i.pravatar.cc/100?img=13" alt="Carl Jackson" class="w-20 h-20 rounded-full mb-6">
+                    <div class="flex gap-1 mb-4">
+                        <span>⭐</span>
+                        <span>⭐</span>
+                        <span>⭐</span>
+                        <span>⭐</span>
+                        <span>⭐</span>
+                        <span class="ml-2 opacity-60">(4.5/5)</span>
+                    </div>
+                    <p class="font-semibold mb-4">- Best Team</p>
+                    <p class="mb-6 opacity-80">
+                        "What impressed us most was their ability to listen and then deliver creative solutions that truly fit our goals."
+                    </p>
+                    <div class="font-semibold">Carl Jackson</div>
+                    <div class="opacity-60">Owner of Vee.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="py-32 px-6 bg-red-500 text-white text-center">
+        <div class="container mx-auto">
+            <h2 class="text-5xl md:text-7xl font-light mb-8">Let's begin the project</h2>
+            <a href="#" class="inline-block bg-white text-red-500 px-12 py-4 rounded-full text-xl font-semibold hover:bg-gray-100 transition-colors">
+                Work with us
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-16 px-6">
+        <div class="container mx-auto">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <!-- Logo -->
+                <div>
+                    <img src="https://cdn.prod.website-files.com/68ae68d1a017ccf41fd5f812/68ae68d1a017ccf41fd5f91a_Logo.svg" alt="Logo" class="h-8 mb-6 brightness-0 invert">
+                </div>
+                
+                <!-- Navigation -->
+                <div>
+                    <div class="space-y-3">
+                        <a href="#" class="block hover:opacity-60 transition-opacity">Home</a>
+                        <a href="#about" class="block hover:opacity-60 transition-opacity">About</a>
+                        <a href="#work" class="block hover:opacity-60 transition-opacity">Work</a>
+                        <a href="#testimonials" class="block hover:opacity-60 transition-opacity">Testimonial</a>
+                    </div>
+                </div>
+                
+                <!-- Links -->
+                <div>
+                    <div class="space-y-3">
+                        <a href="#" class="block hover:opacity-60 transition-opacity">Style Guide</a>
+                        <a href="#" class="block hover:opacity-60 transition-opacity">Licenses</a>
+                        <a href="#" class="block hover:opacity-60 transition-opacity">Changelog</a>
+                        <a href="#" class="block hover:opacity-60 transition-opacity">Instruction</a>
+                    </div>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <div class="space-y-3">
+                        <div>(555) 123-4567</div>
+                        <div>info@yoursite.com</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="opacity-60">
+                    Fluke | Design by <a href="#" class="underline hover:opacity-80">Kitpro Studio</a>
+                </p>
+                <p class="opacity-60">
+                    Powered by <a href="#" class="underline hover:opacity-80">Webflow</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize GSAP
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Initialize Lenis Smooth Scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smooth: true,
+            smoothTouch: false,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Hero Text Animation
+        gsap.utils.toArray('.reveal-text').forEach((elem, index) => {
+            gsap.from(elem, {
+                scrollTrigger: {
+                    trigger: elem,
+                    start: 'top 80%',
+                    end: 'bottom 20%',
+                    toggleActions: 'play none none reverse'
+                },
+                y: 100,
+                opacity: 0,
+                duration: 1,
+                delay: index * 0.1,
+                ease: 'power3.out'
+            });
+        });
+
+        // Service Cards Animation
+        gsap.utils.toArray('.service-card').forEach((card, index) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                },
+                y: 60,
+                opacity: 0,
+                duration: 0.8,
+                delay: index * 0.1,
+                ease: 'power2.out'
+            });
+        });
+
+        // Work Items Animation
+        gsap.utils.toArray('.work-item').forEach((item, index) => {
+            gsap.from(item, {
+                scrollTrigger: {
+                    trigger: item,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                },
+                y: 80,
+                opacity: 0,
+                duration: 1,
+                delay: index * 0.15,
+                ease: 'power3.out'
+            });
+        });
+
+        // Counter Animation
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const increment = target / (duration / 16);
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+
+        // Trigger counters on scroll
+        gsap.utils.toArray('.stat-item').forEach((stat, index) => {
+            ScrollTrigger.create({
+                trigger: stat,
+                start: 'top 80%',
+                onEnter: () => {
+                    const counter = stat.querySelector('.counter');
+                    if (counter && !counter.classList.contains('counted')) {
+                        animateCounter(counter);
+                        counter.classList.add('counted');
+                    }
+                    
+                    gsap.from(stat, {
+                        y: 60,
+                        opacity: 0,
+                        duration: 0.8,
+                        delay: index * 0.1,
+                        ease: 'power2.out'
+                    });
+                }
+            });
+        });
+
+        // Testimonials Animation
+        gsap.utils.toArray('.testimonial-card').forEach((card, index) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                },
+                y: 60,
+                opacity: 0,
+                duration: 0.8,
+                delay: index * 0.1,
+                ease: 'power2.out'
+            });
+        });
+
+        // Parallax effect on images
+        gsap.utils.toArray('.work-item img').forEach((img) => {
+            gsap.to(img, {
+                scrollTrigger: {
+                    trigger: img,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 1
+                },
+                y: -50,
+                ease: 'none'
+            });
+        });
+
+        // Navigation background on scroll
+        const nav = document.querySelector('nav');
+        ScrollTrigger.create({
+            start: 'top -80',
+            end: 99999,
+            toggleClass: {
+                targets: nav,
+                className: 'shadow-lg'
+            }
+        });
+
+        // Smooth anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    lenis.scrollTo(target, {
+                        offset: -80,
+                        duration: 1.5
+                    });
+                }
+            });
+        });
+
+        // SCROLL COLOR CHANGE EFFECT
+        // Este efecto cambia el color de fondo progresivamente mientras haces scroll
+        const aboutSection = document.querySelector('#about');
+        const scrollText = document.querySelector('.scroll-text');
+        const scrollLines = document.querySelectorAll('.scroll-line');
+
+        if (aboutSection && scrollText) {
+            // Animación del fondo de la sección
+            gsap.to(aboutSection, {
+                scrollTrigger: {
+                    trigger: scrollText,
+                    start: 'top 60%',
+                    end: 'bottom 20%',
+                    scrub: 1, // Sincroniza con el scroll
+                    onUpdate: (self) => {
+                        // Interpolar entre gris claro y rojo
+                        const progress = self.progress;
+                        
+                        // Color inicial: rgb(249, 250, 251) - gray-50
+                        // Color final: rgb(239, 68, 68) - red-500
+                        const r = Math.round(249 + (239 - 249) * progress);
+                        const g = Math.round(250 + (68 - 250) * progress);
+                        const b = Math.round(251 + (68 - 251) * progress);
+                        
+                        aboutSection.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+                        
+                        // Cambiar color del texto a blanco cuando el fondo se vuelve rojo
+                        if (progress > 0.5) {
+                            scrollLines.forEach(line => {
+                                line.style.color = 'white';
+                            });
+                        } else {
+                            scrollLines.forEach(line => {
+                                line.style.color = '';
+                            });
+                        }
+                    }
+                }
+            });
+
+            // Animación alternativa: revelar líneas con color progresivo
+            scrollLines.forEach((line, index) => {
+                gsap.from(line, {
+                    scrollTrigger: {
+                        trigger: line,
+                        start: 'top 70%',
+                        end: 'bottom 30%',
+                        scrub: 0.5,
+                        toggleActions: 'play none none reverse'
+                    },
+                    x: -50,
+                    opacity: 0,
+                    duration: 0.8,
+                    ease: 'power2.out'
+                });
+            });
+        }
+    </script>
+
+</body>
+</html>

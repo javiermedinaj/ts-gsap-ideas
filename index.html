@@ -1,0 +1,2111 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <!-- SEO Meta Tags -->
+        <title>
+            MOTVN Studio | Creative Digital Experiences & Scroll Animations
+        </title>
+        <meta
+            name="description"
+            content="MOTVN Studio crafts immersive digital experiences with cutting-edge scroll animations, parallax effects, and motion design. Award-winning creative development."
+        />
+        <meta
+            name="keywords"
+            content="creative studio, digital experiences, scroll animations, GSAP, Lenis, motion design, web development, awwwards, parallax, interactive design"
+        />
+        <meta name="author" content="MOTVN Studio" />
+        <meta name="robots" content="index, follow" />
+
+        <!-- Open Graph / Social Media -->
+        <meta property="og:type" content="website" />
+        <meta
+            property="og:title"
+            content="MOTVN Studio | Creative Digital Experiences"
+        />
+        <meta
+            property="og:description"
+            content="Crafting immersive digital experiences with cutting-edge scroll animations and motion design."
+        />
+        <meta
+            property="og:image"
+            content="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&h=630&fit=crop"
+        />
+        <meta property="og:url" content="https://motvn.studio" />
+        <meta property="og:site_name" content="MOTVN Studio" />
+
+        <!-- Twitter Card -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+            name="twitter:title"
+            content="MOTVN Studio | Creative Digital Experiences"
+        />
+        <meta
+            name="twitter:description"
+            content="Crafting immersive digital experiences with cutting-edge scroll animations."
+        />
+        <meta
+            name="twitter:image"
+            content="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&h=630&fit=crop"
+        />
+
+        <!-- Canonical URL -->
+        <link rel="canonical" href="https://motvn.studio" />
+
+        <!-- Favicon -->
+        <link
+            rel="icon"
+            type="image/svg+xml"
+            href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>M</text></svg>"
+        />
+
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&display=swap"
+            rel="stylesheet"
+        />
+
+        <style>
+            :root {
+                --color-bg: #0c0c0c;
+                --color-bg-secondary: #141414;
+                --color-text: #f5f5f3;
+                --color-text-muted: #888888;
+                --color-accent: #c9a962;
+                --color-border: rgba(245, 245, 243, 0.08);
+                --font-display: "Syne", sans-serif;
+                --font-body: "DM Sans", sans-serif;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            html {
+                font-size: 16px;
+            }
+
+            body {
+                font-family: var(--font-body);
+                background: var(--color-bg);
+                color: var(--color-text);
+                overflow-x: hidden;
+                line-height: 1.6;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+
+            img {
+                display: block;
+                max-width: 100%;
+            }
+
+            /* Loading Screen */
+            .loader {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: var(--color-bg);
+                z-index: 9999;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .loader-text {
+                font-family: var(--font-display);
+                font-size: clamp(2rem, 5vw, 4rem);
+                font-weight: 800;
+                letter-spacing: -0.02em;
+                overflow: hidden;
+            }
+
+            .loader-text span {
+                display: inline-block;
+                transform: translateY(100%);
+            }
+
+            .loader-bar {
+                width: 200px;
+                height: 2px;
+                background: var(--color-border);
+                position: relative;
+                overflow: hidden;
+            }
+
+            .loader-bar::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 0;
+                height: 100%;
+                width: 0;
+                background: var(--color-text);
+            }
+
+            /* Navbar */
+            .navbar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                padding: 25px 50px;
+                z-index: 1000;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                mix-blend-mode: difference;
+            }
+
+            .logo {
+                font-family: var(--font-display);
+                font-size: 1.4rem;
+                font-weight: 800;
+                letter-spacing: -0.02em;
+                color: var(--color-text);
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 50px;
+                list-style: none;
+            }
+
+            .nav-links a {
+                font-size: 0.875rem;
+                font-weight: 500;
+                letter-spacing: 0.02em;
+                text-transform: uppercase;
+                color: var(--color-text);
+                position: relative;
+                padding: 5px 0;
+            }
+
+            .nav-links a::after {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 0;
+                height: 1px;
+                background: var(--color-text);
+                transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            }
+
+            .nav-links a:hover::after {
+                width: 100%;
+            }
+
+            /* Hero */
+            .hero {
+                height: 100vh;
+                min-height: 700px;
+                position: relative;
+                display: flex;
+                align-items: flex-end;
+                padding: 0 50px 100px;
+                overflow: hidden;
+            }
+
+            .hero-bg {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: -1;
+            }
+
+            .hero-bg img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                filter: brightness(0.4) contrast(1.1);
+            }
+
+            .hero-content {
+                max-width: 1400px;
+                width: 100%;
+                margin: 0 auto;
+            }
+
+            .hero-title {
+                font-family: var(--font-display);
+                font-size: clamp(3.5rem, 12vw, 10rem);
+                font-weight: 800;
+                line-height: 0.9;
+                letter-spacing: -0.03em;
+                margin-bottom: 40px;
+            }
+
+            .hero-title .line {
+                display: block;
+                overflow: hidden;
+            }
+
+            .hero-title .line span {
+                display: inline-block;
+                transform: translateY(100%);
+            }
+
+            .hero-title .line:nth-child(2) {
+                color: var(--color-accent);
+            }
+
+            .hero-subtitle {
+                max-width: 500px;
+                font-size: 1.125rem;
+                color: var(--color-text-muted);
+                line-height: 1.7;
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            .hero-scroll {
+                position: absolute;
+                bottom: 50px;
+                right: 50px;
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.15em;
+                color: var(--color-text-muted);
+                opacity: 0;
+            }
+
+            .hero-scroll-line {
+                width: 60px;
+                height: 1px;
+                background: var(--color-text-muted);
+                position: relative;
+                overflow: hidden;
+            }
+
+            .hero-scroll-line::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: var(--color-text);
+                animation: scrollLine 2s ease-in-out infinite;
+            }
+
+            @keyframes scrollLine {
+                0% {
+                    transform: translateX(-100%);
+                }
+                50% {
+                    transform: translateX(0);
+                }
+                100% {
+                    transform: translateX(100%);
+                }
+            }
+
+            /* Services Section */
+            .services {
+                padding: 200px 50px;
+                background: var(--color-bg-secondary);
+            }
+
+            .services-container {
+                max-width: 1400px;
+                margin: 0 auto;
+            }
+
+            .section-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+                margin-bottom: 100px;
+                flex-wrap: wrap;
+                gap: 40px;
+            }
+
+            .section-label {
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.2em;
+                color: var(--color-text-muted);
+                margin-bottom: 20px;
+            }
+
+            .section-title {
+                font-family: var(--font-display);
+                font-size: clamp(2.5rem, 6vw, 4.5rem);
+                font-weight: 700;
+                line-height: 1.1;
+                letter-spacing: -0.02em;
+                max-width: 600px;
+            }
+
+            .section-description {
+                max-width: 400px;
+                color: var(--color-text-muted);
+                font-size: 1rem;
+                line-height: 1.8;
+            }
+
+            .services-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2px;
+                background: var(--color-border);
+            }
+
+            .service-item {
+                background: var(--color-bg-secondary);
+                padding: 60px 40px;
+                position: relative;
+                overflow: hidden;
+                cursor: pointer;
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            .service-item::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: var(--color-accent);
+                transform: translateY(100%);
+                transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+                z-index: 0;
+            }
+
+            .service-item:hover::before {
+                transform: translateY(0);
+            }
+
+            .service-item > * {
+                position: relative;
+                z-index: 1;
+                transition: color 0.4s ease;
+            }
+
+            .service-item:hover * {
+                color: var(--color-bg) !important;
+            }
+
+            .service-number {
+                font-family: var(--font-display);
+                font-size: 0.875rem;
+                font-weight: 600;
+                color: var(--color-text-muted);
+                margin-bottom: 40px;
+            }
+
+            .service-title {
+                font-family: var(--font-display);
+                font-size: 1.75rem;
+                font-weight: 700;
+                margin-bottom: 20px;
+            }
+
+            .service-description {
+                font-size: 0.9375rem;
+                color: var(--color-text-muted);
+                line-height: 1.7;
+            }
+
+            /* Projects Section */
+            .projects {
+                padding: 200px 50px;
+            }
+
+            .projects-container {
+                max-width: 1600px;
+                margin: 0 auto;
+            }
+
+            .projects-grid {
+                display: grid;
+                gap: 100px;
+                margin-top: 100px;
+            }
+
+            .project-card {
+                display: grid;
+                grid-template-columns: 1.2fr 1fr;
+                gap: 80px;
+                align-items: center;
+                opacity: 0;
+                transform: translateY(80px);
+            }
+
+            .project-card:nth-child(even) {
+                direction: rtl;
+            }
+
+            .project-card:nth-child(even) > * {
+                direction: ltr;
+            }
+
+            .project-image {
+                position: relative;
+                overflow: hidden;
+                border-radius: 8px;
+                aspect-ratio: 16/10;
+            }
+
+            .project-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+            }
+
+            .project-card:hover .project-image img {
+                transform: scale(1.05);
+            }
+
+            .project-image-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: var(--color-bg);
+                transform-origin: left;
+            }
+
+            .project-content {
+                padding: 40px 0;
+            }
+
+            .project-number {
+                font-family: var(--font-display);
+                font-size: 0.75rem;
+                font-weight: 600;
+                color: var(--color-text-muted);
+                letter-spacing: 0.1em;
+                margin-bottom: 30px;
+            }
+
+            .project-title {
+                font-family: var(--font-display);
+                font-size: clamp(2rem, 4vw, 3.5rem);
+                font-weight: 700;
+                letter-spacing: -0.02em;
+                margin-bottom: 25px;
+                line-height: 1.1;
+            }
+
+            .project-description {
+                font-size: 1rem;
+                color: var(--color-text-muted);
+                line-height: 1.8;
+                margin-bottom: 40px;
+                max-width: 450px;
+            }
+
+            .project-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-bottom: 40px;
+            }
+
+            .project-tag {
+                padding: 8px 20px;
+                background: transparent;
+                border: 1px solid var(--color-border);
+                border-radius: 100px;
+                font-size: 0.8125rem;
+                color: var(--color-text-muted);
+                transition: all 0.3s ease;
+            }
+
+            .project-tag:hover {
+                background: var(--color-text);
+                color: var(--color-bg);
+                border-color: var(--color-text);
+            }
+
+            .project-link {
+                display: inline-flex;
+                align-items: center;
+                gap: 15px;
+                font-family: var(--font-display);
+                font-size: 0.875rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                padding: 15px 0;
+                border-bottom: 1px solid var(--color-text);
+                transition: gap 0.3s ease;
+            }
+
+            .project-link:hover {
+                gap: 25px;
+            }
+
+            .project-link svg {
+                width: 20px;
+                height: 20px;
+                transition: transform 0.3s ease;
+            }
+
+            .project-link:hover svg {
+                transform: translateX(5px);
+            }
+
+            /* Showcase Gallery */
+            .showcase {
+                padding: 100px 0;
+                overflow: hidden;
+            }
+
+            .showcase-track {
+                display: flex;
+                gap: 30px;
+                width: max-content;
+            }
+
+            .showcase-item {
+                width: 500px;
+                height: 350px;
+                border-radius: 8px;
+                overflow: hidden;
+                flex-shrink: 0;
+            }
+
+            .showcase-item img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                filter: grayscale(100%);
+                transition: filter 0.5s ease;
+            }
+
+            .showcase-item:hover img {
+                filter: grayscale(0%);
+            }
+
+            /* Stats Section */
+            .stats {
+                padding: 150px 50px;
+                background: var(--color-bg-secondary);
+            }
+
+            .stats-container {
+                max-width: 1400px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 60px;
+                text-align: center;
+            }
+
+            .stat-item {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            .stat-number {
+                font-family: var(--font-display);
+                font-size: clamp(3rem, 6vw, 5rem);
+                font-weight: 700;
+                letter-spacing: -0.02em;
+                color: var(--color-accent);
+                margin-bottom: 15px;
+            }
+
+            .stat-label {
+                font-size: 0.875rem;
+                text-transform: uppercase;
+                letter-spacing: 0.15em;
+                color: var(--color-text-muted);
+            }
+
+            /* CTA Section */
+            .cta {
+                padding: 200px 50px;
+                text-align: center;
+            }
+
+            .cta-container {
+                max-width: 900px;
+                margin: 0 auto;
+            }
+
+            .cta-title {
+                font-family: var(--font-display);
+                font-size: clamp(3rem, 8vw, 6rem);
+                font-weight: 800;
+                line-height: 1;
+                letter-spacing: -0.03em;
+                margin-bottom: 50px;
+            }
+
+            .cta-title span {
+                color: var(--color-accent);
+            }
+
+            .cta-button {
+                display: inline-flex;
+                align-items: center;
+                gap: 20px;
+                padding: 25px 60px;
+                background: var(--color-text);
+                color: var(--color-bg);
+                font-family: var(--font-display);
+                font-size: 1rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                border-radius: 100px;
+                transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+                text-decoration: none;
+                opacity: 1 !important;
+                visibility: visible !important;
+            }
+
+            .cta-button svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            .cta-button:hover {
+                transform: scale(1.05);
+                box-shadow: 0 20px 60px rgba(201, 169, 98, 0.3);
+            }
+
+            /* Footer */
+            .footer {
+                padding: 100px 50px 50px;
+                background: var(--color-bg-secondary);
+                border-top: 1px solid var(--color-border);
+            }
+
+            .footer-container {
+                max-width: 1400px;
+                margin: 0 auto;
+            }
+
+            .footer-top {
+                display: grid;
+                grid-template-columns: 2fr 1fr 1fr 1fr;
+                gap: 80px;
+                margin-bottom: 100px;
+            }
+
+            .footer-brand {
+                max-width: 350px;
+            }
+
+            .footer-logo {
+                font-family: var(--font-display);
+                font-size: 2rem;
+                font-weight: 800;
+                letter-spacing: -0.02em;
+                margin-bottom: 25px;
+            }
+
+            .footer-tagline {
+                font-size: 1rem;
+                color: var(--color-text-muted);
+                line-height: 1.8;
+            }
+
+            .footer-nav h4 {
+                font-family: var(--font-display);
+                font-size: 0.75rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.15em;
+                color: var(--color-text-muted);
+                margin-bottom: 30px;
+            }
+
+            .footer-nav ul {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .footer-nav a {
+                font-size: 0.9375rem;
+                color: var(--color-text);
+                transition: color 0.3s ease;
+            }
+
+            .footer-nav a:hover {
+                color: var(--color-accent);
+            }
+
+            .footer-bottom {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding-top: 50px;
+                border-top: 1px solid var(--color-border);
+            }
+
+            .footer-copyright {
+                font-size: 0.875rem;
+                color: var(--color-text-muted);
+            }
+
+            .footer-socials {
+                display: flex;
+                gap: 30px;
+            }
+
+            .footer-socials a {
+                font-size: 0.875rem;
+                color: var(--color-text-muted);
+                transition: color 0.3s ease;
+            }
+
+            .footer-socials a:hover {
+                color: var(--color-text);
+            }
+
+            /* Back to Top */
+            .back-to-top {
+                position: fixed;
+                bottom: 40px;
+                right: 40px;
+                width: 60px;
+                height: 60px;
+                background: var(--color-text);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                z-index: 100;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(20px);
+                transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            }
+
+            .back-to-top.visible {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            .back-to-top:hover {
+                transform: scale(1.1);
+            }
+
+            .back-to-top svg {
+                width: 20px;
+                height: 20px;
+                fill: var(--color-bg);
+            }
+
+            /* Custom Cursor */
+            .cursor {
+                width: 20px;
+                height: 20px;
+                border: 1px solid var(--color-text);
+                border-radius: 50%;
+                position: fixed;
+                pointer-events: none;
+                z-index: 9999;
+                transition:
+                    transform 0.15s ease,
+                    opacity 0.15s ease;
+                mix-blend-mode: difference;
+            }
+
+            .cursor.active {
+                transform: scale(2);
+            }
+
+            /* Responsive */
+            @media (max-width: 1200px) {
+                .services-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+
+                .footer-top {
+                    grid-template-columns: 1fr 1fr;
+                    gap: 60px;
+                }
+
+                .section-header {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+
+                .section-description {
+                    max-width: 100%;
+                }
+            }
+
+            @media (max-width: 992px) {
+                .project-card {
+                    grid-template-columns: 1fr;
+                    gap: 40px;
+                }
+
+                .project-card:nth-child(even) {
+                    direction: ltr;
+                }
+
+                .stats-container {
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 40px;
+                }
+
+                .hero-title {
+                    font-size: clamp(2.5rem, 10vw, 6rem);
+                }
+
+                .section-title {
+                    font-size: clamp(2rem, 5vw, 3.5rem);
+                }
+
+                .cta-title {
+                    font-size: clamp(2rem, 6vw, 4rem);
+                }
+
+                .services,
+                .projects,
+                .cta {
+                    padding: 120px 40px;
+                }
+
+                .stats {
+                    padding: 100px 40px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .navbar {
+                    padding: 20px 20px;
+                }
+
+                .logo {
+                    font-size: 1.2rem;
+                }
+
+                .nav-links {
+                    display: none;
+                }
+
+                .hero {
+                    padding: 0 20px 60px;
+                    min-height: 600px;
+                    align-items: center;
+                }
+
+                .hero-title {
+                    font-size: clamp(2rem, 12vw, 4rem);
+                    margin-bottom: 25px;
+                }
+
+                .hero-subtitle {
+                    font-size: 1rem;
+                    max-width: 100%;
+                }
+
+                .hero-scroll {
+                    display: none;
+                }
+
+                .services,
+                .projects,
+                .stats,
+                .cta,
+                .footer {
+                    padding-left: 20px;
+                    padding-right: 20px;
+                }
+
+                .services,
+                .projects,
+                .cta {
+                    padding-top: 80px;
+                    padding-bottom: 80px;
+                }
+
+                .section-header {
+                    margin-bottom: 60px;
+                }
+
+                .section-title {
+                    font-size: clamp(1.75rem, 6vw, 2.5rem);
+                }
+
+                .services-grid {
+                    grid-template-columns: 1fr;
+                    gap: 1px;
+                }
+
+                .service-item {
+                    padding: 40px 25px;
+                }
+
+                .service-title {
+                    font-size: 1.4rem;
+                }
+
+                .projects-grid {
+                    gap: 60px;
+                    margin-top: 60px;
+                }
+
+                .project-card {
+                    gap: 25px;
+                }
+
+                .project-title {
+                    font-size: clamp(1.5rem, 5vw, 2rem);
+                }
+
+                .project-description {
+                    font-size: 0.9375rem;
+                    margin-bottom: 25px;
+                }
+
+                .project-tags {
+                    gap: 8px;
+                    margin-bottom: 25px;
+                }
+
+                .project-tag {
+                    padding: 6px 14px;
+                    font-size: 0.75rem;
+                }
+
+                .project-content {
+                    padding: 20px 0;
+                }
+
+                .showcase-item {
+                    width: 300px;
+                    height: 220px;
+                }
+
+                .stats {
+                    padding: 80px 20px;
+                }
+
+                .stats-container {
+                    grid-template-columns: 1fr 1fr;
+                    gap: 30px;
+                }
+
+                .stat-number {
+                    font-size: clamp(2rem, 10vw, 3rem);
+                }
+
+                .stat-label {
+                    font-size: 0.75rem;
+                    letter-spacing: 0.1em;
+                }
+
+                .cta-title {
+                    font-size: clamp(1.75rem, 7vw, 3rem);
+                    margin-bottom: 30px;
+                }
+
+                .cta-button {
+                    padding: 18px 40px;
+                    font-size: 0.875rem;
+                }
+
+                .cta-button svg {
+                    width: 18px;
+                    height: 18px;
+                }
+
+                .footer {
+                    padding: 60px 20px 40px;
+                }
+
+                .footer-top {
+                    grid-template-columns: 1fr;
+                    gap: 40px;
+                    margin-bottom: 60px;
+                }
+
+                .footer-brand {
+                    max-width: 100%;
+                }
+
+                .footer-logo {
+                    font-size: 1.5rem;
+                }
+
+                .footer-tagline {
+                    font-size: 0.9375rem;
+                }
+
+                .footer-nav h4 {
+                    margin-bottom: 20px;
+                }
+
+                .footer-nav ul {
+                    gap: 12px;
+                }
+
+                .footer-bottom {
+                    flex-direction: column;
+                    gap: 20px;
+                    text-align: center;
+                    padding-top: 30px;
+                }
+
+                .footer-socials {
+                    gap: 20px;
+                }
+
+                .back-to-top {
+                    width: 50px;
+                    height: 50px;
+                    bottom: 25px;
+                    right: 25px;
+                }
+
+                .cursor {
+                    display: none;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .hero {
+                    padding: 0 15px 50px;
+                }
+
+                .hero-title {
+                    font-size: clamp(1.75rem, 14vw, 3rem);
+                }
+
+                .hero-subtitle {
+                    font-size: 0.9375rem;
+                }
+
+                .services,
+                .projects,
+                .stats,
+                .cta,
+                .footer {
+                    padding-left: 15px;
+                    padding-right: 15px;
+                }
+
+                .section-label {
+                    font-size: 0.6875rem;
+                }
+
+                .section-title {
+                    font-size: clamp(1.5rem, 7vw, 2rem);
+                }
+
+                .service-item {
+                    padding: 30px 20px;
+                }
+
+                .service-number {
+                    margin-bottom: 25px;
+                }
+
+                .service-title {
+                    font-size: 1.25rem;
+                    margin-bottom: 15px;
+                }
+
+                .service-description {
+                    font-size: 0.875rem;
+                }
+
+                .project-number {
+                    margin-bottom: 20px;
+                }
+
+                .project-title {
+                    font-size: 1.4rem;
+                    margin-bottom: 15px;
+                }
+
+                .project-link {
+                    font-size: 0.8125rem;
+                    padding: 12px 0;
+                }
+
+                .showcase-item {
+                    width: 250px;
+                    height: 180px;
+                }
+
+                .stats-container {
+                    gap: 25px;
+                }
+
+                .stat-number {
+                    font-size: clamp(1.75rem, 12vw, 2.5rem);
+                    margin-bottom: 10px;
+                }
+
+                .cta-title {
+                    font-size: clamp(1.5rem, 8vw, 2.5rem);
+                }
+
+                .cta-button {
+                    padding: 16px 35px;
+                    font-size: 0.8125rem;
+                    gap: 15px;
+                }
+
+                .footer-top {
+                    gap: 35px;
+                }
+
+                .footer-nav {
+                    width: 100%;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Custom Cursor -->
+        <div class="cursor" id="cursor"></div>
+
+        <!-- Loading Screen -->
+        <div class="loader" id="loader">
+            <div class="loader-text">
+                <span>M</span><span>O</span><span>T</span><span>V</span
+                ><span>N</span>
+            </div>
+            <div class="loader-bar"></div>
+        </div>
+
+        <!-- Navbar -->
+        <nav class="navbar">
+            <a href="#" class="logo">MOTVN</a>
+            <ul class="nav-links">
+                <li><a href="#work">Work</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Back to Top -->
+        <button class="back-to-top" id="backToTop" aria-label="Back to top">
+            <svg viewBox="0 0 24 24">
+                <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+            </svg>
+        </button>
+
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-bg">
+                <img
+                    src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1920&h=1080&fit=crop&q=80"
+                    alt="Abstract architectural photography"
+                />
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="line"><span>Crafting</span></span>
+                    <span class="line"><span>Digital</span></span>
+                    <span class="line"><span>Experiences</span></span>
+                </h1>
+                <p class="hero-subtitle">
+                    We build immersive web experiences with cutting-edge scroll
+                    animations, motion design, and interactive storytelling that
+                    captivate and convert.
+                </p>
+            </div>
+            <div class="hero-scroll">
+                <span>Scroll to explore</span>
+                <div class="hero-scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services" id="services">
+            <div class="services-container">
+                <div class="section-header">
+                    <div>
+                        <p class="section-label">What We Do</p>
+                        <h2 class="section-title">
+                            Services built around your creative vision
+                        </h2>
+                    </div>
+                    <p class="section-description">
+                        We combine strategy, design, and technology to create
+                        digital experiences that stand out and drive results.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-item">
+                        <span class="service-number">01</span>
+                        <h3 class="service-title">Motion Design</h3>
+                        <p class="service-description">
+                            Scroll-triggered animations, parallax effects, and
+                            micro-interactions that bring your brand to life.
+                        </p>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-number">02</span>
+                        <h3 class="service-title">Creative Development</h3>
+                        <p class="service-description">
+                            Custom-built websites with GSAP, Three.js, and WebGL
+                            for immersive digital experiences.
+                        </p>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-number">03</span>
+                        <h3 class="service-title">Brand Identity</h3>
+                        <p class="service-description">
+                            Strategic visual systems that communicate your story
+                            and resonate with your audience.
+                        </p>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-number">04</span>
+                        <h3 class="service-title">UI/UX Design</h3>
+                        <p class="service-description">
+                            User-centered interfaces that balance aesthetics
+                            with functionality and conversion.
+                        </p>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-number">05</span>
+                        <h3 class="service-title">Interactive Prototypes</h3>
+                        <p class="service-description">
+                            High-fidelity prototypes that test ideas and
+                            validate concepts before development.
+                        </p>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-number">06</span>
+                        <h3 class="service-title">Performance Optimization</h3>
+                        <p class="service-description">
+                            60fps animations and blazing-fast load times for
+                            seamless user experiences.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="projects" id="work">
+            <div class="projects-container">
+                <div class="section-header">
+                    <div>
+                        <p class="section-label">Selected Work</p>
+                        <h2 class="section-title">Projects we're proud of</h2>
+                    </div>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <article class="project-card">
+                        <a href="project1/index.html" class="project-image">
+                            <img
+                                src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&h=750&fit=crop&q=80"
+                                alt="Mountain landscape with parallax effect"
+                            />
+                            <div class="project-image-overlay"></div>
+                        </a>
+                        <div class="project-content">
+                            <span class="project-number">01 / 07</span>
+                            <h3 class="project-title">
+                                Smooth Scroll Parallax
+                            </h3>
+                            <p class="project-description">
+                                Multi-layered parallax experience with
+                                depth-aware animations. Elements move at
+                                different velocities creating an immersive sense
+                                of space and dimension.
+                            </p>
+                            <div class="project-tags">
+                                <span class="project-tag">GSAP</span>
+                                <span class="project-tag">Lenis</span>
+                                <span class="project-tag">Parallax</span>
+                                <span class="project-tag">ScrollTrigger</span>
+                            </div>
+                            <a href="project1/index.html" class="project-link">
+                                View Project
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="project-card">
+                        <a href="project2/index.html" class="project-image">
+                            <img
+                                src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=750&fit=crop&q=80"
+                                alt="Modern interior design space"
+                            />
+                            <div class="project-image-overlay"></div>
+                        </a>
+                        <div class="project-content">
+                            <span class="project-number">02 / 07</span>
+                            <h3 class="project-title">Horizontal Scroll</h3>
+                            <p class="project-description">
+                                Seamless horizontal scrolling experience with
+                                pinned sections. Navigate through content like
+                                flipping through a premium editorial magazine.
+                            </p>
+                            <div class="project-tags">
+                                <span class="project-tag">GSAP</span>
+                                <span class="project-tag">Lenis</span>
+                                <span class="project-tag">Horizontal</span>
+                                <span class="project-tag">Pin</span>
+                            </div>
+                            <a href="project2/index.html" class="project-link">
+                                View Project
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="project-card">
+                        <a href="project3/index.html" class="project-image">
+                            <img
+                                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=750&fit=crop&q=80"
+                                alt="Typography and design layout"
+                            />
+                            <div class="project-image-overlay"></div>
+                        </a>
+                        <div class="project-content">
+                            <span class="project-number">03 / 07</span>
+                            <h3 class="project-title">Reveal Animations</h3>
+                            <p class="project-description">
+                                Sophisticated text reveals with
+                                character-by-character animations. Staggered
+                                timing and easing create rhythm and visual
+                                hierarchy.
+                            </p>
+                            <div class="project-tags">
+                                <span class="project-tag">GSAP</span>
+                                <span class="project-tag">Lenis</span>
+                                <span class="project-tag">Text Effects</span>
+                                <span class="project-tag">Reveal</span>
+                            </div>
+                            <a href="project3/index.html" class="project-link">
+                                View Project
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 4 -->
+                    <article class="project-card">
+                        <a href="project4/index.html" class="project-image">
+                            <img
+                                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=750&fit=crop&q=80"
+                                alt="Abstract fluid shapes"
+                            />
+                            <div class="project-image-overlay"></div>
+                        </a>
+                        <div class="project-content">
+                            <span class="project-number">04 / 07</span>
+                            <h3 class="project-title">Morphing Shapes</h3>
+                            <p class="project-description">
+                                Organic blob animations with custom cursor
+                                interactions. Glassmorphism layers create depth
+                                and visual interest throughout the experience.
+                            </p>
+                            <div class="project-tags">
+                                <span class="project-tag">GSAP</span>
+                                <span class="project-tag">Lenis</span>
+                                <span class="project-tag">Morphing</span>
+                                <span class="project-tag">Cursor</span>
+                            </div>
+                            <a href="project4/index.html" class="project-link">
+                                View Project
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 5 -->
+                    <article class="project-card">
+                        <a href="project5/index.html" class="project-image">
+                            <img
+                                src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&h=750&fit=crop&q=80"
+                                alt="Modern office architecture"
+                            />
+                            <div class="project-image-overlay"></div>
+                        </a>
+                        <div class="project-content">
+                            <span class="project-number">05 / 07</span>
+                            <h3 class="project-title">Fixed Sections</h3>
+                            <p class="project-description">
+                                Layered fixed elements with complex transition
+                                choreography. Multiple content layers interact
+                                creating compelling visual narratives.
+                            </p>
+                            <div class="project-tags">
+                                <span class="project-tag">GSAP</span>
+                                <span class="project-tag">Lenis</span>
+                                <span class="project-tag">Fixed</span>
+                                <span class="project-tag">Transitions</span>
+                            </div>
+                            <a href="project5/index.html" class="project-link">
+                                View Project
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 6 -->
+                    <article class="project-card">
+                        <a href="project6/index.html" class="project-image">
+                            <img
+                                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=750&fit=crop&q=80"
+                                alt="Luxury fashion retail display"
+                            />
+                            <div class="project-image-overlay"></div>
+                        </a>
+                        <div class="project-content">
+                            <span class="project-number">06 / 07</span>
+                            <h3 class="project-title">Brand Showcase</h3>
+                            <p class="project-description">
+                                Premium brand presentation with scroll-driven
+                                reveals. Fashion, lifestyle, and luxury
+                                aesthetics combined with fluid motion design.
+                            </p>
+                            <div class="project-tags">
+                                <span class="project-tag">GSAP</span>
+                                <span class="project-tag">Lenis</span>
+                                <span class="project-tag">Brands</span>
+                                <span class="project-tag">Showcase</span>
+                            </div>
+                            <a href="project6/index.html" class="project-link">
+                                View Project
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 7 -->
+                    <article class="project-card">
+                        <a href="project7/index.html" class="project-image">
+                            <img
+                                src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1200&h=750&fit=crop&q=80"
+                                alt="Cinema film production set"
+                            />
+                            <div class="project-image-overlay"></div>
+                        </a>
+                        <div class="project-content">
+                            <span class="project-number">07 / 07</span>
+                            <h3 class="project-title">Cinematic Reels</h3>
+                            <p class="project-description">
+                                Immersive film production experience with
+                                video-driven storytelling. Theatrical curtain
+                                reveals, film grain effects, and cinematic
+                                transitions.
+                            </p>
+                            <div class="project-tags">
+                                <span class="project-tag">GSAP</span>
+                                <span class="project-tag">Lenis</span>
+                                <span class="project-tag">Video</span>
+                                <span class="project-tag">Cinema</span>
+                            </div>
+                            <a href="project7/index.html" class="project-link">
+                                View Project
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Showcase Gallery -->
+        <section class="showcase">
+            <div class="showcase-track" id="showcaseTrack">
+                <div class="showcase-item">
+                    <img
+                        src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1000&h=700&fit=crop&q=80"
+                        alt="Abstract design"
+                    />
+                </div>
+                <div class="showcase-item">
+                    <img
+                        src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1000&h=700&fit=crop&q=80"
+                        alt="Nature landscape"
+                    />
+                </div>
+                <div class="showcase-item">
+                    <img
+                        src="https://images.unsplash.com/photo-1545239351-ef35f43d514b?w=1000&h=700&fit=crop&q=80"
+                        alt="Architecture"
+                    />
+                </div>
+                <div class="showcase-item">
+                    <img
+                        src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=1000&h=700&fit=crop&q=80"
+                        alt="Abstract art"
+                    />
+                </div>
+                <div class="showcase-item">
+                    <img
+                        src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=1000&h=700&fit=crop&q=80"
+                        alt="Minimal design"
+                    />
+                </div>
+                <div class="showcase-item">
+                    <img
+                        src="https://images.unsplash.com/photo-1557683316-973673baf926?w=1000&h=700&fit=crop&q=80"
+                        alt="Gradient abstract"
+                    />
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats" id="about">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="47">0</div>
+                    <div class="stat-label">Projects Delivered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="12">0</div>
+                    <div class="stat-label">Awards Won</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="5">0</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="100">0</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta" id="contact">
+            <div class="cta-container">
+                <h2 class="cta-title">
+                    Let's create something <span>remarkable</span> together
+                </h2>
+                <a href="mailto:hello@motvn.studio" class="cta-button">
+                    Start a Project
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <div class="footer-logo">MOTVN</div>
+                        <p class="footer-tagline">
+                            Crafting immersive digital experiences with
+                            cutting-edge scroll animations, motion design, and
+                            interactive storytelling.
+                        </p>
+                    </div>
+
+                    <nav class="footer-nav">
+                        <h4>Work</h4>
+                        <ul>
+                            <li><a href="project1/index.html">Parallax</a></li>
+                            <li>
+                                <a href="project2/index.html">Horizontal</a>
+                            </li>
+                            <li><a href="project3/index.html">Reveals</a></li>
+                            <li><a href="project4/index.html">Morphing</a></li>
+                            <li><a href="project5/index.html">Fixed</a></li>
+                            <li><a href="project6/index.html">Brands</a></li>
+                            <li><a href="project7/index.html">Cinema</a></li>
+                        </ul>
+                    </nav>
+
+                    <nav class="footer-nav">
+                        <h4>Studio</h4>
+                        <ul>
+                            <li><a href="#services">Services</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#work">Work</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </nav>
+
+                    <nav class="footer-nav">
+                        <h4>Connect</h4>
+                        <ul>
+                            <li><a href="#">Twitter / X</a></li>
+                            <li><a href="#">Instagram</a></li>
+                            <li><a href="#">Dribbble</a></li>
+                            <li><a href="#">LinkedIn</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <div class="footer-bottom">
+                    <p class="footer-copyright">
+                        2024 MOTVN Studio. All rights reserved.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="#">Privacy</a>
+                        <a href="#">Terms</a>
+                        <a href="#">Cookies</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Lenis Smooth Scroll -->
+        <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1/bundled/lenis.min.js"></script>
+        <!-- GSAP -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+        <script>
+            // Custom Cursor
+            const cursor = document.getElementById("cursor");
+            let mouseX = 0,
+                mouseY = 0;
+            let cursorX = 0,
+                cursorY = 0;
+
+            document.addEventListener("mousemove", (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+
+            function animateCursor() {
+                cursorX += (mouseX - cursorX) * 0.1;
+                cursorY += (mouseY - cursorY) * 0.1;
+                cursor.style.left = cursorX - 10 + "px";
+                cursor.style.top = cursorY - 10 + "px";
+                requestAnimationFrame(animateCursor);
+            }
+            animateCursor();
+
+            // Cursor hover effects
+            document
+                .querySelectorAll("a, button, .project-card, .service-item")
+                .forEach((el) => {
+                    el.addEventListener("mouseenter", () =>
+                        cursor.classList.add("active"),
+                    );
+                    el.addEventListener("mouseleave", () =>
+                        cursor.classList.remove("active"),
+                    );
+                });
+
+            // Initialize Lenis
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                orientation: "vertical",
+                gestureOrientation: "vertical",
+                smoothWheel: true,
+                wheelMultiplier: 1,
+                smoothTouch: false,
+                touchMultiplier: 2,
+                infinite: false,
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            // Connect Lenis to GSAP
+            lenis.on("scroll", ScrollTrigger.update);
+            gsap.ticker.add((time) => lenis.raf(time * 1000));
+            gsap.ticker.lagSmoothing(0);
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Loading Animation
+            const loader = document.getElementById("loader");
+            const loaderText = loader.querySelectorAll(".loader-text span");
+            const loaderBar = loader.querySelector(".loader-bar");
+
+            gsap.timeline()
+                .to(loaderText, {
+                    y: 0,
+                    duration: 0.8,
+                    stagger: 0.1,
+                    ease: "power3.out",
+                })
+                .to(
+                    loaderBar.querySelector("::after") || loaderBar,
+                    {
+                        width: "100%",
+                        duration: 1.5,
+                        ease: "power2.inOut",
+                        onComplete: () => {
+                            gsap.to(loader, {
+                                yPercent: -100,
+                                duration: 1,
+                                ease: "power3.inOut",
+                                onComplete: () => {
+                                    loader.style.display = "none";
+                                    animateHero();
+                                },
+                            });
+                        },
+                    },
+                    "-=0.3",
+                );
+
+            // Animate loader bar with CSS
+            gsap.to(".loader-bar::after", {
+                "--width": "100%",
+            });
+
+            // Fallback for loader bar
+            setTimeout(() => {
+                const bar = document.createElement("div");
+                bar.style.cssText = `
+                position: absolute;
+                left: 0;
+                top: 0;
+                height: 100%;
+                background: #f5f5f3;
+                width: 0;
+            `;
+                loaderBar.appendChild(bar);
+                gsap.to(bar, {
+                    width: "100%",
+                    duration: 1.5,
+                    ease: "power2.inOut",
+                });
+            }, 800);
+
+            // Hero Animation
+            function animateHero() {
+                const tl = gsap.timeline();
+
+                tl.to(".hero-title .line span", {
+                    y: 0,
+                    duration: 1.2,
+                    stagger: 0.15,
+                    ease: "power3.out",
+                })
+                    .to(
+                        ".hero-subtitle",
+                        {
+                            opacity: 1,
+                            y: 0,
+                            duration: 1,
+                            ease: "power3.out",
+                        },
+                        "-=0.6",
+                    )
+                    .to(
+                        ".hero-scroll",
+                        {
+                            opacity: 1,
+                            duration: 0.8,
+                            ease: "power2.out",
+                        },
+                        "-=0.4",
+                    );
+            }
+
+            // Hero Parallax
+            gsap.to(".hero-bg img", {
+                yPercent: 30,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: ".hero",
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: true,
+                },
+            });
+
+            // Service Items Animation
+            gsap.utils.toArray(".service-item").forEach((item, i) => {
+                gsap.to(item, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: item,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse",
+                    },
+                    delay: (i * 0.1) % 0.3,
+                });
+            });
+
+            // Project Cards Animation
+            gsap.utils.toArray(".project-card").forEach((card, i) => {
+                const image = card.querySelector(".project-image");
+                const overlay = card.querySelector(".project-image-overlay");
+                const content = card.querySelector(".project-content");
+
+                gsap.to(card, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 80%",
+                        toggleActions: "play none none reverse",
+                    },
+                });
+
+                // Image reveal
+                gsap.to(overlay, {
+                    scaleX: 0,
+                    duration: 1.2,
+                    ease: "power3.inOut",
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 70%",
+                        toggleActions: "play none none reverse",
+                    },
+                });
+
+                // Parallax on images
+                gsap.to(image.querySelector("img"), {
+                    yPercent: -10,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: true,
+                    },
+                });
+            });
+
+            // Showcase Horizontal Scroll
+            const showcaseTrack = document.getElementById("showcaseTrack");
+            const showcaseItems =
+                showcaseTrack.querySelectorAll(".showcase-item");
+
+            gsap.to(showcaseTrack, {
+                x: () => -(showcaseTrack.scrollWidth - window.innerWidth + 100),
+                ease: "none",
+                scrollTrigger: {
+                    trigger: ".showcase",
+                    start: "top center",
+                    end: () =>
+                        `+=${showcaseTrack.scrollWidth - window.innerWidth}`,
+                    scrub: 1,
+                    pin: false,
+                },
+            });
+
+            // Stats Counter Animation
+            gsap.utils.toArray(".stat-item").forEach((item, i) => {
+                const number = item.querySelector(".stat-number");
+                const target = parseInt(number.dataset.count);
+
+                gsap.to(item, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: "power3.out",
+                    delay: i * 0.15,
+                    scrollTrigger: {
+                        trigger: ".stats",
+                        start: "top 80%",
+                        toggleActions: "play none none reverse",
+                    },
+                });
+
+                // Counter
+                ScrollTrigger.create({
+                    trigger: ".stats",
+                    start: "top 80%",
+                    onEnter: () => {
+                        gsap.to(number, {
+                            innerText: target,
+                            duration: 2,
+                            ease: "power2.out",
+                            snap: { innerText: 1 },
+                            onUpdate: function () {
+                                number.textContent = Math.round(
+                                    this.targets()[0].innerText,
+                                );
+                            },
+                        });
+                    },
+                    once: true,
+                });
+            });
+
+            // Back to Top Button
+            const backToTop = document.getElementById("backToTop");
+
+            lenis.on("scroll", ({ scroll }) => {
+                if (scroll > 500) {
+                    backToTop.classList.add("visible");
+                } else {
+                    backToTop.classList.remove("visible");
+                }
+            });
+
+            backToTop.addEventListener("click", () => {
+                lenis.scrollTo(0, { duration: 2 });
+            });
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+                anchor.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(
+                        this.getAttribute("href"),
+                    );
+                    if (target) {
+                        lenis.scrollTo(target, { duration: 1.5, offset: -50 });
+                    }
+                });
+            });
+
+            // Section Headers Animation
+            gsap.utils.toArray(".section-header").forEach((header) => {
+                gsap.from(
+                    header.querySelectorAll(
+                        ".section-label, .section-title, .section-description",
+                    ),
+                    {
+                        opacity: 0,
+                        y: 50,
+                        duration: 1,
+                        stagger: 0.2,
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: header,
+                            start: "top 80%",
+                            toggleActions: "play none none reverse",
+                        },
+                    },
+                );
+            });
+
+            // CTA Animation - with immediate visibility fallback
+            ScrollTrigger.create({
+                trigger: ".cta",
+                start: "top 85%",
+                onEnter: () => {
+                    gsap.to(".cta-title", {
+                        opacity: 1,
+                        y: 0,
+                        duration: 1,
+                        ease: "power3.out"
+                    });
+                    gsap.to(".cta-button", {
+                        opacity: 1,
+                        y: 0,
+                        duration: 1,
+                        delay: 0.2,
+                        ease: "power3.out"
+                    });
+                },
+                once: true
+            });
+
+            // Ensure CTA button is always visible after page load
+            setTimeout(() => {
+                const ctaButton = document.querySelector(".cta-button");
+                if (ctaButton && getComputedStyle(ctaButton).opacity === "0") {
+                    ctaButton.style.opacity = "1";
+                    ctaButton.style.transform = "translateY(0)";
+                }
+            }, 3000);
+
+            // Footer Animation
+            gsap.from(".footer-top > *", {
+                opacity: 0,
+                y: 40,
+                duration: 0.8,
+                stagger: 0.1,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: ".footer",
+                    start: "top 90%",
+                    toggleActions: "play none none reverse",
+                },
+            });
+        </script>
+    </body>
+</html>

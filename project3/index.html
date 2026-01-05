@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Text Reveals | Typography Animation Experience - MOTVN Studio</title>
+    <meta name="description" content="Sophisticated text reveals with character-by-character animations. Staggered timing and easing create rhythm and visual hierarchy.">
+    <meta name="keywords" content="text animation, reveal effects, GSAP, typography, web animation, split text, character animation">
+    <meta name="author" content="MOTVN Studio">
+    <meta property="og:title" content="Text Reveals | MOTVN Studio">
+    <meta property="og:description" content="Sophisticated text reveals with character-by-character animations">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&h=630&fit=crop">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://motvn.studio/project3">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-bg: #0c0c0c;
+            --color-bg-secondary: #141414;
+            --color-text: #f5f5f3;
+            --color-text-muted: #888888;
+            --color-accent: #c9a962;
+            --color-border: rgba(245, 245, 243, 0.08);
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-bg);
+            color: var(--color-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 25px 50px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 50px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--color-text);
+            transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Back Button */
+        .back-home {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 30px;
+            background: var(--color-text);
+            color: var(--color-bg);
+            font-family: var(--font-display);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 100px;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .back-home.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-home:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-home svg {
+            width: 18px;
+            height: 18px;
+            transform: rotate(180deg);
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 1200px;
+            padding: 0 40px;
+        }
+
+        .hero-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--color-accent);
+            margin-bottom: 40px;
+            opacity: 0;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(4rem, 12vw, 12rem);
+            font-weight: 800;
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+        }
+
+        .hero-title .word {
+            display: inline-block;
+            overflow: hidden;
+        }
+
+        .hero-title .char {
+            display: inline-block;
+            transform: translateY(100%);
+        }
+
+        /* Sections */
+        .section {
+            min-height: 100vh;
+            padding: 200px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-container {
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        /* Text Reveal Styles */
+        .reveal-block {
+            padding: 80px;
+            background: var(--color-bg-secondary);
+            border-radius: 16px;
+            border: 1px solid var(--color-border);
+            margin-bottom: 100px;
+            opacity: 0;
+            transform: translateY(60px);
+        }
+
+        .reveal-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .reveal-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-accent);
+            margin-bottom: 30px;
+        }
+
+        .reveal-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 30px;
+        }
+
+        .reveal-text {
+            font-size: 1.125rem;
+            color: var(--color-text-muted);
+            line-height: 1.9;
+            max-width: 700px;
+        }
+
+        /* Large Text Reveal */
+        .large-text-reveal {
+            padding: 150px 50px;
+            text-align: center;
+        }
+
+        .large-text {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+        }
+
+        .large-text .line {
+            display: block;
+            overflow: hidden;
+        }
+
+        .large-text .word {
+            display: inline-block;
+            transform: translateY(100%);
+        }
+
+        /* Split Character Section */
+        .split-section {
+            padding: 150px 50px;
+            background: var(--color-bg-secondary);
+            text-align: center;
+        }
+
+        .split-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-text-muted);
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .split-text {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .split-text .char {
+            display: inline-block;
+            transform: translateY(100%) rotate(15deg);
+            opacity: 0;
+        }
+
+        .split-text .accent {
+            color: var(--color-accent);
+        }
+
+        /* Stagger Section */
+        .stagger-section {
+            padding: 150px 50px;
+        }
+
+        .stagger-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .stagger-item {
+            padding: 50px;
+            background: var(--color-bg-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--color-border);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .stagger-number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--color-accent);
+            margin-bottom: 20px;
+        }
+
+        .stagger-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .stagger-text {
+            font-size: 0.9375rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+
+        /* Typewriter Section */
+        .typewriter-section {
+            padding: 200px 50px;
+            text-align: center;
+        }
+
+        .typewriter-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .typewriter-text {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 600;
+            line-height: 1.4;
+            letter-spacing: -0.02em;
+        }
+
+        .typewriter-text .char {
+            opacity: 0;
+        }
+
+        .typewriter-text .accent {
+            color: var(--color-accent);
+        }
+
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1em;
+            background: var(--color-accent);
+            margin-left: 5px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Footer */
+        .footer {
+            padding: 100px 50px 50px;
+            background: var(--color-bg-secondary);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-brand {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: 50px;
+        }
+
+        .footer-nav a {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav a:hover {
+            color: var(--color-text);
+        }
+
+        .footer-copyright {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stagger-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 20px 25px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section {
+                padding: 100px 25px;
+            }
+
+            .reveal-block {
+                padding: 50px 30px;
+            }
+
+            .large-text-reveal,
+            .split-section,
+            .stagger-section,
+            .typewriter-section {
+                padding: 100px 25px;
+            }
+
+            .footer {
+                padding: 60px 25px 40px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 25px;
+            }
+
+            .back-home {
+                left: 50%;
+                transform: translateX(-50%) translateY(20px);
+            }
+
+            .back-home.visible {
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="../index.html" class="logo">MOTVN</a>
+        <ul class="nav-links">
+            <li><a href="#reveals">Reveals</a></li>
+            <li><a href="../index.html">All Projects</a></li>
+        </ul>
+    </nav>
+
+    <!-- Back to Home Button -->
+    <a href="../index.html" class="back-home" id="backHome">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+        Back to Projects
+    </a>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-label">Project 03</p>
+            <h1 class="hero-title">
+                <span class="word"><span class="char">R</span><span class="char">e</span><span class="char">v</span><span class="char">e</span><span class="char">a</span><span class="char">l</span></span>
+                <span class="word"><span class="char">&nbsp;</span></span>
+                <span class="word"><span class="char">E</span><span class="char">f</span><span class="char">f</span><span class="char">e</span><span class="char">c</span><span class="char">t</span><span class="char">s</span></span>
+            </h1>
+        </div>
+    </section>
+
+    <!-- Reveal Blocks Section -->
+    <section class="section" id="reveals">
+        <div class="section-container">
+            <div class="reveal-block">
+                <span class="reveal-label">Technique 01</span>
+                <h2 class="reveal-title">Character by Character</h2>
+                <p class="reveal-text">Each character is wrapped in a span and animated individually with staggered delays. This creates a typewriter-like effect that draws attention to the text and makes it feel dynamic and alive.</p>
+            </div>
+
+            <div class="reveal-block">
+                <span class="reveal-label">Technique 02</span>
+                <h2 class="reveal-title">Line by Line Reveals</h2>
+                <p class="reveal-text">Text is split into lines and each line animates from below its container. The overflow hidden on the parent creates a clean reveal effect that feels polished and professional.</p>
+            </div>
+
+            <div class="reveal-block">
+                <span class="reveal-label">Technique 03</span>
+                <h2 class="reveal-title">Rotational Entry</h2>
+                <p class="reveal-text">Adding rotation to the initial state creates a more dramatic entrance. Characters appear to flip or tumble into place, adding personality and visual interest to the animation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Large Text Reveal -->
+    <section class="large-text-reveal">
+        <div class="large-text">
+            <div class="line">
+                <span class="word">Typography</span>
+            </div>
+            <div class="line">
+                <span class="word">In</span>
+                <span class="word">&nbsp;</span>
+                <span class="word">Motion</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Split Character Section -->
+    <section class="split-section">
+        <p class="split-label">Character Animation</p>
+        <div class="split-text">
+            <span class="char">C</span><span class="char">r</span><span class="char">e</span><span class="char">a</span><span class="char">t</span><span class="char">i</span><span class="char">v</span><span class="char">e</span>
+            <span class="char">&nbsp;</span>
+            <span class="char accent">T</span><span class="char accent">y</span><span class="char accent">p</span><span class="char accent">o</span><span class="char accent">g</span><span class="char accent">r</span><span class="char accent">a</span><span class="char accent">p</span><span class="char accent">h</span><span class="char accent">y</span>
+        </div>
+    </section>
+
+    <!-- Stagger Section -->
+    <section class="stagger-section">
+        <div class="stagger-container">
+            <div class="stagger-item">
+                <div class="stagger-number">01</div>
+                <h3 class="stagger-title">Timing</h3>
+                <p class="stagger-text">Precise timing control through GSAP's timeline and stagger properties creates rhythm in animations.</p>
+            </div>
+            <div class="stagger-item">
+                <div class="stagger-number">02</div>
+                <h3 class="stagger-title">Easing</h3>
+                <p class="stagger-text">Custom easing functions like power3, back, and elastic add personality and weight to text reveals.</p>
+            </div>
+            <div class="stagger-item">
+                <div class="stagger-number">03</div>
+                <h3 class="stagger-title">Hierarchy</h3>
+                <p class="stagger-text">Staggered delays establish visual hierarchy, guiding the eye through content naturally.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Typewriter Section -->
+    <section class="typewriter-section">
+        <div class="typewriter-container">
+            <p class="typewriter-text">
+                <span class="char">W</span><span class="char">e</span><span class="char">&nbsp;</span><span class="char">c</span><span class="char">r</span><span class="char">a</span><span class="char">f</span><span class="char">t</span><span class="char">&nbsp;</span><span class="char accent">e</span><span class="char accent">x</span><span class="char accent">p</span><span class="char accent">e</span><span class="char accent">r</span><span class="char accent">i</span><span class="char accent">e</span><span class="char accent">n</span><span class="char accent">c</span><span class="char accent">e</span><span class="char accent">s</span><span class="char">&nbsp;</span><span class="char">t</span><span class="char">h</span><span class="char">a</span><span class="char">t</span><span class="char">&nbsp;</span><span class="char">c</span><span class="char">a</span><span class="char">p</span><span class="char">t</span><span class="char">i</span><span class="char">v</span><span class="char">a</span><span class="char">t</span><span class="char">e</span>
+                <span class="typewriter-cursor"></span>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">MOTVN</div>
+            <nav class="footer-nav">
+                <a href="../project1/index.html">Parallax</a>
+                <a href="../project2/index.html">Horizontal</a>
+                <a href="../project4/index.html">Morphing</a>
+                <a href="../project5/index.html">Fixed</a>
+                <a href="../project6/index.html">Brands</a>
+                <a href="../project7/index.html">Cinema</a>
+            </nav>
+            <p class="footer-copyright">2024 MOTVN Studio</p>
+        </div>
+    </footer>
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1/bundled/lenis.min.js"></script>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script>
+        // Initialize Lenis
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            gestureOrientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Connect Lenis to GSAP
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Animations
+        const heroTl = gsap.timeline({ delay: 0.5 });
+        
+        heroTl.to('.hero-label', {
+            opacity: 1,
+            duration: 0.8,
+            ease: 'power2.out'
+        })
+        .to('.hero-title .char', {
+            y: 0,
+            duration: 1,
+            ease: 'power3.out',
+            stagger: 0.03
+        }, '-=0.4');
+
+        // Reveal Blocks
+        gsap.utils.toArray('.reveal-block').forEach((block, i) => {
+            gsap.to(block, {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: block,
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+        // Large Text Reveal
+        gsap.utils.toArray('.large-text .word').forEach((word, i) => {
+            gsap.to(word, {
+                y: 0,
+                duration: 1.2,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.large-text-reveal',
+                    start: 'top 70%',
+                    toggleActions: 'play none none reverse'
+                },
+                delay: i * 0.1
+            });
+        });
+
+        // Split Character Animation
+        gsap.to('.split-label', {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power2.out',
+            scrollTrigger: {
+                trigger: '.split-section',
+                start: 'top 70%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        gsap.to('.split-text .char', {
+            y: 0,
+            rotation: 0,
+            opacity: 1,
+            duration: 0.8,
+            ease: 'back.out(1.7)',
+            stagger: 0.03,
+            scrollTrigger: {
+                trigger: '.split-section',
+                start: 'top 60%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        // Stagger Items
+        gsap.utils.toArray('.stagger-item').forEach((item, i) => {
+            gsap.to(item, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: 'power3.out',
+                delay: i * 0.15,
+                scrollTrigger: {
+                    trigger: '.stagger-section',
+                    start: 'top 70%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+        // Typewriter Effect
+        ScrollTrigger.create({
+            trigger: '.typewriter-section',
+            start: 'top 60%',
+            onEnter: () => {
+                gsap.to('.typewriter-text .char', {
+                    opacity: 1,
+                    duration: 0.02,
+                    stagger: 0.05,
+                    ease: 'none'
+                });
+            },
+            once: true
+        });
+
+        // Back to Home Button
+        const backHome = document.getElementById('backHome');
+        
+        lenis.on('scroll', ({ scroll }) => {
+            if (scroll > 400) {
+                backHome.classList.add('visible');
+            } else {
+                backHome.classList.remove('visible');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    lenis.scrollTo(target, { duration: 1.5, offset: -50 });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

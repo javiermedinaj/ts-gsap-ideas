@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Documentación técnica del proyecto Smooth Scroll Parallax - Cómo implementar efectos parallax con GSAP y Lenis">
+    <title>Documentación - Smooth Scroll Parallax</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            line-height: 1.8;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 50px;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 120px 50px 80px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin: 40px 0 20px;
+            color: #667eea;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin: 30px 0 15px;
+            color: #f093fb;
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .code-block {
+            background: #1a1a1a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        code {
+            font-family: 'Courier New', monospace;
+            color: #4facfe;
+            font-size: 0.9rem;
+        }
+
+        .code-block code {
+            display: block;
+            white-space: pre;
+        }
+
+        ul {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .highlight {
+            background: rgba(102, 126, 234, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 10px 20px;
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px solid #667eea;
+            border-radius: 5px;
+            color: #667eea;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: rgba(102, 126, 234, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html">← Volver al Proyecto</a>
+    </nav>
+
+    <div class="container">
+        <h1>Documentación Técnica</h1>
+        <p><strong>Proyecto:</strong> Smooth Scroll Parallax</p>
+        <p><strong>Tecnologías:</strong> GSAP 3.12, Lenis Smooth Scroll, ScrollTrigger</p>
+
+        <h2>¿Cómo funciona el Parallax Scroll?</h2>
+        <p>El efecto parallax crea una sensación de profundidad haciendo que diferentes elementos se muevan a velocidades distintas durante el scroll. Los elementos en el fondo se mueven más lento que los del frente, simulando profundidad visual.</p>
+
+        <h2>Configuración Inicial</h2>
+        
+        <h3>1. Inicializar Lenis</h3>
+        <div class="code-block">
+            <code>const lenis = new Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    wheelMultiplier: 1
+});
+
+function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);</code>
+        </div>
+        <p>Lenis proporciona el scroll suave base. La función <span class="highlight">raf</span> se ejecuta en cada frame para actualizar la posición del scroll.</p>
+
+        <h3>2. Conectar Lenis con GSAP ScrollTrigger</h3>
+        <div class="code-block">
+            <code>lenis.on('scroll', ScrollTrigger.update);
+
+gsap.ticker.add((time) => {
+    lenis.raf(time * 1000);
+});
+
+gsap.ticker.lagSmoothing(0);</code>
+        </div>
+        <p>Esta conexión permite que ScrollTrigger funcione correctamente con el scroll suave de Lenis.</p>
+
+        <h2>Implementación del Parallax</h2>
+
+        <h3>Parallax en el Background del Hero</h3>
+        <div class="code-block">
+            <code>gsap.to('.hero-bg', {
+    y: '-20%',
+    ease: 'none',
+    scrollTrigger: {
+        trigger: '.hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true
+    }
+});</code>
+        </div>
+        <p><strong>Explicación:</strong></p>
+        <ul>
+            <li><span class="highlight">y: '-20%'</span> - Mueve el elemento hacia arriba un 20%</li>
+            <li><span class="highlight">ease: 'none'</span> - Movimiento lineal sin aceleración</li>
+            <li><span class="highlight">scrub: true</span> - La animación está vinculada directamente al scroll</li>
+            <li><span class="highlight">start/end</span> - Define cuándo comienza y termina la animación</li>
+        </ul>
+
+        <h3>Parallax en Elementos de Contenido</h3>
+        <div class="code-block">
+            <code>gsap.utils.toArray('.parallax-item').forEach((item) => {
+    // Animación de entrada
+    gsap.to(item, {
+        opacity: 1,
+        y: 0,
+        scrollTrigger: {
+            trigger: item,
+            start: 'top 80%',
+            end: 'top 20%',
+            scrub: 1
+        }
+    });
+
+    // Efecto parallax continuo
+    gsap.to(item, {
+        y: -50,
+        ease: 'none',
+        scrollTrigger: {
+            trigger: item,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true
+        }
+    });
+});</code>
+        </div>
+        <p>Aquí combinamos dos animaciones:</p>
+        <ul>
+            <li><strong>Animación de entrada:</strong> El elemento aparece cuando entra en el viewport</li>
+            <li><strong>Parallax continuo:</strong> El elemento se mueve mientras está visible</li>
+        </ul>
+
+        <h3>Parallax en Imágenes</h3>
+        <div class="code-block">
+            <code>gsap.to(img.querySelector('img'), {
+    y: -100,
+    ease: 'none',
+    scrollTrigger: {
+        trigger: img,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true
+    }
+});</code>
+        </div>
+        <p>Las imágenes se mueven más rápido que sus contenedores, creando un efecto de profundidad más pronunciado.</p>
+
+        <h2>Optimizaciones de Performance</h2>
+        <ul>
+            <li><strong>Transform y Opacity:</strong> Usamos solo propiedades que pueden ser aceleradas por GPU</li>
+            <li><strong>will-change:</strong> Se puede agregar para elementos que se animan frecuentemente</li>
+            <li><strong>scrub:</strong> Vincula la animación directamente al scroll, evitando cálculos innecesarios</li>
+            <li><strong>ease: 'none':</strong> Para parallax continuo, evitamos funciones de easing costosas</li>
+        </ul>
+
+        <h2>Puntos Clave</h2>
+        <ul>
+            <li>El parallax funciona mejor con elementos que tienen suficiente altura</li>
+            <li>Los valores de <span class="highlight">y</span> negativos mueven elementos hacia arriba</li>
+            <li>Diferentes velocidades crean diferentes capas de profundidad</li>
+            <li>El <span class="highlight">scrub</span> debe ser <span class="highlight">true</span> para efectos parallax</li>
+        </ul>
+
+        <h2>Recursos</h2>
+        <ul>
+            <li><a href="https://greensock.com/docs/" style="color: #4facfe;">Documentación GSAP</a></li>
+            <li><a href="https://greensock.com/docs/v3/Plugins/ScrollTrigger" style="color: #4facfe;">ScrollTrigger Docs</a></li>
+            <li><a href="https://github.com/studio-freight/lenis" style="color: #4facfe;">Lenis GitHub</a></li>
+        </ul>
+
+        <a href="index.html" class="back-link">← Volver al Proyecto</a>
+    </div>
+</body>
+</html>
+
+
