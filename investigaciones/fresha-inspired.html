@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio Creativo - Inspirado en Fresha</title>
+    
+    <!-- Favicon SVG -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23c9a962' x='0' y='0' width='100' height='100'/></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <style>
+        :root {
+            --color-bg: #0c0c0c;
+            --color-bg-secondary: #141414;
+            --color-text: #f5f5f3;
+            --color-text-muted: #888888;
+            --color-accent: #c9a962;
+            --color-border: rgba(245, 245, 243, 0.08);
+            --color-blue: #1a5f7a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            background: rgba(12, 12, 12, 0.8);
+            border-bottom: 1px solid var(--color-border);
+        }
+        
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+        
+        .cta-button {
+            padding: 0.75rem 1.5rem;
+            background: var(--color-accent);
+            color: var(--color-bg);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 169, 98, 0.3);
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .hero-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+        
+        .hero-slide.active {
+            opacity: 1;
+        }
+        
+        .hero-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(12, 12, 12, 0.8), rgba(12, 12, 12, 0.4));
+            z-index: 1;
+        }
+        
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 2rem;
+        }
+        
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--color-text);
+        }
+        
+        .hero-title span {
+            display: block;
+            background: linear-gradient(135deg, var(--color-accent), #daa520);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--color-text-muted);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+        }
+        
+        .scroll-arrow {
+            display: block;
+            width: 24px;
+            height: 24px;
+            margin: 0.5rem auto 0;
+            border-left: 2px solid var(--color-accent);
+            border-bottom: 2px solid var(--color-accent);
+            transform: rotate(-45deg);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(-45deg); }
+            50% { transform: translateY(10px) rotate(-45deg); }
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 8rem 3rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+        }
+        
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--color-text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .card {
+            background: var(--color-bg-secondary);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(201, 169, 98, 0.15);
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #1a1a1a, #0c0c0c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .card-image::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%);
+            opacity: 0.1;
+            transform: translate(-50%, -50%);
+        }
+        
+        .card-content {
+            padding: 2rem;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--color-text);
+        }
+        
+        .card-description {
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+        
+        /* Split Section */
+        .split-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 6rem;
+        }
+        
+        .split-section:nth-child(even) {
+            direction: rtl;
+        }
+        
+        .split-section:nth-child(even) > * {
+            direction: ltr;
+        }
+        
+        .split-image {
+            width: 100%;
+            height: 500px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--color-bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+        }
+        
+        .split-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 30%, var(--color-accent) 0%, transparent 70%);
+            opacity: 0.15;
+        }
+        
+        .split-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .split-content p {
+            font-size: 1.125rem;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .split-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: gap 0.3s ease;
+        }
+        
+        .split-link:hover {
+            gap: 1rem;
+        }
+        
+        /* Horizontal Slider */
+        .slider-section {
+            background: var(--color-bg-secondary);
+            padding: 6rem 0;
+            overflow: hidden;
+        }
+        
+        .slider-container {
+            display: flex;
+            gap: 2rem;
+            padding: 0 3rem;
+        }
+        
+        .slide-item {
+            min-width: 400px;
+            background: var(--color-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+        }
+        
+        .slide-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #1a1a1a, #0c0c0c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+        }
+        
+        .slide-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--color-accent) 0%, transparent 70%);
+            opacity: 0.1;
+        }
+        
+        .slide-content {
+            padding: 2rem;
+        }
+        
+        .slide-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(201, 169, 98, 0.1);
+            color: var(--color-accent);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+        
+        .slide-title {
+            font-size: 1.75rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .slide-description {
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--color-bg-secondary);
+            border-top: 1px solid var(--color-border);
+            padding: 4rem 3rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-brand {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-description {
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+        
+        .footer-title {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-text);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--color-accent);
+        }
+        
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid var(--color-border);
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 1.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            section {
+                padding: 4rem 1.5rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .split-section {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .split-section:nth-child(even) {
+                direction: ltr;
+            }
+            
+            .slider-container {
+                padding: 0 1.5rem;
+            }
+            
+            .slide-item {
+                min-width: 300px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="#" class="logo">Estudio</a>
+        <ul class="nav-links">
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#momentos">Momentos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <a href="#reservar" class="cta-button">Reservar</a>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-slider">
+            <div class="hero-slide active">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Crect fill='%23141414' width='1920' height='1080'/%3E%3Ctext x='50%25' y='50%25' font-size='200' fill='%23c9a962' opacity='0.1' text-anchor='middle' dy='.3em' font-family='Syne'%3E1%3C/text%3E%3C/svg%3E" alt="Slide 1">
+            </div>
+            <div class="hero-slide">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Crect fill='%23181818' width='1920' height='1080'/%3E%3Ctext x='50%25' y='50%25' font-size='200' fill='%23c9a962' opacity='0.1' text-anchor='middle' dy='.3em' font-family='Syne'%3E2%3C/text%3E%3C/svg%3E" alt="Slide 2">
+            </div>
+            <div class="hero-slide">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Crect fill='%231a1a1a' width='1920' height='1080'/%3E%3Ctext x='50%25' y='50%25' font-size='200' fill='%23c9a962' opacity='0.1' text-anchor='middle' dy='.3em' font-family='Syne'%3E3%3C/text%3E%3C/svg%3E" alt="Slide 3">
+            </div>
+        </div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Más que un estudio,
+                <span>un espacio creativo</span>
+            </h1>
+            <p class="hero-description">
+                Un equipo apasionado, propuestas únicas y un ambiente cálido que se transforma durante el día.
+            </p>
+            <a href="#servicios" class="cta-button">Descubrir</a>
+        </div>
+        
+        <div class="scroll-indicator">
+            <span>SCROLL</span>
+            <span class="scroll-arrow"></span>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section id="servicios">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Un momento para</h2>
+                <p class="section-subtitle">
+                    Nuestros servicios se adaptan a cada momento de tu día y proyecto.
+                </p>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-image">📸</div>
+                    <div class="card-content">
+                        <h3 class="card-title">Fotografía</h3>
+                        <p class="card-description">
+                            Capturamos momentos únicos con un estilo visual distintivo que cuenta historias auténticas.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-image">🎬</div>
+                    <div class="card-content">
+                        <h3 class="card-title">Producción Audiovisual</h3>
+                        <p class="card-description">
+                            Creamos contenido audiovisual que conecta emocionalmente con tu audiencia.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-image">✨</div>
+                    <div class="card-content">
+                        <h3 class="card-title">Branding</h3>
+                        <p class="card-description">
+                            Diseñamos identidades visuales memorables que destacan en el mercado.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-image">💻</div>
+                    <div class="card-content">
+                        <h3 class="card-title">Desarrollo Web</h3>
+                        <p class="card-description">
+                            Construimos experiencias digitales interactivas con animaciones suaves y modernas.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-image">🎨</div>
+                    <div class="card-content">
+                        <h3 class="card-title">Dirección Creativa</h3>
+                        <p class="card-description">
+                            Guiamos proyectos creativos de principio a fin con una visión artística cohesiva.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-image">🎯</div>
+                    <div class="card-content">
+                        <h3 class="card-title">Estrategia</h3>
+                        <p class="card-description">
+                            Desarrollamos estrategias creativas que impulsan resultados medibles.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Split Sections -->
+    <section id="proyectos">
+        <div class="container">
+            <div class="split-section">
+                <div class="split-image">🎭</div>
+                <div class="split-content">
+                    <h2>Experiencias que inspiran</h2>
+                    <p>
+                        Desde el amanecer hasta la noche, nuestros espacios cobran vida al ritmo de tus visitas. 
+                        Cada proyecto es una nueva oportunidad para crear algo memorable.
+                    </p>
+                    <p>
+                        Trabajamos con marcas que buscan destacar, artistas que quieren conectar, 
+                        y empresas que desean innovar.
+                    </p>
+                    <a href="#" class="split-link">
+                        Ver proyectos →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="split-section">
+                <div class="split-image">🌟</div>
+                <div class="split-content">
+                    <h2>Creatividad sin límites</h2>
+                    <p>
+                        Nuestro equipo combina talento, experiencia y pasión para transformar ideas en realidad. 
+                        Cada detalle cuenta, cada momento importa.
+                    </p>
+                    <p>
+                        Desde sesiones fotográficas hasta producciones completas, 
+                        nos adaptamos a tus necesidades específicas.
+                    </p>
+                    <a href="#" class="split-link">
+                        Conocer más →
+                    </a>
+                </div>
+            </div>
+            
+            <div class="split-section">
+                <div class="split-image">🎪</div>
+                <div class="split-content">
+                    <h2>Eventos a medida</h2>
+                    <p>
+                        Organizamos eventos profesionales y personales en espacios únicos. 
+                        Nuestro equipo te acompaña en cada etapa del proceso.
+                    </p>
+                    <p>
+                        Sea cual sea el número de personas o la configuración del espacio, 
+                        ponemos a tu disposición nuestra experiencia y recursos.
+                    </p>
+                    <a href="#" class="split-link">
+                        Consultar →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slider Section -->
+    <section id="momentos" class="slider-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Momentos especiales</h2>
+                <p class="section-subtitle">
+                    Descubre nuestros eventos y propuestas exclusivas
+                </p>
+            </div>
+        </div>
+        
+        <div class="slider-container">
+            <div class="slide-item">
+                <div class="slide-image">☕</div>
+                <div class="slide-content">
+                    <span class="slide-tag">Mañanas</span>
+                    <h3 class="slide-title">Sesiones Matutinas</h3>
+                    <p class="slide-description">
+                        Comienza tu día con energía. Sesiones creativas en un ambiente inspirador 
+                        con todo lo necesario para despertar tu creatividad.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="slide-item">
+                <div class="slide-image">🍽️</div>
+                <div class="slide-content">
+                    <span class="slide-tag">Mediodía</span>
+                    <h3 class="slide-title">Encuentros Creativos</h3>
+                    <p class="slide-description">
+                        Espacio ideal para reuniones creativas y presentaciones de proyectos. 
+                        Ambiente profesional con toque personal.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="slide-item">
+                <div class="slide-image">🌅</div>
+                <div class="slide-content">
+                    <span class="slide-tag">Tarde</span>
+                    <h3 class="slide-title">Afterwork Creativo</h3>
+                    <p class="slide-description">
+                        A partir de las 17:00, ambiente relajado para networking y colaboración. 
+                        El lugar perfecto para conectar con otros creativos.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="slide-item">
+                <div class="slide-image">🌙</div>
+                <div class="slide-content">
+                    <span class="slide-tag">Noche</span>
+                    <h3 class="slide-title">Eventos Nocturnos</h3>
+                    <p class="slide-description">
+                        Ambiente íntimo y sofisticado para lanzamientos, presentaciones y eventos especiales. 
+                        Experiencias memorables garantizadas.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="slide-item">
+                <div class="slide-image">🎉</div>
+                <div class="slide-content">
+                    <span class="slide-tag">Fin de semana</span>
+                    <h3 class="slide-title">Workshops</h3>
+                    <p class="slide-description">
+                        Talleres intensivos de fotografía, video y diseño. 
+                        Aprende de profesionales en un ambiente colaborativo.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="slide-item">
+                <div class="slide-image">🎨</div>
+                <div class="slide-content">
+                    <span class="slide-tag">Todo el día</span>
+                    <h3 class="slide-title">Estudio disponible</h3>
+                    <p class="slide-description">
+                        Alquila nuestro estudio completo para tus proyectos. 
+                        Equipamiento profesional y espacios versátiles.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="contacto" class="footer">
+        <div class="footer-content">
+            <div>
+                <div class="footer-brand">Estudio</div>
+                <p class="footer-description">
+                    Un espacio creativo único donde las ideas cobran vida. 
+                    Desde 2026, creando experiencias visuales memorables.
+                </p>
+            </div>
+            
+            <div>
+                <h4 class="footer-title">Servicios</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Fotografía</a></li>
+                    <li><a href="#">Video</a></li>
+                    <li><a href="#">Branding</a></li>
+                    <li><a href="#">Web</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="footer-title">Estudio</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Sobre nosotros</a></li>
+                    <li><a href="#">Portfolio</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="footer-title">Síguenos</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Behance</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Estudio Creativo. Todos los derechos reservados. Inspirado en los mejores diseños de Awwwards.</p>
+        </div>
+    </footer>
+    
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Hero slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const totalSlides = slides.length;
+        
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+        
+        // Change slide every 5 seconds
+        setInterval(nextSlide, 5000);
+        
+        // Hero content animation
+        gsap.from('.hero-title', {
+            opacity: 0,
+            y: 50,
+            duration: 1,
+            delay: 0.5
+        });
+        
+        gsap.from('.hero-description', {
+            opacity: 0,
+            y: 30,
+            duration: 1,
+            delay: 0.8
+        });
+        
+        gsap.from('.hero-content .cta-button', {
+            opacity: 0,
+            y: 30,
+            duration: 1,
+            delay: 1.1
+        });
+        
+        // Cards animation
+        gsap.utils.toArray('.card').forEach((card, index) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 85%',
+                    end: 'top 50%',
+                    toggleActions: 'play none none reverse'
+                },
+                opacity: 0,
+                y: 60,
+                duration: 0.8,
+                delay: index * 0.1
+            });
+        });
+        
+        // Split sections animation
+        gsap.utils.toArray('.split-section').forEach(section => {
+            gsap.from(section.querySelector('.split-image'), {
+                scrollTrigger: {
+                    trigger: section,
+                    start: 'top 80%',
+                    end: 'top 40%',
+                    toggleActions: 'play none none reverse'
+                },
+                opacity: 0,
+                x: -60,
+                duration: 1
+            });
+            
+            gsap.from(section.querySelector('.split-content'), {
+                scrollTrigger: {
+                    trigger: section,
+                    start: 'top 80%',
+                    end: 'top 40%',
+                    toggleActions: 'play none none reverse'
+                },
+                opacity: 0,
+                x: 60,
+                duration: 1
+            });
+        });
+        
+        // Horizontal slider animation
+        const sliderContainer = document.querySelector('.slider-container');
+        
+        gsap.to(sliderContainer, {
+            scrollTrigger: {
+                trigger: '.slider-section',
+                start: 'top 50%',
+                end: 'bottom top',
+                scrub: 1
+            },
+            x: () => -(sliderContainer.scrollWidth - window.innerWidth) / 2,
+            ease: 'none'
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Navbar scroll effect
+        let lastScroll = 0;
+        const navbar = document.querySelector('.navbar');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > lastScroll && currentScroll > 100) {
+                navbar.style.transform = 'translateY(-100%)';
+            } else {
+                navbar.style.transform = 'translateY(0)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>

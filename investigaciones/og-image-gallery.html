@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OG Image Gallery | AnimaUI</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23c9a962' rx='12' width='100' height='100'/></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --color-bg: #0c0c0c;
+            --color-bg-secondary: #141414;
+            --color-text: #f5f5f3;
+            --color-text-muted: #888888;
+            --color-accent: #c9a962;
+            --color-blue: #1a5f7a;
+        }
+        
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            margin: 0;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Syne', sans-serif;
+        }
+        
+        /* Main Navigation */
+        .main-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 2rem;
+            backdrop-filter: blur(10px);
+            background: rgba(12, 12, 12, 0.95);
+            border-bottom: 1px solid rgba(201, 169, 98, 0.1);
+        }
+        
+        .main-nav-link {
+            color: var(--color-text-muted);
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+        
+        .main-nav-link:hover {
+            color: var(--color-accent);
+        }
+        
+        /* Page Header */
+        .page-header {
+            padding: 10rem 2rem 4rem;
+            text-align: center;
+            background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-secondary) 100%);
+        }
+        
+        .page-header h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .page-header p {
+            color: var(--color-text-muted);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* Category Filter */
+        .category-filter {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 0 2rem 4rem;
+        }
+        
+        .filter-btn {
+            background: var(--color-bg-secondary);
+            border: 1px solid rgba(201, 169, 98, 0.1);
+            color: var(--color-text-muted);
+            padding: 0.625rem 1.25rem;
+            font-size: 0.8125rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'DM Sans', sans-serif;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--color-accent);
+            color: var(--color-bg);
+            border-color: var(--color-accent);
+        }
+        
+        /* OG Image Grid */
+        .og-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2rem;
+            padding: 0 2rem 4rem;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        /* OG Card */
+        .og-card {
+            background: var(--color-bg-secondary);
+            border: 1px solid rgba(201, 169, 98, 0.1);
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        
+        .og-card:hover {
+            border-color: var(--color-accent);
+            transform: translateY(-5px);
+        }
+        
+        .og-preview {
+            aspect-ratio: 1.91 / 1;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .og-info {
+            padding: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .og-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--color-text);
+        }
+        
+        .og-category {
+            font-size: 0.75rem;
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        /* OG Template Styles */
+        .og-template {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Template 1: Minimal Text */
+        .og-minimal {
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+            flex-direction: column;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .og-minimal h3 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        
+        .og-minimal p {
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+        }
+        
+        /* Template 2: Gradient Bold */
+        .og-gradient {
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-blue) 100%);
+            padding: 2rem;
+        }
+        
+        .og-gradient h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--color-bg);
+        }
+        
+        /* Template 3: Split Image */
+        .og-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .og-split-text {
+            background: var(--color-bg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        
+        .og-split-text h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .og-split-text p {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+        }
+        
+        .og-split-image {
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* Template 4: Card Stack */
+        .og-cards {
+            background: var(--color-bg);
+            padding: 1.5rem;
+        }
+        
+        .og-cards-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .og-card-item {
+            position: absolute;
+            width: 45%;
+            aspect-ratio: 1;
+            background: var(--color-bg-secondary);
+            border: 1px solid rgba(201, 169, 98, 0.2);
+            border-radius: 0.5rem;
+        }
+        
+        .og-card-item:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            transform: rotate(-5deg);
+        }
+        
+        .og-card-item:nth-child(2) {
+            top: 15%;
+            left: 15%;
+            transform: rotate(3deg);
+            z-index: 2;
+        }
+        
+        .og-card-item:nth-child(3) {
+            top: 20%;
+            left: 25%;
+            transform: rotate(-2deg);
+            z-index: 3;
+        }
+        
+        .og-cards-text {
+            position: absolute;
+            right: 1rem;
+            bottom: 1rem;
+            text-align: right;
+        }
+        
+        .og-cards-text h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        
+        /* Template 5: Dark Photography */
+        .og-photo {
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .og-photo::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+        }
+        
+        .og-photo-text {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            z-index: 2;
+        }
+        
+        .og-photo-text h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .og-photo-text p {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+        }
+        
+        /* Template 6: Bento Grid */
+        .og-bento {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: var(--color-bg);
+        }
+        
+        .og-bento-item {
+            background: var(--color-bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+        }
+        
+        .og-bento-item.main {
+            grid-column: 1 / 3;
+            grid-row: 1 / 3;
+            background: var(--color-accent);
+            color: var(--color-bg);
+            font-size: 1.25rem;
+            font-weight: 700;
+            font-family: 'Syne', sans-serif;
+        }
+        
+        /* Template 7: Typography Focus */
+        .og-typo {
+            background: var(--color-bg);
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .og-typo h3 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 0.9;
+            margin-bottom: 0.5rem;
+        }
+        
+        .og-typo h3 span {
+            color: var(--color-accent);
+        }
+        
+        /* Template 8: App Showcase */
+        .og-app {
+            background: linear-gradient(180deg, var(--color-blue) 0%, #0a3a4d 100%);
+            padding: 1rem;
+        }
+        
+        .og-app-mockup {
+            width: 40%;
+            aspect-ratio: 9/16;
+            background: var(--color-bg);
+            border-radius: 1rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .og-app-screen {
+            width: 90%;
+            height: 90%;
+            background: var(--color-bg-secondary);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 0.5rem;
+        }
+        
+        /* Template 9: Dynamic Shapes */
+        .og-shapes {
+            background: var(--color-bg);
+            position: relative;
+        }
+        
+        .og-shape {
+            position: absolute;
+            border-radius: 50%;
+        }
+        
+        .og-shape-1 {
+            width: 120px;
+            height: 120px;
+            background: var(--color-accent);
+            opacity: 0.8;
+            top: -30px;
+            right: -30px;
+        }
+        
+        .og-shape-2 {
+            width: 80px;
+            height: 80px;
+            background: var(--color-blue);
+            bottom: 20%;
+            left: 10%;
+        }
+        
+        .og-shape-3 {
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--color-accent);
+            bottom: 10%;
+            right: 20%;
+        }
+        
+        .og-shapes-text {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        
+        .og-shapes-text h3 {
+            font-size: 1.75rem;
+            font-weight: 800;
+        }
+        
+        /* Template 10: SaaS Dashboard */
+        .og-saas {
+            background: var(--color-bg);
+            padding: 1rem;
+        }
+        
+        .og-saas-window {
+            width: 100%;
+            height: 100%;
+            background: var(--color-bg-secondary);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .og-saas-topbar {
+            height: 24px;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            padding: 0 0.75rem;
+            gap: 0.375rem;
+        }
+        
+        .og-saas-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        
+        .og-saas-dot:nth-child(1) { background: #ff5f57; }
+        .og-saas-dot:nth-child(2) { background: #febc2e; }
+        .og-saas-dot:nth-child(3) { background: #28c840; }
+        
+        .og-saas-content {
+            padding: 1rem;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 0.75rem;
+            height: calc(100% - 24px);
+        }
+        
+        .og-saas-sidebar {
+            background: rgba(255,255,255,0.03);
+            border-radius: 0.25rem;
+        }
+        
+        .og-saas-main {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+        
+        .og-saas-card {
+            background: rgba(201, 169, 98, 0.1);
+            border-radius: 0.25rem;
+        }
+        
+        /* Template 11: Product Hero */
+        .og-product {
+            background: radial-gradient(circle at center, #2a2a2a 0%, var(--color-bg) 100%);
+            position: relative;
+        }
+        
+        .og-product-image {
+            width: 50%;
+            aspect-ratio: 1;
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+        }
+        
+        /* Template 12: Blog Article */
+        .og-blog {
+            background: var(--color-bg);
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+        }
+        
+        .og-blog-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .og-blog-tag {
+            display: inline-block;
+            background: var(--color-accent);
+            color: var(--color-bg);
+            padding: 0.25rem 0.5rem;
+            font-size: 0.625rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            width: fit-content;
+        }
+        
+        .og-blog-content h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 0.5rem;
+        }
+        
+        .og-blog-meta {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+        }
+        
+        .og-blog-image {
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* Template 13: Pricing */
+        .og-pricing {
+            background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-secondary) 100%);
+            flex-direction: column;
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .og-pricing-badge {
+            background: var(--color-accent);
+            color: var(--color-bg);
+            padding: 0.375rem 0.75rem;
+            font-size: 0.625rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+        
+        .og-pricing-price {
+            font-size: 3rem;
+            font-weight: 800;
+            font-family: 'Syne', sans-serif;
+        }
+        
+        .og-pricing-price span {
+            font-size: 1rem;
+            color: var(--color-text-muted);
+        }
+        
+        /* Template 14: Event */
+        .og-event {
+            background: var(--color-bg);
+            display: flex;
+        }
+        
+        .og-event-date {
+            width: 120px;
+            background: var(--color-accent);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-bg);
+        }
+        
+        .og-event-date .day {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: 'Syne', sans-serif;
+            line-height: 1;
+        }
+        
+        .og-event-date .month {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .og-event-info {
+            flex: 1;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .og-event-info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .og-event-info p {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+        }
+        
+        /* Template 15: Portfolio */
+        .og-portfolio {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .og-portfolio-item {
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* Template 16: Animated Gradient */
+        .og-animated {
+            background: linear-gradient(-45deg, var(--color-accent), var(--color-blue), #1a5f7a, #c9a962);
+            background-size: 400% 400%;
+            animation: gradient 4s ease infinite;
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .og-animated h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--color-bg-secondary);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(201, 169, 98, 0.1);
+        }
+        
+        footer p {
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+        }
+        
+        footer a {
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="flex justify-between items-center max-w-7xl mx-auto">
+            <a href="../index.html" class="text-xl font-bold" style="font-family: 'Syne', sans-serif;">
+                Anima<span style="color: var(--color-accent);">UI</span>
+            </a>
+            <div class="flex gap-8">
+                <a href="hero-sections.html" class="main-nav-link text-sm uppercase tracking-wider">Heroes</a>
+                <a href="footer-collection.html" class="main-nav-link text-sm uppercase tracking-wider">Footers</a>
+                <a href="404-pages.html" class="main-nav-link text-sm uppercase tracking-wider">404s</a>
+                <a href="navbar-collection.html" class="main-nav-link text-sm uppercase tracking-wider">Navbars</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Page Header -->
+    <header class="page-header">
+        <h1>OG Image Gallery</h1>
+        <p>16 Open Graph image templates for social sharing. Inspired by modern SaaS, portfolios, and creative websites.</p>
+    </header>
+    
+    <!-- Category Filter -->
+    <div class="category-filter">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="minimal">Minimal</button>
+        <button class="filter-btn" data-category="creative">Creative</button>
+        <button class="filter-btn" data-category="saas">SaaS</button>
+        <button class="filter-btn" data-category="blog">Blog</button>
+        <button class="filter-btn" data-category="animated">Animated</button>
+    </div>
+    
+    <!-- OG Image Grid -->
+    <div class="og-grid">
+        <!-- OG 1: Minimal Text -->
+        <div class="og-card" data-category="minimal">
+            <div class="og-preview">
+                <div class="og-template og-minimal">
+                    <h3>Your Brand Name</h3>
+                    <p>A tagline that explains your product</p>
+                </div>
+            </div>
+            <div class="og-info">
+                <span class="og-title">Minimal Text</span>
+                <span class="og-category">Minimal</span>
+            </div>
+        </div>
+        
+        <!-- OG 2: Gradient Bold -->
+        <div class="og-card" data-category="creative">
+            <div class="og-preview">
+                <div class="og-template og-gradient">
+                    <h3>Bold Statement Here</h3>
+                </div>
+            </div>
+            <div class="og-info">
+                <span class="og-title">Gradient Bold</span>
+                <span class="og-category">Creative</span>
+            </div>
+        </div>
+        
+        <!-- OG 3: Split Image -->
+        <div class="og-card" data-category="blog">
+            <div class="og-preview">
+                <div class="og-template og-split">
+                    <div class="og-split-text">
+                        <h3>Article Title Here</h3>
+                        <p>Brief description of the content</p>
+                    </div>
+                    <div class="og-split-image" style="background-image: url('https://picsum.photos/400/300?random=og1');"></div>
+                </div>
+            </div>
+            <div class="og-info">
+                <span class="og-title">Split Image</span>
+                <span class="og-category">Blog</span>
+            </div>
+        </div>
+        
+        <!-- OG 4: Card Stack -->
+        <div class="og-card" data-category="creative">
+            <div class="og-preview">
+                <div class="og-template og-cards">
+                    <div class="og-cards-container">
+                        <div class="og-card-item"></div>
+                        <div class="og-card-item"></div>
+                        <div class="og-card-item"></div>
+                        <div class="og-cards-text">
+                            <h3>Creative<br>Portfolio</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="og-info">
+                <span class="og-title">Card Stack</span>
+                <span class="og-category">Creative</span>
+            </div>
+        </div>
+        
+        <!-- OG 5: Dark Photography -->
+        <div class="og-card" data-category="minimal">
+            <div class="og-preview">
+                <div class="og-template og-photo" style="background-image: url('https://picsum.photos/800/420?random=og2');">
+                    <div class="og-photo-text">
+                        <h3>Photography</h3>
+                        <p>Capturing moments</p>
+                    </div>
+                </div>
+            </div>
+            <div class="og-info">
+                <span class="og-title">Dark Photography</span>
+                <span class="og-category">Minimal</span>
+            </div>
+        </div>
+        
+        <!-- OG 6: Bento Grid -->
+        <div class="og-card" data-category="saas">
+            <div class="og-preview">
+                <div class="og-template og-bento">
+                    <div class="og-bento-item main">SaaS Product</div>
+                    <div class="og-bento-item">Feature 1</div>
+                    <div class="og-bento-item">Feature 2</div>
+                </div>
+            </div>
+            <div class="og-info">
+                <span class="og-title">Bento Grid</span>
+                <span class="og-category">SaaS</span>
+            </div>
+        </div>
+        
+        <!-- OG 7: Typography Focus -->
+        <div class="og-card" data-category="minimal">
+            <div class="og-preview">
+                <div class="og-template og-typo">
+                    <h3>Big <span>Bold</span><br>Typography</h3>
+                </div>
+            </div>
+            <div class="og-info">
+                <span class="og-title">Typography Focus</span>
+                <span class="og-category">Minimal</span>
+            </div>
+        </div>
+        
+        <!-- OG 8: App Showcase -->
+        <div class="og-card" data-category="saas">
+            <div class="og-preview">
+                <div class="og-template og-app">
+                    <div class="og-app-mockup">
+                        <div class="og-app-screen"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="og-info">
+                <span class="og-title">App Showcase</span>
+                <span class="og-category">SaaS</span>
+            </div>
+        </div>
+        
+        <!-- OG 9: Dynamic Shapes -->
+        <div class="og-card" data-category="creative">
+            <div class="og-preview">
+                <div class="og-template og-shapes">
+                    <div class="og-shape og-shape-1"></div>
+                    <div class="og-shape og-shape-2"></div>
+                    <div class="og-shape og-shape-3"></div>
+                    <div class="og-shapes-text">
+                        <h3>Creative Agency</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="og-info">
+                <span class="og-title">Dynamic Shapes</span>
+                <span class="og-category">Creative</span>
+            </div>
+        </div>
+        
+        <!-- OG 10: SaaS Dashboard -->
+        <div class="og-card" data-category="saas">
+            <div class="og-preview">
+                <div class="og-template og-saas">
+                    <div class="og-saas-window">
+                        <div class="og-saas-topbar">
+                            <div class="og-saas-dot"></div>
+                            <div class="og-saas-dot"></div>
+                            <div class="og-saas-dot"></div>
+                        </div>
+                        <div class="og-saas-content">
+                            <div class="og-saas-sidebar"></div>
+                            <div class="og-saas-main">
+                                <div class="og-saas-card"></div>
+                                <div class="og-saas-card"></div>
+                                <div class="og-saas-card"></div>
+                                <div class="og-saas-card"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="og-info">
+                <span class="og-title">SaaS Dashboard</span>
+                <span class="og-category">SaaS</span>
+            </div>
+        </div>
+        
+        <!-- OG 11: Product Hero -->
+        <div class="og-card" data-category="creative">
+            <div class="og-preview">
+                <div class="og-template og-product">
+                    <div class="og-product-image" style="background-image: url('https://picsum.photos/300/300?random=og3');"></div>
+                </div>
+            </div>
+            <div class="og-info">
+                <span class="og-title">Product Hero</span>
+                <span class="og-category">Creative</span>
+            </div>
+        </div>
+        
+        <!-- OG 12: Blog Article -->
+        <div class="og-card" data-category="blog">
+            <div class="og-preview">
+                <div class="og-template og-blog">
+                    <div class="og-blog-content">
+                        <span class="og-blog-tag">Design</span>
+                        <h3>How to Create Better UI Designs in 2024</h3>
+                        <span class="og-blog-meta">5 min read</span>
+                    </div>
+                    <div class="og-blog-image" style="background-image: url('https://picsum.photos/300/400?random=og4');"></div>
+                </div>
+            </div>
+            <div class="og-info">
+                <span class="og-title">Blog Article</span>
+                <span class="og-category">Blog</span>
+            </div>
+        </div>
+        
+        <!-- OG 13: Pricing -->
+        <div class="og-card" data-category="saas">
+            <div class="og-preview">
+                <div class="og-template og-pricing">
+                    <span class="og-pricing-badge">Most Popular</span>
+                    <div class="og-pricing-price">$29<span>/mo</span></div>
+                </div>
+            </div>
+            <div class="og-info">
+                <span class="og-title">Pricing</span>
+                <span class="og-category">SaaS</span>
+            </div>
+        </div>
+        
+        <!-- OG 14: Event -->
+        <div class="og-card" data-category="blog">
+            <div class="og-preview">
+                <div class="og-template og-event">
+                    <div class="og-event-date">
+                        <span class="day">24</span>
+                        <span class="month">Dec</span>
+                    </div>
+                    <div class="og-event-info">
+                        <h3>Design Conference 2024</h3>
+                        <p>Join us for the biggest design event</p>
+                    </div>
+                </div>
+            </div>
+            <div class="og-info">
+                <span class="og-title">Event</span>
+                <span class="og-category">Blog</span>
+            </div>
+        </div>
+        
+        <!-- OG 15: Portfolio -->
+        <div class="og-card" data-category="creative">
+            <div class="og-preview">
+                <div class="og-template og-portfolio">
+                    <div class="og-portfolio-item" style="background-image: url('https://picsum.photos/300/200?random=og5');"></div>
+                    <div class="og-portfolio-item" style="background-image: url('https://picsum.photos/300/200?random=og6');"></div>
+                    <div class="og-portfolio-item" style="background-image: url('https://picsum.photos/300/200?random=og7');"></div>
+                </div>
+            </div>
+            <div class="og-info">
+                <span class="og-title">Portfolio Grid</span>
+                <span class="og-category">Creative</span>
+            </div>
+        </div>
+        
+        <!-- OG 16: Animated Gradient -->
+        <div class="og-card" data-category="animated">
+            <div class="og-preview">
+                <div class="og-template og-animated">
+                    <h3>Living Gradient</h3>
+                </div>
+            </div>
+            <div class="og-info">
+                <span class="og-title">Animated Gradient</span>
+                <span class="og-category">Animated</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <p>OG Image Gallery - Part of <a href="../index.html">AnimaUI</a> Template Collection</p>
+    </footer>
+    
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Animate cards on scroll
+        gsap.utils.toArray('.og-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top bottom-=100",
+                    toggleActions: "play none none none"
+                },
+                y: 60,
+                opacity: 0,
+                duration: 0.6,
+                delay: (i % 3) * 0.1,
+                ease: "power3.out"
+            });
+        });
+        
+        // Category filter functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const ogCards = document.querySelectorAll('.og-card');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active state
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const category = btn.dataset.category;
+                
+                ogCards.forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        gsap.to(card, {
+                            opacity: 1,
+                            scale: 1,
+                            duration: 0.3,
+                            display: 'block'
+                        });
+                    } else {
+                        gsap.to(card, {
+                            opacity: 0,
+                            scale: 0.95,
+                            duration: 0.3,
+                            onComplete: () => {
+                                card.style.display = 'none';
+                            }
+                        });
+                    }
+                });
+            });
+        });
+        
+        // Hover effects on cards
+        ogCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                gsap.to(card.querySelector('.og-preview'), {
+                    scale: 1.02,
+                    duration: 0.3,
+                    ease: "power2.out"
+                });
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card.querySelector('.og-preview'), {
+                    scale: 1,
+                    duration: 0.3,
+                    ease: "power2.out"
+                });
+            });
+        });
+    </script>
+</body>
+</html>

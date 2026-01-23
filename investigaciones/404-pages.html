@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 Page Collection | AnimaUI</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23c9a962' rx='12' width='100' height='100'/></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        :root {
+            --color-bg: #0c0c0c;
+            --color-bg-secondary: #141414;
+            --color-text: #f5f5f3;
+            --color-text-muted: #888888;
+            --color-accent: #c9a962;
+            --color-blue: #1a5f7a;
+        }
+        
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            margin: 0;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Syne', sans-serif;
+        }
+        
+        /* Navigation */
+        .nav-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.5rem 2rem;
+            backdrop-filter: blur(10px);
+            background: rgba(12, 12, 12, 0.8);
+            border-bottom: 1px solid rgba(201, 169, 98, 0.1);
+        }
+        
+        .nav-link {
+            color: var(--color-text-muted);
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+        
+        .nav-link:hover {
+            color: var(--color-accent);
+        }
+        
+        /* Page Header */
+        .page-header {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-secondary) 100%);
+        }
+        
+        .page-header h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .page-header p {
+            color: var(--color-text-muted);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* 404 Showcase Container */
+        .error-showcase {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem;
+            border: 1px solid rgba(201, 169, 98, 0.2);
+            overflow: hidden;
+        }
+        
+        .error-label {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--color-accent);
+            color: var(--color-bg);
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            z-index: 10;
+        }
+        
+        /* Common Styles */
+        .btn-accent {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--color-accent);
+            color: var(--color-bg);
+            padding: 1rem 2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-accent:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(201, 169, 98, 0.3);
+        }
+        
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            border: 1px solid var(--color-accent);
+            color: var(--color-accent);
+            padding: 1rem 2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline:hover {
+            background: var(--color-accent);
+            color: var(--color-bg);
+        }
+        
+        /* 404 Style 1: Giant Typography */
+        .error-giant {
+            background: var(--color-bg);
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        
+        .error-giant-number {
+            font-size: clamp(10rem, 35vw, 25rem);
+            font-weight: 800;
+            font-family: 'Syne', sans-serif;
+            line-height: 0.85;
+            background: linear-gradient(135deg, var(--color-text) 0%, var(--color-accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+        
+        .error-giant-content {
+            margin-top: 2rem;
+        }
+        
+        .error-giant-content h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .error-giant-content p {
+            color: var(--color-text-muted);
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* 404 Style 2: Split Screen */
+        .error-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+            height: 100%;
+            min-height: 80vh;
+        }
+        
+        @media (max-width: 768px) {
+            .error-split {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .error-split-left {
+            background: var(--color-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem;
+        }
+        
+        .error-split-left .number {
+            font-size: clamp(8rem, 20vw, 15rem);
+            font-weight: 800;
+            font-family: 'Syne', sans-serif;
+            color: var(--color-bg);
+            line-height: 1;
+        }
+        
+        .error-split-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem;
+            background: var(--color-bg);
+        }
+        
+        .error-split-right h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .error-split-right p {
+            color: var(--color-text-muted);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            max-width: 400px;
+        }
+        
+        /* 404 Style 3: Animated Background */
+        .error-animated {
+            background: var(--color-bg-secondary);
+            position: relative;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        
+        .floating-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .shape {
+            position: absolute;
+            border: 2px solid var(--color-accent);
+            opacity: 0.2;
+        }
+        
+        .shape-1 {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            top: 10%;
+            left: 10%;
+        }
+        
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            top: 20%;
+            right: 15%;
+            transform: rotate(45deg);
+        }
+        
+        .shape-3 {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            bottom: 20%;
+            left: 20%;
+        }
+        
+        .shape-4 {
+            width: 180px;
+            height: 180px;
+            bottom: 15%;
+            right: 10%;
+            transform: rotate(30deg);
+        }
+        
+        .error-animated-content {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .error-animated-content .number {
+            font-size: clamp(6rem, 20vw, 12rem);
+            font-weight: 800;
+            font-family: 'Syne', sans-serif;
+            -webkit-text-stroke: 2px var(--color-accent);
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+        
+        .error-animated-content h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .error-animated-content p {
+            color: var(--color-text-muted);
+            max-width: 400px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* 404 Style 4: Glitch Effect */
+        .error-glitch {
+            background: var(--color-bg);
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        
+        .glitch-text {
+            font-size: clamp(6rem, 20vw, 12rem);
+            font-weight: 800;
+            font-family: 'Syne', sans-serif;
+            color: var(--color-text);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .glitch-text::before,
+        .glitch-text::after {
+            content: '404';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch-text::before {
+            color: var(--color-accent);
+            animation: glitch-1 2s infinite linear alternate-reverse;
+            clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+        }
+        
+        .glitch-text::after {
+            color: var(--color-blue);
+            animation: glitch-2 3s infinite linear alternate-reverse;
+            clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+        }
+        
+        @keyframes glitch-1 {
+            0% { transform: translateX(0); }
+            20% { transform: translateX(-3px); }
+            40% { transform: translateX(3px); }
+            60% { transform: translateX(-3px); }
+            80% { transform: translateX(3px); }
+            100% { transform: translateX(0); }
+        }
+        
+        @keyframes glitch-2 {
+            0% { transform: translateX(0); }
+            20% { transform: translateX(3px); }
+            40% { transform: translateX(-3px); }
+            60% { transform: translateX(3px); }
+            80% { transform: translateX(-3px); }
+            100% { transform: translateX(0); }
+        }
+        
+        .error-glitch-content h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem;
+        }
+        
+        .error-glitch-content p {
+            color: var(--color-text-muted);
+            max-width: 400px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* 404 Style 5: Minimal Clean */
+        .error-minimal {
+            background: var(--color-bg);
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        
+        .error-minimal .number {
+            font-size: 8rem;
+            font-weight: 300;
+            font-family: 'Syne', sans-serif;
+            color: var(--color-accent);
+            margin-bottom: 2rem;
+            letter-spacing: 2rem;
+        }
+        
+        .error-minimal h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--color-text-muted);
+            margin-bottom: 3rem;
+        }
+        
+        .error-minimal .divider {
+            width: 60px;
+            height: 1px;
+            background: var(--color-accent);
+            margin: 0 auto 3rem;
+        }
+        
+        /* 404 Style 6: Image Background */
+        .error-image {
+            position: relative;
+            padding: 4rem 2rem;
+        }
+        
+        .error-image-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+        }
+        
+        .error-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(12, 12, 12, 0.5) 0%, rgba(12, 12, 12, 0.9) 100%);
+        }
+        
+        .error-image-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+        
+        .error-image-content .number {
+            font-size: clamp(6rem, 20vw, 12rem);
+            font-weight: 800;
+            font-family: 'Syne', sans-serif;
+            color: var(--color-text);
+            margin-bottom: 1rem;
+        }
+        
+        .error-image-content h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .error-image-content p {
+            color: var(--color-text-muted);
+            max-width: 400px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* 404 Style 7: Interactive */
+        .error-interactive {
+            background: var(--color-bg-secondary);
+            text-align: center;
+            padding: 4rem 2rem;
+            cursor: none;
+        }
+        
+        .custom-cursor {
+            width: 120px;
+            height: 120px;
+            border: 2px solid var(--color-accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .error-interactive:hover .custom-cursor {
+            opacity: 1;
+        }
+        
+        .error-interactive .number {
+            font-size: clamp(8rem, 25vw, 15rem);
+            font-weight: 800;
+            font-family: 'Syne', sans-serif;
+            color: var(--color-text);
+            transition: all 0.3s;
+        }
+        
+        .error-interactive:hover .number {
+            color: var(--color-accent);
+        }
+        
+        .error-interactive-content h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem;
+        }
+        
+        .error-interactive-content p {
+            color: var(--color-text-muted);
+            max-width: 400px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* 404 Style 8: Cards */
+        .error-cards {
+            background: var(--color-bg);
+            padding: 4rem 2rem;
+        }
+        
+        .error-cards-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .error-cards .number {
+            font-size: clamp(4rem, 15vw, 8rem);
+            font-weight: 800;
+            font-family: 'Syne', sans-serif;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+        }
+        
+        .error-cards h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .error-cards > p {
+            color: var(--color-text-muted);
+            margin-bottom: 3rem;
+        }
+        
+        .error-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .error-cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .error-card {
+            background: var(--color-bg-secondary);
+            border: 1px solid rgba(201, 169, 98, 0.1);
+            padding: 2rem;
+            text-align: left;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--color-text);
+        }
+        
+        .error-card:hover {
+            border-color: var(--color-accent);
+            transform: translateY(-5px);
+        }
+        
+        .error-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .error-card p {
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+        
+        .error-card-link {
+            color: var(--color-accent);
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .error-card-link svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s;
+        }
+        
+        .error-card:hover .error-card-link svg {
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-fixed">
+        <div class="flex justify-between items-center max-w-7xl mx-auto">
+            <a href="../index.html" class="text-xl font-bold" style="font-family: 'Syne', sans-serif;">
+                Anima<span style="color: var(--color-accent);">UI</span>
+            </a>
+            <div class="flex gap-8">
+                <a href="hero-sections.html" class="nav-link text-sm uppercase tracking-wider">Heroes</a>
+                <a href="footer-collection.html" class="nav-link text-sm uppercase tracking-wider">Footers</a>
+                <a href="../page-principal/index.html" class="nav-link text-sm uppercase tracking-wider">Components</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Page Header -->
+    <header class="page-header">
+        <h1>404 Page Collection</h1>
+        <p>8 creative error page designs with animations to keep users engaged.</p>
+    </header>
+    
+    <!-- 404 Style 1: Giant Typography -->
+    <div class="error-showcase">
+        <span class="error-label">Giant Typography</span>
+        <div class="error-giant">
+            <div class="error-giant-number">404</div>
+            <div class="error-giant-content">
+                <h2>Page Not Found</h2>
+                <p>The page you're looking for doesn't exist or has been moved.</p>
+                <a href="#" class="btn-accent">Back to Home</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 404 Style 2: Split Screen -->
+    <div class="error-showcase">
+        <span class="error-label">Split Screen</span>
+        <div class="error-split">
+            <div class="error-split-left">
+                <span class="number">404</span>
+            </div>
+            <div class="error-split-right">
+                <h2>Oops! Lost in Space</h2>
+                <p>The page you're searching for has vanished into the digital void. Let's get you back on track.</p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <a href="#" class="btn-accent">Go Home</a>
+                    <a href="#" class="btn-outline">Contact Support</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 404 Style 3: Animated Background -->
+    <div class="error-showcase">
+        <span class="error-label">Animated</span>
+        <div class="error-animated">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+            <div class="error-animated-content">
+                <div class="number">404</div>
+                <h2>Page Not Found</h2>
+                <p>We couldn't find the page you were looking for. Maybe try one of these?</p>
+                <a href="#" class="btn-accent">Return Home</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 404 Style 4: Glitch Effect -->
+    <div class="error-showcase">
+        <span class="error-label">Glitch</span>
+        <div class="error-glitch">
+            <div class="glitch-text">404</div>
+            <div class="error-glitch-content">
+                <h2>Error: Page Not Found</h2>
+                <p>Something went wrong. The page you're looking for has encountered an error.</p>
+                <a href="#" class="btn-accent">Try Again</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 404 Style 5: Minimal Clean -->
+    <div class="error-showcase">
+        <span class="error-label">Minimal</span>
+        <div class="error-minimal">
+            <div class="number">404</div>
+            <div class="divider"></div>
+            <h2>Page not found</h2>
+            <a href="#" class="btn-outline">Back to homepage</a>
+        </div>
+    </div>
+    
+    <!-- 404 Style 6: Image Background -->
+    <div class="error-showcase">
+        <span class="error-label">Image BG</span>
+        <div class="error-image">
+            <img src="https://picsum.photos/1920/1080?random=404" alt="" class="error-image-bg">
+            <div class="error-image-overlay"></div>
+            <div class="error-image-content">
+                <div class="number">404</div>
+                <h2>Lost in the Wilderness</h2>
+                <p>The page you're looking for has wandered off. Let's find your way back.</p>
+                <a href="#" class="btn-accent">Go Back Home</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 404 Style 7: Interactive -->
+    <div class="error-showcase">
+        <span class="error-label">Interactive</span>
+        <div class="error-interactive" id="interactiveError">
+            <div class="custom-cursor" id="customCursor">Go Back</div>
+            <div class="number">404</div>
+            <div class="error-interactive-content">
+                <h2>Nothing Here</h2>
+                <p>This page is as empty as a blank canvas. Time to create something new.</p>
+                <a href="#" class="btn-accent">Return Home</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 404 Style 8: Cards -->
+    <div class="error-showcase">
+        <span class="error-label">Cards</span>
+        <div class="error-cards">
+            <div class="error-cards-container">
+                <div class="number">404</div>
+                <h2>Page Not Found</h2>
+                <p>The page you're looking for doesn't exist. Here are some helpful links:</p>
+                <div class="error-cards-grid">
+                    <a href="#" class="error-card">
+                        <h3>Homepage</h3>
+                        <p>Start fresh from our main page</p>
+                        <span class="error-card-link">
+                            Visit
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </span>
+                    </a>
+                    <a href="#" class="error-card">
+                        <h3>Templates</h3>
+                        <p>Browse our collection of templates</p>
+                        <span class="error-card-link">
+                            Explore
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </span>
+                    </a>
+                    <a href="#" class="error-card">
+                        <h3>Contact</h3>
+                        <p>Get help from our support team</p>
+                        <span class="error-card-link">
+                            Contact
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Animate showcases on scroll
+        const showcases = document.querySelectorAll('.error-showcase');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    gsap.from(entry.target, {
+                        y: 60,
+                        opacity: 0,
+                        duration: 0.8,
+                        ease: "power3.out"
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+        
+        showcases.forEach(showcase => observer.observe(showcase));
+        
+        // Giant number animation
+        gsap.from('.error-giant-number', {
+            scale: 0.5,
+            opacity: 0,
+            duration: 1,
+            ease: "elastic.out(1, 0.5)",
+            delay: 0.3
+        });
+        
+        // Floating shapes animation
+        document.querySelectorAll('.shape').forEach((shape, index) => {
+            gsap.to(shape, {
+                y: "random(-30, 30)",
+                x: "random(-30, 30)",
+                rotation: "random(-20, 20)",
+                duration: "random(3, 5)",
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut",
+                delay: index * 0.2
+            });
+        });
+        
+        // Interactive cursor
+        const interactiveArea = document.getElementById('interactiveError');
+        const customCursor = document.getElementById('customCursor');
+        
+        if (interactiveArea && customCursor) {
+            interactiveArea.addEventListener('mousemove', (e) => {
+                const rect = interactiveArea.getBoundingClientRect();
+                gsap.to(customCursor, {
+                    x: e.clientX - rect.left - 60,
+                    y: e.clientY - rect.top - 60,
+                    duration: 0.3,
+                    ease: "power2.out"
+                });
+            });
+        }
+        
+        // Glitch text random effect
+        const glitchText = document.querySelector('.glitch-text');
+        if (glitchText) {
+            setInterval(() => {
+                glitchText.style.textShadow = `
+                    ${Math.random() * 6 - 3}px ${Math.random() * 6 - 3}px 0 var(--color-accent),
+                    ${Math.random() * 6 - 3}px ${Math.random() * 6 - 3}px 0 var(--color-blue)
+                `;
+                setTimeout(() => {
+                    glitchText.style.textShadow = 'none';
+                }, 100);
+            }, 3000);
+        }
+        
+        // Error cards hover effect
+        document.querySelectorAll('.error-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                gsap.to(card, {
+                    scale: 1.02,
+                    duration: 0.2,
+                    ease: "power2.out"
+                });
+            });
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card, {
+                    scale: 1,
+                    duration: 0.2,
+                    ease: "power2.out"
+                });
+            });
+        });
+        
+        // Split screen number animation on hover
+        const splitNumber = document.querySelector('.error-split-left .number');
+        if (splitNumber) {
+            const splitLeft = document.querySelector('.error-split-left');
+            splitLeft.addEventListener('mouseenter', () => {
+                gsap.to(splitNumber, {
+                    scale: 1.1,
+                    duration: 0.3,
+                    ease: "power2.out"
+                });
+            });
+            splitLeft.addEventListener('mouseleave', () => {
+                gsap.to(splitNumber, {
+                    scale: 1,
+                    duration: 0.3,
+                    ease: "power2.out"
+                });
+            });
+        }
+    </script>
+</body>
+</html>

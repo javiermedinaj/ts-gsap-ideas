@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero Sections Gallery | AnimaUI</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23c9a962' rx='12' width='100' height='100'/></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --color-bg: #0c0c0c;
+            --color-bg-secondary: #141414;
+            --color-text: #f5f5f3;
+            --color-text-muted: #888888;
+            --color-accent: #c9a962;
+            --color-blue: #1a5f7a;
+        }
+        
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            margin: 0;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Syne', sans-serif;
+        }
+        
+        /* Navigation */
+        .nav-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.5rem 2rem;
+            backdrop-filter: blur(10px);
+            background: rgba(12, 12, 12, 0.8);
+            border-bottom: 1px solid rgba(201, 169, 98, 0.1);
+        }
+        
+        .nav-link {
+            color: var(--color-text-muted);
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--color-accent);
+        }
+        
+        /* Hero Common Styles */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(201, 169, 98, 0.1);
+        }
+        
+        .hero-label {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            background: var(--color-accent);
+            color: var(--color-bg);
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            z-index: 10;
+        }
+        
+        /* Hero 1: Dark Minimal */
+        .hero-dark-minimal {
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+        }
+        
+        .hero-dark-minimal .hero-content {
+            text-align: center;
+            max-width: 1200px;
+            padding: 2rem;
+        }
+        
+        .hero-dark-minimal h1 {
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--color-text) 0%, var(--color-accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-dark-minimal p {
+            font-size: 1.25rem;
+            color: var(--color-text-muted);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+        
+        .btn-accent {
+            background: var(--color-accent);
+            color: var(--color-bg);
+            padding: 1rem 2.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-accent:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(201, 169, 98, 0.3);
+        }
+        
+        /* Hero 2: Split Image */
+        .hero-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-split {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .hero-split-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem;
+            background: var(--color-bg);
+        }
+        
+        .hero-split-content h1 {
+            font-size: clamp(2.5rem, 5vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-split-content .accent {
+            color: var(--color-accent);
+        }
+        
+        .hero-split-image {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-split-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .hero-split:hover .hero-split-image img {
+            transform: scale(1.05);
+        }
+        
+        /* Hero 3: Bento Grid */
+        .hero-bento {
+            padding: 6rem 2rem;
+            background: var(--color-bg-secondary);
+        }
+        
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, 200px);
+            gap: 1rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 1024px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: auto;
+            }
+        }
+        
+        .bento-item {
+            background: var(--color-bg);
+            border: 1px solid rgba(201, 169, 98, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .bento-item:hover {
+            border-color: var(--color-accent);
+            transform: translateY(-5px);
+        }
+        
+        .bento-main {
+            grid-column: span 2;
+            grid-row: span 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .bento-main h1 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        
+        .bento-image {
+            padding: 0;
+        }
+        
+        .bento-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 1rem;
+        }
+        
+        .bento-stats {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .bento-stats .number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--color-accent);
+            font-family: 'Syne', sans-serif;
+        }
+        
+        .bento-stats .label {
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        /* Hero 4: Video Background */
+        .hero-video {
+            position: relative;
+        }
+        
+        .hero-video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+        }
+        
+        .hero-video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(12, 12, 12, 0.3), rgba(12, 12, 12, 0.9));
+        }
+        
+        .hero-video-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 900px;
+            padding: 2rem;
+        }
+        
+        .hero-video-content h1 {
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 2rem;
+        }
+        
+        .play-button {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 3rem auto;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .play-button::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--color-accent);
+            opacity: 0.3;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.3); opacity: 0; }
+        }
+        
+        .play-button svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--color-bg);
+            margin-left: 5px;
+        }
+        
+        /* Hero 5: Typography Focus */
+        .hero-typo {
+            background: var(--color-bg);
+            padding: 10rem 2rem;
+        }
+        
+        .hero-typo-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .hero-typo h1 {
+            font-size: clamp(4rem, 15vw, 12rem);
+            font-weight: 800;
+            line-height: 0.9;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .hero-typo h1 .line {
+            overflow: hidden;
+        }
+        
+        .hero-typo h1 .line span {
+            display: block;
+        }
+        
+        .hero-typo h1 .outline {
+            -webkit-text-stroke: 2px var(--color-accent);
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-typo h1 .solid {
+            color: var(--color-accent);
+        }
+        
+        .hero-typo-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 4rem;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .hero-typo-footer p {
+            max-width: 400px;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+        }
+        
+        /* Hero 6: Image Grid Masonry */
+        .hero-masonry {
+            padding: 8rem 2rem;
+            background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-secondary) 100%);
+        }
+        
+        .masonry-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+        
+        .masonry-header h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+        
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, 180px);
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 768px) {
+            .masonry-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .masonry-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.5rem;
+        }
+        
+        .masonry-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .masonry-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .masonry-item.tall { grid-row: span 2; }
+        .masonry-item.wide { grid-column: span 2; }
+        
+        /* Hero 7: Gradient Background */
+        .hero-gradient {
+            background: linear-gradient(135deg, 
+                var(--color-bg) 0%, 
+                rgba(26, 95, 122, 0.3) 50%, 
+                var(--color-bg) 100%);
+            position: relative;
+        }
+        
+        .hero-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(201, 169, 98, 0.1) 0%, transparent 50%);
+        }
+        
+        .hero-gradient-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 1000px;
+            padding: 2rem;
+        }
+        
+        .hero-gradient h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+        }
+        
+        .floating-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(201, 169, 98, 0.1);
+            border: 1px solid var(--color-accent);
+            padding: 0.75rem 1.5rem;
+            border-radius: 100px;
+            margin-bottom: 2rem;
+            font-size: 0.875rem;
+            color: var(--color-accent);
+        }
+        
+        .floating-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--color-accent);
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        /* Hero 8: Cards Introduction */
+        .hero-cards {
+            padding: 8rem 2rem;
+            background: var(--color-bg);
+        }
+        
+        .hero-cards-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        @media (max-width: 1024px) {
+            .hero-cards-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .hero-cards-text h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-cards-text p {
+            color: var(--color-text-muted);
+            font-size: 1.125rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        
+        .feature-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        
+        .feature-card {
+            background: var(--color-bg-secondary);
+            border: 1px solid rgba(201, 169, 98, 0.1);
+            padding: 2rem;
+            border-radius: 1rem;
+            transition: all 0.4s ease;
+        }
+        
+        .feature-card:hover {
+            border-color: var(--color-accent);
+            transform: translateY(-5px);
+        }
+        
+        .feature-card-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(201, 169, 98, 0.1);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--color-accent);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-card p {
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+        
+        /* Section Navigation */
+        .section-nav {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .section-nav {
+                display: none;
+            }
+        }
+        
+        .section-nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(201, 169, 98, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .section-nav-dot.active,
+        .section-nav-dot:hover {
+            background: var(--color-accent);
+            transform: scale(1.3);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--color-bg-secondary);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(201, 169, 98, 0.1);
+        }
+        
+        footer p {
+            color: var(--color-text-muted);
+        }
+        
+        footer a {
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-fixed">
+        <div class="flex justify-between items-center max-w-7xl mx-auto">
+            <a href="../index.html" class="text-xl font-bold" style="font-family: 'Syne', sans-serif;">
+                Anima<span style="color: var(--color-accent);">UI</span>
+            </a>
+            <div class="flex gap-8">
+                <a href="#" class="nav-link text-sm uppercase tracking-wider">Templates</a>
+                <a href="../page-principal/index.html" class="nav-link text-sm uppercase tracking-wider">Components</a>
+                <a href="#" class="nav-link text-sm uppercase tracking-wider">About</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Section Navigation Dots -->
+    <div class="section-nav">
+        <div class="section-nav-dot active" data-section="0"></div>
+        <div class="section-nav-dot" data-section="1"></div>
+        <div class="section-nav-dot" data-section="2"></div>
+        <div class="section-nav-dot" data-section="3"></div>
+        <div class="section-nav-dot" data-section="4"></div>
+        <div class="section-nav-dot" data-section="5"></div>
+        <div class="section-nav-dot" data-section="6"></div>
+        <div class="section-nav-dot" data-section="7"></div>
+    </div>
+    
+    <!-- Hero 1: Dark Minimal -->
+    <section class="hero-section hero-dark-minimal">
+        <span class="hero-label">Dark Minimal</span>
+        <div class="hero-content">
+            <h1 class="hero-title">Create Amazing Experiences</h1>
+            <p>Transform your digital presence with stunning animations and modern design. Built for agencies, freelancers, and creative professionals.</p>
+            <button class="btn-accent">Get Started</button>
+        </div>
+    </section>
+    
+    <!-- Hero 2: Split Image -->
+    <section class="hero-section hero-split">
+        <span class="hero-label">Split Layout</span>
+        <div class="hero-split-content">
+            <h1>Design that <span class="accent">moves</span> your audience</h1>
+            <p style="color: var(--color-text-muted); line-height: 1.8; margin-bottom: 2rem;">
+                Professional templates crafted for maximum impact. Every animation, every transition, every detail matters.
+            </p>
+            <button class="btn-accent">Explore Now</button>
+        </div>
+        <div class="hero-split-image">
+            <img src="https://picsum.photos/800/900?random=1" alt="Hero Image">
+        </div>
+    </section>
+    
+    <!-- Hero 3: Bento Grid -->
+    <section class="hero-section hero-bento">
+        <span class="hero-label">Bento Style</span>
+        <div class="bento-grid">
+            <div class="bento-item bento-main">
+                <h1>The future of web design starts here</h1>
+                <p style="color: var(--color-text-muted); margin-bottom: 2rem;">Premium templates for modern agencies</p>
+                <button class="btn-accent">Learn More</button>
+            </div>
+            <div class="bento-item bento-image">
+                <img src="https://picsum.photos/400/400?random=2" alt="Bento Image 1">
+            </div>
+            <div class="bento-item bento-stats">
+                <span class="number">500+</span>
+                <span class="label">Templates</span>
+            </div>
+            <div class="bento-item bento-stats">
+                <span class="number">98%</span>
+                <span class="label">Satisfaction</span>
+            </div>
+            <div class="bento-item bento-image">
+                <img src="https://picsum.photos/400/400?random=3" alt="Bento Image 2">
+            </div>
+            <div class="bento-item bento-stats">
+                <span class="number">24/7</span>
+                <span class="label">Support</span>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Hero 4: Video Background -->
+    <section class="hero-section hero-video">
+        <span class="hero-label">Video Hero</span>
+        <img class="hero-video-bg" src="https://picsum.photos/1920/1080?random=4" alt="Video Background">
+        <div class="hero-video-overlay"></div>
+        <div class="hero-video-content">
+            <h1>Watch Your Vision Come Alive</h1>
+            <p style="color: var(--color-text-muted); font-size: 1.25rem; max-width: 600px; margin: 0 auto;">
+                Immersive experiences that captivate and convert. Video backgrounds that tell your story.
+            </p>
+            <div class="play-button">
+                <svg viewBox="0 0 24 24">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Hero 5: Typography Focus -->
+    <section class="hero-section hero-typo">
+        <span class="hero-label">Typography</span>
+        <div class="hero-typo-content">
+            <h1>
+                <div class="line"><span class="outline">DESIGN</span></div>
+                <div class="line"><span class="solid">DEVELOP</span></div>
+                <div class="line"><span class="outline">DELIVER</span></div>
+            </h1>
+            <div class="hero-typo-footer">
+                <p>We craft digital experiences that push boundaries and define the future of web design.</p>
+                <button class="btn-accent">Start Project</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Hero 6: Image Grid Masonry -->
+    <section class="hero-section hero-masonry">
+        <span class="hero-label">Masonry Grid</span>
+        <div class="masonry-header">
+            <h1>Showcase Your Best Work</h1>
+            <p style="color: var(--color-text-muted); font-size: 1.125rem;">
+                A dynamic grid layout perfect for portfolios, galleries, and creative agencies.
+            </p>
+        </div>
+        <div class="masonry-grid">
+            <div class="masonry-item tall"><img src="https://picsum.photos/400/600?random=5" alt=""></div>
+            <div class="masonry-item"><img src="https://picsum.photos/400/300?random=6" alt=""></div>
+            <div class="masonry-item wide"><img src="https://picsum.photos/600/300?random=7" alt=""></div>
+            <div class="masonry-item"><img src="https://picsum.photos/400/300?random=8" alt=""></div>
+            <div class="masonry-item wide"><img src="https://picsum.photos/600/300?random=9" alt=""></div>
+            <div class="masonry-item"><img src="https://picsum.photos/400/300?random=10" alt=""></div>
+            <div class="masonry-item tall"><img src="https://picsum.photos/400/600?random=11" alt=""></div>
+        </div>
+    </section>
+    
+    <!-- Hero 7: Gradient Background -->
+    <section class="hero-section hero-gradient">
+        <span class="hero-label">Gradient</span>
+        <div class="hero-gradient-content">
+            <div class="floating-badge">
+                <span class="dot"></span>
+                <span>Now Available</span>
+            </div>
+            <h1>Next Generation Web Templates</h1>
+            <p style="color: var(--color-text-muted); font-size: 1.25rem; max-width: 600px; margin: 0 auto 2rem;">
+                Beautiful gradients and modern aesthetics. Perfect for SaaS, startups, and innovative products.
+            </p>
+            <button class="btn-accent">Get Access</button>
+        </div>
+    </section>
+    
+    <!-- Hero 8: Cards Introduction -->
+    <section class="hero-section hero-cards">
+        <span class="hero-label">Cards Layout</span>
+        <div class="hero-cards-container">
+            <div class="hero-cards-text">
+                <h1>Everything you need to build amazing sites</h1>
+                <p>Our comprehensive toolkit includes everything from animations to components, designed to work seamlessly together.</p>
+                <button class="btn-accent">View All Features</button>
+            </div>
+            <div class="feature-cards">
+                <div class="feature-card">
+                    <div class="feature-card-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3>Lightning Fast</h3>
+                    <p>Optimized for performance with minimal load times</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>
+                        </svg>
+                    </div>
+                    <h3>Responsive</h3>
+                    <p>Works perfectly on all devices and screen sizes</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                        </svg>
+                    </div>
+                    <h3>Customizable</h3>
+                    <p>Easy to modify and adapt to your brand</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3>Secure</h3>
+                    <p>Built with security best practices in mind</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <p>Hero Sections Collection | Part of <a href="../page-principal/index.html">AnimaUI</a></p>
+        <p style="margin-top: 1rem; font-size: 0.875rem;">Inspired by <a href="https://supahero.io" target="_blank">Supahero.io</a></p>
+    </footer>
+    
+    <script>
+        // Register GSAP plugins
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Animate hero titles on scroll
+        document.querySelectorAll('.hero-title, .hero-dark-minimal h1').forEach(title => {
+            gsap.from(title, {
+                scrollTrigger: {
+                    trigger: title,
+                    start: "top 80%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 100,
+                opacity: 0,
+                duration: 1,
+                ease: "power3.out"
+            });
+        });
+        
+        // Animate bento items
+        gsap.from('.bento-item', {
+            scrollTrigger: {
+                trigger: '.bento-grid',
+                start: "top 80%",
+                toggleActions: "play none none reverse"
+            },
+            y: 50,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.1,
+            ease: "power3.out"
+        });
+        
+        // Animate masonry items
+        gsap.from('.masonry-item', {
+            scrollTrigger: {
+                trigger: '.masonry-grid',
+                start: "top 80%",
+                toggleActions: "play none none reverse"
+            },
+            scale: 0.8,
+            opacity: 0,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: "back.out(1.7)"
+        });
+        
+        // Animate typography hero
+        gsap.from('.hero-typo .line span', {
+            scrollTrigger: {
+                trigger: '.hero-typo',
+                start: "top 80%",
+                toggleActions: "play none none reverse"
+            },
+            y: "100%",
+            duration: 1,
+            stagger: 0.2,
+            ease: "power4.out"
+        });
+        
+        // Animate feature cards
+        gsap.from('.feature-card', {
+            scrollTrigger: {
+                trigger: '.feature-cards',
+                start: "top 80%",
+                toggleActions: "play none none reverse"
+            },
+            y: 50,
+            opacity: 0,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: "power3.out"
+        });
+        
+        // Section navigation dots
+        const sections = document.querySelectorAll('.hero-section');
+        const dots = document.querySelectorAll('.section-nav-dot');
+        
+        sections.forEach((section, index) => {
+            ScrollTrigger.create({
+                trigger: section,
+                start: "top center",
+                end: "bottom center",
+                onEnter: () => updateDots(index),
+                onEnterBack: () => updateDots(index)
+            });
+        });
+        
+        function updateDots(activeIndex) {
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === activeIndex);
+            });
+        }
+        
+        // Click on dots to scroll to section
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                sections[index].scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        // Parallax effect on hero images
+        document.querySelectorAll('.hero-split-image img, .hero-video-bg').forEach(img => {
+            gsap.to(img, {
+                scrollTrigger: {
+                    trigger: img.closest('.hero-section'),
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true
+                },
+                y: 100,
+                ease: "none"
+            });
+        });
+        
+        // Play button interaction
+        document.querySelector('.play-button').addEventListener('click', function() {
+            gsap.to(this, {
+                scale: 1.2,
+                duration: 0.2,
+                yoyo: true,
+                repeat: 1,
+                ease: "power2.inOut"
+            });
+        });
+    </script>
+</body>
+</html>

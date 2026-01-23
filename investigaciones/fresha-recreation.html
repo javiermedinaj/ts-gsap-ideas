@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio Creativo - Recreación Fresha</title>
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23c9a962' x='0' y='0' width='100' height='100'/></svg>">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <style>
+        :root {
+            --color-bg: #0c0c0c;
+            --color-bg-secondary: #141414;
+            --color-text: #f5f5f3;
+            --color-text-muted: #888888;
+            --color-accent: #c9a962;
+            --color-border: rgba(245, 245, 243, 0.08);
+            --color-blue: #1a5f7a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            background: rgba(12, 12, 12, 0.9);
+            border-bottom: 1px solid var(--color-border);
+            transition: transform 0.3s ease;
+        }
+        
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            text-decoration: none;
+            font-style: italic;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+        
+        .cta-button {
+            padding: 0.75rem 1.5rem;
+            background: var(--color-accent);
+            color: var(--color-bg);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 169, 98, 0.3);
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .hero-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+        
+        .hero-slide.active {
+            opacity: 1;
+        }
+        
+        .hero-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(12, 12, 12, 0.4) 0%, rgba(12, 12, 12, 0.7) 100%);
+            z-index: 1;
+        }
+        
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 2rem;
+        }
+        
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--color-text);
+        }
+        
+        .hero-title .highlight {
+            display: block;
+            color: var(--color-accent);
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+        
+        .hero-description {
+            font-size: 1.125rem;
+            color: var(--color-text);
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            text-align: center;
+            color: var(--color-accent);
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+        
+        .scroll-arrow {
+            display: block;
+            width: 24px;
+            height: 24px;
+            margin: 0.5rem auto 0;
+            border-left: 2px solid var(--color-accent);
+            border-bottom: 2px solid var(--color-accent);
+            transform: rotate(-45deg);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(-45deg); }
+            50% { transform: translateY(10px) rotate(-45deg); }
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 6rem 3rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+        
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--color-text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Intro Section with Blue Background */
+        .intro-section {
+            background: var(--color-blue);
+            padding: 4rem 3rem;
+        }
+        
+        .intro-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .intro-title {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .intro-title .line {
+            display: block;
+        }
+        
+        .intro-title .highlight {
+            color: var(--color-accent);
+            font-style: italic;
+        }
+        
+        .intro-description {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--color-text);
+        }
+        
+        /* Horizontal Carousel */
+        .carousel-section {
+            padding: 4rem 0;
+            background: var(--color-bg);
+        }
+        
+        .carousel-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 0 3rem;
+        }
+        
+        .carousel-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--color-text);
+        }
+        
+        .carousel-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .carousel-container {
+            display: flex;
+            gap: 2rem;
+            padding: 0 3rem 2rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        .carousel-container::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .carousel-card {
+            min-width: 350px;
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            background: var(--color-bg-secondary);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            transition: transform 0.3s ease;
+        }
+        
+        .carousel-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .carousel-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .carousel-content {
+            padding: 1.5rem;
+        }
+        
+        .carousel-card-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--color-text);
+        }
+        
+        .carousel-card-description {
+            color: var(--color-text-muted);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .carousel-btn {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--color-accent);
+            background: transparent;
+            border-radius: 50%;
+            color: var(--color-accent);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-btn:hover {
+            background: var(--color-accent);
+            color: var(--color-bg);
+        }
+        
+        /* Video Section */
+        .video-section {
+            padding: 0;
+            margin: 4rem 0;
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            aspect-ratio: 16/9;
+            background: var(--color-bg-secondary);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .video-play-btn:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 10px 40px rgba(201, 169, 98, 0.4);
+        }
+        
+        .video-play-btn::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 12px 0 12px 20px;
+            border-color: transparent transparent transparent var(--color-bg);
+            margin-left: 4px;
+        }
+        
+        /* Text Content Section */
+        .text-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 3rem;
+        }
+        
+        .text-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+        
+        .text-title .line {
+            display: block;
+        }
+        
+        .text-content p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Welcome Banner */
+        .welcome-banner {
+            text-align: center;
+            padding: 4rem 3rem;
+            background: var(--color-bg-secondary);
+        }
+        
+        .welcome-text {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            color: var(--color-text);
+            margin-bottom: 2rem;
+            line-height: 1.4;
+        }
+        
+        .welcome-image {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            margin: 0 auto;
+        }
+        
+        /* Split Sections */
+        .split-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 4rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .split-section.reverse {
+            direction: rtl;
+        }
+        
+        .split-section.reverse > * {
+            direction: ltr;
+        }
+        
+        .split-image {
+            width: 100%;
+            height: 500px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        .split-content {
+            padding: 2rem;
+        }
+        
+        .split-title {
+            font-size: clamp(2rem, 3vw, 2.5rem);
+            margin-bottom: 1.5rem;
+            color: var(--color-text);
+        }
+        
+        .split-description {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+        }
+        
+        .split-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: gap 0.3s ease;
+        }
+        
+        .split-link:hover {
+            gap: 1rem;
+        }
+        
+        /* Events Section */
+        .events-section {
+            background: var(--color-blue);
+            padding: 4rem 3rem;
+        }
+        
+        .events-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .events-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+        }
+        
+        .events-title .line {
+            display: block;
+        }
+        
+        .events-description {
+            font-size: 1.125rem;
+            color: var(--color-text);
+        }
+        
+        .events-link {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1rem 2rem;
+            background: var(--color-accent);
+            color: var(--color-bg);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+        
+        .events-link:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--color-bg-secondary);
+            border-top: 1px solid var(--color-border);
+            padding: 4rem 3rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-brand {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+        
+        .footer-description {
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+        
+        .footer-title {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-text);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--color-accent);
+        }
+        
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid var(--color-border);
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 1.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            section {
+                padding: 3rem 1.5rem;
+            }
+            
+            .split-section {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .split-section.reverse {
+                direction: ltr;
+            }
+            
+            .carousel-card {
+                min-width: 280px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="#" class="logo">estudio</a>
+        <ul class="nav-links">
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <a href="#reservar" class="cta-button">Reservar</a>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-slider">
+            <div class="hero-slide active">
+                <img src="https://picsum.photos/1920/1080?random=1" alt="Estudio creativo">
+            </div>
+            <div class="hero-slide">
+                <img src="https://picsum.photos/1920/1080?random=2" alt="Espacio de trabajo">
+            </div>
+            <div class="hero-slide">
+                <img src="https://picsum.photos/1920/1080?random=3" alt="Ambiente profesional">
+            </div>
+        </div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Más que un estudio,
+                <span class="highlight">un espacio creativo</span>
+            </h1>
+            <p class="hero-description">
+                Un equipo apasionado, propuestas únicas y un ambiente cálido que se revela a lo largo del día.
+            </p>
+        </div>
+        
+        <div class="scroll-indicator">
+            <span>SCROLL</span>
+            <span class="scroll-arrow"></span>
+        </div>
+    </section>
+    
+    <!-- Intro Section -->
+    <section class="intro-section">
+        <div class="intro-content">
+            <h2 class="intro-title">
+                <span class="line">Más que un estudio,</span>
+                <span class="line highlight">un lugar de vida</span>
+            </h2>
+            <p class="intro-description">
+                Somos un equipo de apasionados, con propuestas únicas, un lugar cálido y luminoso 
+                con múltiples facetas que se revelan a lo largo del día.
+            </p>
+        </div>
+    </section>
+    
+    <!-- Carousel Section -->
+    <section id="servicios" class="carousel-section">
+        <div class="carousel-header">
+            <h2 class="carousel-title">Un momento para</h2>
+        </div>
+        
+        <div class="carousel-wrapper">
+            <div class="carousel-container">
+                <div class="carousel-card">
+                    <img src="https://picsum.photos/350/250?random=4" alt="Despertar" class="carousel-image">
+                    <div class="carousel-content">
+                        <h3 class="carousel-card-title">Despertar</h3>
+                        <p class="carousel-card-description">
+                            Comenzar bien el día, tu bebida caliente favorita y un desayuno lleno de vitaminas y energía.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="carousel-card">
+                    <img src="https://picsum.photos/350/250?random=5" alt="Disfrutar" class="carousel-image">
+                    <div class="carousel-content">
+                        <h3 class="carousel-card-title">Disfrutar</h3>
+                        <p class="carousel-card-description">
+                            Apetitoso al mediodía, refinado por la noche, nuestros platos llevan el toque creativo del chef.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="carousel-card">
+                    <img src="https://picsum.photos/350/250?random=6" alt="Relajarse" class="carousel-image">
+                    <div class="carousel-content">
+                        <h3 class="carousel-card-title">Relajarse</h3>
+                        <p class="carousel-card-description">
+                            A partir de las 15:00, un ambiente relajado y recreativo se apodera del espacio, es el afterwork.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="carousel-card">
+                    <img src="https://picsum.photos/350/250?random=7" alt="Saborear" class="carousel-image">
+                    <div class="carousel-content">
+                        <h3 class="carousel-card-title">Saborear</h3>
+                        <p class="carousel-card-description">
+                            Una palabra que evoca la infancia, pero se relaciona aquí con el confort de una bebida y un snack.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="carousel-card">
+                    <img src="https://picsum.photos/350/250?random=8" alt="Componer" class="carousel-image">
+                    <div class="carousel-content">
+                        <h3 class="carousel-card-title">Componer</h3>
+                        <p class="carousel-card-description">
+                            En el mostrador, elige entre variedades de salsas, toppings, ensaladas o platos saludables.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="carousel-card">
+                    <img src="https://picsum.photos/350/250?random=9" alt="Encontrarse" class="carousel-image">
+                    <div class="carousel-content">
+                        <h3 class="carousel-card-title">Encontrarse</h3>
+                        <p class="carousel-card-description">
+                            Nuestros espacios cobran vida al ritmo de tus visitas y nuestra agenda de eventos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="carousel-controls">
+            <button class="carousel-btn" id="prevBtn">‹</button>
+            <button class="carousel-btn" id="nextBtn">›</button>
+        </div>
+    </section>
+    
+    <!-- Video Section -->
+    <section class="video-section">
+        <div class="container">
+            <div class="video-container">
+                <img src="https://picsum.photos/1400/800?random=10" alt="Video preview" class="video-placeholder">
+                <button class="video-play-btn"></button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Text Content Section -->
+    <section class="text-section">
+        <h2 class="text-title">
+            <span class="line">Del amanecer al anochecer,</span>
+        </h2>
+        <div class="text-content">
+            <p>
+                Nuestros espacios cobran vida al ritmo de tus visitas.
+                Desde las 8h, los aromas de cappuccino, matcha latte y bollería fresca te reciben en el coffee-shop.
+            </p>
+            <p>
+                Al mediodía, una riqueza de colores y sabores crean la efervescencia en el restaurante, la pizzería y el mostrador.
+            </p>
+            <p>
+                Por la tarde, una pausa refrescante o gourmet se impone en uno de nuestros sillones en el interior o en la terraza. 
+                Comienza la velada en el bar con un cóctel y tapas para compartir. Ambiente íntimo, platos refinados 
+                se combinan con nuestra selección de vinos.
+            </p>
+        </div>
+    </section>
+    
+    <!-- Welcome Banner -->
+    <section class="welcome-banner">
+        <p class="welcome-text">
+            Único en su estilo, te damos<br>la bienvenida
+        </p>
+        <img src="https://picsum.photos/400/300?random=11" alt="Bienvenida" class="welcome-image">
+    </section>
+    
+    <!-- Split Sections -->
+    <section id="proyectos">
+        <div class="container">
+            <div class="split-section">
+                <img src="https://picsum.photos/700/500?random=12" alt="Restaurant" class="split-image">
+                <div class="split-content">
+                    <h2 class="split-title">Estudio</h2>
+                    <p class="split-description">
+                        Al mediodía, un plato es el protagonista cada día de la semana. Por la noche, déjate sorprender 
+                        por nuestro equipo creativo. Preparado con ingredientes de primera calidad, nuestra propuesta 
+                        es un delicioso equilibrio entre tradición y creación.
+                    </p>
+                    <p class="split-description">
+                        Amantes de la carne, pescado o vegetarianos, quedarán conquistados. Nuestras propuestas cambian 
+                        con cada estación.
+                    </p>
+                    <a href="#" class="split-link">Consultar servicios →</a>
+                </div>
+            </div>
+            
+            <div class="split-section reverse">
+                <img src="https://picsum.photos/700/500?random=13" alt="Coffee shop" class="split-image">
+                <div class="split-content">
+                    <h2 class="split-title">Espacio y ambiente</h2>
+                    <p class="split-description">
+                        Mañana, mediodía, tarde, permítete una pausa. Croissant, bollería, cookie, o snack salado 
+                        acompañarán tu café, té o zumo de frutas frescas.
+                    </p>
+                    <p class="split-description">
+                        Déjate tentar por una focaccia rellena, una quiche de temporada, un sándwich o compón tu almuerzo 
+                        de ensaladas, pasta o platos calientes. Llévatelos, disfrútalos en el interior o en la terraza.
+                    </p>
+                    <a href="#" class="split-link">Ver el espacio →</a>
+                </div>
+            </div>
+            
+            <div class="split-section">
+                <img src="https://picsum.photos/700/500?random=14" alt="Bar" class="split-image">
+                <div class="split-content">
+                    <h2 class="split-title">Área social</h2>
+                    <p class="split-description">
+                        Desde las 15:00, un ambiente musical y amigable se eleva del espacio social, lugar para el afterwork. 
+                        Entre un cóctel y las tapas para compartir, participa en una partida de billar, ejercita tu destreza 
+                        en los dardos o siéntate frente a la pantalla gigante para seguir un evento en directo.
+                    </p>
+                    <a href="#" class="split-link">Ver el área social →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Events Section -->
+    <section class="events-section">
+        <div class="events-header">
+            <h2 class="events-title">
+                <span class="line">Eventos</span>
+                <span class="line">A medida</span>
+            </h2>
+            <p class="events-description">
+                Organiza tu evento profesional o personal. Nuestro equipo dedicado te acompaña en cada paso 
+                para asegurar su éxito, sea cual sea el número de personas y la disposición del espacio. 
+                Es un verdadero saber hacer que ponemos a tu disposición con los espacios y medios requeridos.
+            </p>
+            <a href="#" class="events-link">Consúltanos</a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="contacto" class="footer">
+        <div class="footer-content">
+            <div>
+                <div class="footer-brand">estudio</div>
+                <p class="footer-description">
+                    Un espacio creativo único donde las ideas cobran vida. 
+                    Desde 2026, creando experiencias visuales memorables.
+                </p>
+            </div>
+            
+            <div>
+                <h4 class="footer-title">Servicios</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Fotografía</a></li>
+                    <li><a href="#">Video</a></li>
+                    <li><a href="#">Branding</a></li>
+                    <li><a href="#">Web</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="footer-title">Estudio</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Sobre nosotros</a></li>
+                    <li><a href="#">Portfolio</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="footer-title">Síguenos</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Behance</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Estudio Creativo. Inspirado en Fresha Restaurant.</p>
+        </div>
+    </footer>
+    
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Hero slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const totalSlides = slides.length;
+        
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+        
+        setInterval(nextSlide, 5000);
+        
+        // Hero content animation
+        gsap.from('.hero-title', {
+            opacity: 0,
+            y: 50,
+            duration: 1,
+            delay: 0.5
+        });
+        
+        gsap.from('.hero-description', {
+            opacity: 0,
+            y: 30,
+            duration: 1,
+            delay: 0.8
+        });
+        
+        // Scroll animations
+        gsap.utils.toArray('.carousel-card').forEach((card, index) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 90%',
+                    end: 'top 60%',
+                    toggleActions: 'play none none reverse'
+                },
+                opacity: 0,
+                y: 50,
+                duration: 0.6,
+                delay: index * 0.1
+            });
+        });
+        
+        gsap.utils.toArray('.split-section').forEach(section => {
+            gsap.from(section.querySelector('.split-image'), {
+                scrollTrigger: {
+                    trigger: section,
+                    start: 'top 80%',
+                    end: 'top 40%',
+                    toggleActions: 'play none none reverse'
+                },
+                opacity: 0,
+                x: -50,
+                duration: 0.8
+            });
+            
+            gsap.from(section.querySelector('.split-content'), {
+                scrollTrigger: {
+                    trigger: section,
+                    start: 'top 80%',
+                    end: 'top 40%',
+                    toggleActions: 'play none none reverse'
+                },
+                opacity: 0,
+                x: 50,
+                duration: 0.8
+            });
+        });
+        
+        // Carousel controls
+        const carouselContainer = document.querySelector('.carousel-container');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        prevBtn.addEventListener('click', () => {
+            carouselContainer.scrollBy({
+                left: -370,
+                behavior: 'smooth'
+            });
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            carouselContainer.scrollBy({
+                left: 370,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Navbar hide/show on scroll
+        let lastScroll = 0;
+        const navbar = document.querySelector('.navbar');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > lastScroll && currentScroll > 100) {
+                navbar.style.transform = 'translateY(-100%)';
+            } else {
+                navbar.style.transform = 'translateY(0)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>

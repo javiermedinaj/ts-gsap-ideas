@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AnimaUI - Componentes premium con animaciones GSAP y Tailwind CSS. Copia el código o usa prompts AI-ready para v0, Lovable y Claude.">
+    <meta name="keywords" content="GSAP, Tailwind CSS, animaciones, componentes, UI, templates, v0, Lovable, Claude">
+    <title>AnimaUI - Componentes Animados Premium | GSAP + Tailwind</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23c9a962' width='100' height='100' rx='20'/></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Syne', 'sans-serif'],
+                        body: ['DM Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        bg: {
+                            DEFAULT: '#0c0c0c',
+                            secondary: '#141414',
+                            tertiary: '#1a1a1a',
+                        },
+                        text: {
+                            DEFAULT: '#f5f5f3',
+                            muted: '#888888',
+                            dark: '#555555',
+                        },
+                        accent: {
+                            DEFAULT: '#c9a962',
+                            light: '#e8d5b5',
+                            dark: '#a68b4b',
+                        },
+                        border: 'rgba(245, 245, 243, 0.08)',
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <style>
+        :root {
+            --color-bg: #0c0c0c;
+            --color-bg-secondary: #141414;
+            --color-text: #f5f5f3;
+            --color-text-muted: #888888;
+            --color-accent: #c9a962;
+            --color-border: rgba(245, 245, 243, 0.08);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        a { color: inherit; text-decoration: none; }
+        img { display: block; max-width: 100%; }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #444; }
+        
+        /* Film Grain */
+        .film-grain {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+        
+        /* Loader */
+        .loader {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--color-bg);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 40px;
+        }
+        
+        .loader-text {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            overflow: hidden;
+        }
+        
+        .loader-text span {
+            display: inline-block;
+            transform: translateY(100%);
+        }
+        
+        .loader-bar {
+            width: 200px;
+            height: 1px;
+            background: var(--color-border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .loader-bar::after {
+            content: '';
+            position: absolute;
+            left: 0; top: 0;
+            height: 100%;
+            width: 0;
+            background: var(--color-accent);
+            animation: loadBar 2s ease-out forwards;
+        }
+        
+        @keyframes loadBar {
+            to { width: 100%; }
+        }
+        
+        .loader-counter {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            letter-spacing: 0.1em;
+        }
+        
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            padding: 25px 50px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            mix-blend-mode: difference;
+        }
+        
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 50px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 1px;
+            background: var(--color-text);
+            transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        
+        .nav-links a:hover::after { width: 100%; }
+        
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 120px 50px;
+        }
+        
+        .hero-content {
+            text-align: center;
+            max-width: 1000px;
+        }
+        
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            border: 1px solid var(--color-border);
+            border-radius: 100px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-text-muted);
+            margin-bottom: 40px;
+        }
+        
+        .hero-label span {
+            width: 6px; height: 6px;
+            background: var(--color-accent);
+            border-radius: 50%;
+        }
+        
+        .hero-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            margin-bottom: 30px;
+        }
+        
+        .hero-title .line {
+            display: block;
+            overflow: hidden;
+        }
+        
+        .hero-title .line span {
+            display: inline-block;
+        }
+        
+        .hero-title .accent {
+            color: var(--color-accent);
+        }
+        
+        .hero-description {
+            font-size: 1.125rem;
+            color: var(--color-text-muted);
+            max-width: 600px;
+            margin: 0 auto 50px;
+            line-height: 1.8;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 35px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 100px;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: var(--color-text);
+            color: var(--color-bg);
+        }
+        
+        .btn-primary:hover {
+            background: var(--color-accent);
+            transform: translateY(-3px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: var(--color-text-muted);
+        }
+        
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .hero-scroll span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-text-muted);
+        }
+        
+        .hero-scroll-line {
+            width: 1px;
+            height: 60px;
+            background: var(--color-border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-scroll-line::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 30%;
+            background: var(--color-accent);
+            animation: scrollLine 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes scrollLine {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(400%); }
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 120px 50px;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .section-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-accent);
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+        
+        .section-description {
+            font-size: 1.0625rem;
+            color: var(--color-text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Templates Grid */
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .template-card {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        
+        .template-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(201, 169, 98, 0.3);
+        }
+        
+        .template-preview {
+            aspect-ratio: 16/10;
+            background: var(--color-bg);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .template-content {
+            padding: 25px;
+        }
+        
+        .template-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            font-size: 0.6875rem;
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .tag-gsap { background: rgba(201, 169, 98, 0.15); color: var(--color-accent); }
+        .tag-scroll { background: rgba(255, 255, 255, 0.08); color: var(--color-text-muted); }
+        .tag-css { background: rgba(255, 255, 255, 0.08); color: var(--color-text-muted); }
+        .tag-free { background: rgba(74, 222, 128, 0.15); color: #4ade80; }
+        
+        .template-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .template-description {
+            font-size: 0.9375rem;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .template-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-accent);
+            transition: gap 0.3s;
+        }
+        
+        .template-link:hover { gap: 12px; }
+        
+        .template-link svg {
+            width: 16px; height: 16px;
+            transition: transform 0.3s;
+        }
+        
+        .template-link:hover svg { transform: translateX(4px); }
+        
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 40px 30px;
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            transition: all 0.4s;
+        }
+        
+        .feature-item:hover {
+            background: var(--color-bg-secondary);
+            border-color: rgba(201, 169, 98, 0.2);
+        }
+        
+        .feature-icon {
+            width: 60px; height: 60px;
+            background: rgba(201, 169, 98, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 1.5rem;
+        }
+        
+        .feature-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .feature-description {
+            font-size: 0.9375rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 150px 50px;
+            text-align: center;
+        }
+        
+        .cta-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 40px;
+        }
+        
+        .cta-title .accent { color: var(--color-accent); }
+        
+        /* Footer */
+        .footer {
+            padding: 60px 50px;
+            border-top: 1px solid var(--color-border);
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        
+        .footer-links a {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover { color: var(--color-text); }
+        
+        .footer-copy {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .navbar { padding: 20px 30px; }
+            .nav-links { gap: 30px; }
+            .hero { padding: 100px 30px; }
+            .section { padding: 80px 30px; }
+            .features-grid { grid-template-columns: 1fr; gap: 20px; }
+            .templates-grid { grid-template-columns: 1fr; }
+            .footer { padding: 40px 30px; }
+            .footer-container { flex-direction: column; gap: 30px; text-align: center; }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 20px; }
+            .nav-links { display: none; }
+            .hero { padding: 80px 20px; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 300px; justify-content: center; }
+            .section { padding: 60px 20px; }
+            .section-header { margin-bottom: 50px; }
+            .cta { padding: 80px 20px; }
+            .footer { padding: 30px 20px; }
+            .footer-links { flex-wrap: wrap; justify-content: center; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Film Grain -->
+    <div class="film-grain"></div>
+    
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-text">
+            <span>A</span><span>N</span><span>I</span><span>M</span><span>A</span><span>U</span><span>I</span>
+        </div>
+        <div class="loader-bar"></div>
+        <div class="loader-counter" id="loader-counter">0%</div>
+    </div>
+    
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">AnimaUI</a>
+        <ul class="nav-links">
+            <li><a href="gallery.html">Galería</a></li>
+            <li><a href="docs.html">Documentación</a></li>
+            <li><a href="about.html">Nosotros</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-label">
+                <span></span>
+                Componentes Premium Gratuitos
+            </div>
+            
+            <h1 class="hero-title">
+                <div class="line"><span>Animaciones</span></div>
+                <div class="line"><span class="accent">Extraordinarias</span></div>
+            </h1>
+            
+            <p class="hero-description">
+                Colección curada de componentes con GSAP y Tailwind CSS. 
+                Copia el código directamente o usa nuestros prompts AI-ready 
+                para v0, Lovable y Claude.
+            </p>
+            
+            <div class="hero-buttons">
+                <a href="gallery.html" class="btn btn-primary">
+                    Explorar Galería
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="docs.html" class="btn btn-secondary">
+                    Documentación
+                </a>
+            </div>
+        </div>
+        
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="hero-scroll-line"></div>
+        </div>
+    </section>
+    
+    <!-- Featured Templates Section -->
+    <section class="section" id="templates">
+        <div class="section-header">
+            <span class="section-label">Componentes Destacados</span>
+            <h2 class="section-title">Plantillas Animadas</h2>
+            <p class="section-description">
+                Cada componente incluye código listo para usar, prompts para AI 
+                y guía de implementación detallada.
+            </p>
+        </div>
+        
+        <div class="templates-grid">
+            <!-- Template 1 -->
+            <article class="template-card">
+                <div class="template-preview">
+                    <img src="https://picsum.photos/400/250?random=31" alt="Hero Gradient" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="template-content">
+                    <div class="template-tags">
+                        <span class="tag tag-free">Free</span>
+                        <span class="tag tag-gsap">GSAP</span>
+                    </div>
+                    <h3 class="template-title">Hero Gradient</h3>
+                    <p class="template-description">Hero section con gradientes animados y texto revelado con timeline.</p>
+                    <a href="templates/hero-gradient.html" class="template-link">
+                        Ver Componente
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+            </article>
+            
+            <!-- Template 2 -->
+            <article class="template-card">
+                <div class="template-preview">
+                    <img src="https://picsum.photos/400/250?random=32" alt="Hero Parallax" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="template-content">
+                    <div class="template-tags">
+                        <span class="tag tag-free">Free</span>
+                        <span class="tag tag-gsap">GSAP</span>
+                        <span class="tag tag-scroll">Parallax</span>
+                    </div>
+                    <h3 class="template-title">Hero Parallax</h3>
+                    <p class="template-description">Múltiples capas con efecto parallax que crean profundidad al scroll.</p>
+                    <a href="templates/hero-parallax.html" class="template-link">
+                        Ver Componente
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+            </article>
+            
+            <!-- Template 3 -->
+            <article class="template-card">
+                <div class="template-preview">
+                    <img src="https://picsum.photos/400/250?random=33" alt="Card Glow" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="template-content">
+                    <div class="template-tags">
+                        <span class="tag tag-free">Free</span>
+                        <span class="tag tag-css">CSS</span>
+                    </div>
+                    <h3 class="template-title">Card Glow</h3>
+                    <p class="template-description">Tarjeta con borde brillante animado usando conic-gradient y CSS puro.</p>
+                    <a href="templates/card-glow.html" class="template-link">
+                        Ver Componente
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+            </article>
+            
+            <!-- Template 4 -->
+            <article class="template-card">
+                <div class="template-preview">
+                    <img src="https://picsum.photos/400/250?random=34" alt="Scroll Reveal" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="template-content">
+                    <div class="template-tags">
+                        <span class="tag tag-free">Free</span>
+                        <span class="tag tag-gsap">GSAP</span>
+                        <span class="tag tag-scroll">ScrollTrigger</span>
+                    </div>
+                    <h3 class="template-title">Scroll Reveal</h3>
+                    <p class="template-description">Animaciones que se activan con el scroll. Fade, slide y stagger effects.</p>
+                    <a href="templates/scroll-reveal.html" class="template-link">
+                        Ver Componente
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+            </article>
+            
+            <!-- Template 5 -->
+            <article class="template-card">
+                <div class="template-preview">
+                    <img src="https://picsum.photos/400/250?random=35" alt="Text Animation" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="template-content">
+                    <div class="template-tags">
+                        <span class="tag tag-free">Free</span>
+                        <span class="tag tag-gsap">GSAP</span>
+                    </div>
+                    <h3 class="template-title">Text Animation</h3>
+                    <p class="template-description">Typewriter, character reveal y word-by-word animations con TextPlugin.</p>
+                    <a href="templates/text-animation.html" class="template-link">
+                        Ver Componente
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+            </article>
+            
+            <!-- Template 6 -->
+            <article class="template-card">
+                <div class="template-preview">
+                    <img src="https://picsum.photos/400/250?random=36" alt="Page Transitions" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="template-content">
+                    <div class="template-tags">
+                        <span class="tag tag-free">Free</span>
+                        <span class="tag tag-gsap">GSAP</span>
+                    </div>
+                    <h3 class="template-title">Page Transitions</h3>
+                    <p class="template-description">Fade, slide y panel wipe effects para transiciones entre páginas.</p>
+                    <a href="templates/transition-fade.html" class="template-link">
+                        Ver Componente
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+            </article>
+        </div>
+        
+        <div style="text-align: center; margin-top: 60px;">
+            <a href="gallery.html" class="btn btn-secondary">
+                Ver Todos los Componentes
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="section" style="background: var(--color-bg-secondary);">
+        <div class="section-header">
+            <span class="section-label">¿Por qué AnimaUI?</span>
+            <h2 class="section-title">Diseñado para Desarrolladores</h2>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon"><img src="https://picsum.photos/40/40?random=40" alt="" style="border-radius:8px;"></div>
+                <h3 class="feature-title">Copy & Paste</h3>
+                <p class="feature-description">Codigo limpio y documentado. Copia directamente a tu proyecto sin configuracion adicional.</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon"><img src="https://picsum.photos/40/40?random=41" alt="" style="border-radius:8px;"></div>
+                <h3 class="feature-title">Prompts AI-Ready</h3>
+                <p class="feature-description">Cada componente incluye prompts optimizados para v0, Lovable, Claude y otras herramientas AI.</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon"><img src="https://picsum.photos/40/40?random=42" alt="" style="border-radius:8px;"></div>
+                <h3 class="feature-title">100% Gratuito</h3>
+                <p class="feature-description">Sin registro, sin limites, sin costos ocultos. Usa todo lo que necesites libremente.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <div class="section-header">
+            <span class="section-label">Ejemplos Completos</span>
+            <h2 class="section-title">Proyectos de Referencia</h2>
+            <p class="section-description">
+                Explora proyectos completos con diferentes tecnicas de animacion GSAP.
+            </p>
+        </div>
+        
+        <div class="templates-grid">
+            <article class="template-card">
+                <div class="template-preview">
+                    <img src="https://picsum.photos/400/250?random=51" alt="Parallax Depth" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="template-content">
+                    <div class="template-tags">
+                        <span class="tag tag-gsap">GSAP</span>
+                        <span class="tag tag-scroll">Parallax</span>
+                    </div>
+                    <h3 class="template-title">Parallax Depth</h3>
+                    <p class="template-description">Efecto parallax con multiples capas de profundidad.</p>
+                    <a href="../project1/index.html" class="template-link">
+                        Ver Proyecto
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </article>
+            
+            <article class="template-card">
+                <div class="template-preview">
+                    <img src="https://picsum.photos/400/250?random=52" alt="Horizontal Flow" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="template-content">
+                    <div class="template-tags">
+                        <span class="tag tag-gsap">GSAP</span>
+                        <span class="tag tag-scroll">ScrollTrigger</span>
+                    </div>
+                    <h3 class="template-title">Horizontal Flow</h3>
+                    <p class="template-description">Scroll horizontal con transiciones fluidas.</p>
+                    <a href="../project2/index.html" class="template-link">
+                        Ver Proyecto
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </article>
+            
+            <article class="template-card">
+                <div class="template-preview">
+                    <img src="https://picsum.photos/400/250?random=53" alt="Text Reveals" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="template-content">
+                    <div class="template-tags">
+                        <span class="tag tag-gsap">GSAP</span>
+                        <span class="tag tag-gsap">SplitText</span>
+                    </div>
+                    <h3 class="template-title">Text Reveals</h3>
+                    <p class="template-description">Animaciones de texto avanzadas con reveals.</p>
+                    <a href="../project3/index.html" class="template-link">
+                        Ver Proyecto
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </article>
+            
+            <article class="template-card">
+                <div class="template-preview">
+                    <img src="https://picsum.photos/400/250?random=54" alt="Morphing Forms" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="template-content">
+                    <div class="template-tags">
+                        <span class="tag tag-gsap">GSAP</span>
+                        <span class="tag tag-css">MorphSVG</span>
+                    </div>
+                    <h3 class="template-title">Morphing Forms</h3>
+                    <p class="template-description">Transformaciones de formas y elementos SVG.</p>
+                    <a href="../project4/index.html" class="template-link">
+                        Ver Proyecto
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </article>
+            
+            <article class="template-card">
+                <div class="template-preview">
+                    <img src="https://picsum.photos/400/250?random=55" alt="Fixed Layers" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="template-content">
+                    <div class="template-tags">
+                        <span class="tag tag-gsap">GSAP</span>
+                        <span class="tag tag-scroll">Pin</span>
+                    </div>
+                    <h3 class="template-title">Fixed Layers</h3>
+                    <p class="template-description">Secciones fijas con transiciones entre capas.</p>
+                    <a href="../project5/index.html" class="template-link">
+                        Ver Proyecto
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </article>
+            
+            <article class="template-card">
+                <div class="template-preview">
+                    <img src="https://picsum.photos/400/250?random=56" alt="Brand Showcase" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="template-content">
+                    <div class="template-tags">
+                        <span class="tag tag-gsap">GSAP</span>
+                        <span class="tag tag-scroll">Timeline</span>
+                    </div>
+                    <h3 class="template-title">Brand Showcase</h3>
+                    <p class="template-description">Presentacion de marca con timeline completo.</p>
+                    <a href="../project6/index.html" class="template-link">
+                        Ver Proyecto
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </article>
+            
+            <article class="template-card">
+                <div class="template-preview">
+                    <img src="https://picsum.photos/400/250?random=57" alt="Cinematic Reels" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="template-content">
+                    <div class="template-tags">
+                        <span class="tag tag-gsap">GSAP</span>
+                        <span class="tag tag-scroll">Cinematic</span>
+                    </div>
+                    <h3 class="template-title">Cinematic Reels</h3>
+                    <p class="template-description">Experiencia cinematografica con efectos de video.</p>
+                    <a href="../project7/index.html" class="template-link">
+                        Ver Proyecto
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </article>
+            
+            <article class="template-card">
+                <div class="template-preview">
+                    <img src="https://picsum.photos/400/250?random=58" alt="Fluke Agency Clone" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="template-content">
+                    <div class="template-tags">
+                        <span class="tag tag-free">Full Site</span>
+                        <span class="tag tag-gsap">GSAP</span>
+                    </div>
+                    <h3 class="template-title">Fluke Agency Clone</h3>
+                    <p class="template-description">Clon completo de agencia creativa con animaciones.</p>
+                    <a href="../example1.html" class="template-link">
+                        Ver Proyecto
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </article>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2 class="cta-title">
+            Empieza a crear<br><span class="accent">experiencias unicas</span>
+        </h2>
+        <a href="gallery.html" class="btn btn-primary">
+            Explorar Galeria
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+        </a>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <a href="index.html" class="footer-logo">AnimaUI</a>
+            <ul class="footer-links">
+                <li><a href="gallery.html">Galería</a></li>
+                <li><a href="docs.html">Docs</a></li>
+                <li><a href="about.html">Nosotros</a></li>
+            </ul>
+            <p class="footer-copy">2026 AnimaUI</p>
+        </div>
+    </footer>
+    
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Loader Animation
+        const loader = document.getElementById('loader');
+        const loaderText = loader.querySelectorAll('.loader-text span');
+        const loaderCounter = document.getElementById('loader-counter');
+        
+        // Counter animation
+        let counter = { value: 0 };
+        gsap.to(counter, {
+            value: 100,
+            duration: 2,
+            ease: 'power2.out',
+            onUpdate: () => {
+                loaderCounter.textContent = Math.round(counter.value) + '%';
+            }
+        });
+        
+        // Loader timeline
+        const loaderTl = gsap.timeline();
+        
+        loaderTl
+            .to(loaderText, {
+                y: 0,
+                duration: 0.8,
+                stagger: 0.05,
+                ease: 'power3.out',
+                delay: 0.3
+            })
+            .to(loader, {
+                yPercent: -100,
+                duration: 1,
+                ease: 'power3.inOut',
+                delay: 1.5
+            })
+            .call(() => {
+                loader.style.display = 'none';
+                animateHero();
+            });
+        
+        // Hero Animation
+        function animateHero() {
+            const heroTl = gsap.timeline();
+            
+            heroTl
+                .from('.hero-label', {
+                    y: 30,
+                    opacity: 0,
+                    duration: 0.8,
+                    ease: 'power3.out'
+                })
+                .from('.hero-title .line span', {
+                    y: '100%',
+                    duration: 1,
+                    stagger: 0.1,
+                    ease: 'power3.out'
+                }, '-=0.4')
+                .from('.hero-description', {
+                    y: 30,
+                    opacity: 0,
+                    duration: 0.8,
+                    ease: 'power3.out'
+                }, '-=0.6')
+                .from('.hero-buttons .btn', {
+                    y: 20,
+                    opacity: 0,
+                    duration: 0.6,
+                    stagger: 0.1,
+                    ease: 'power3.out'
+                }, '-=0.4')
+                .from('.hero-scroll', {
+                    opacity: 0,
+                    duration: 0.6,
+                    ease: 'power2.out'
+                }, '-=0.2');
+        }
+        
+        // Scroll Animations
+        gsap.utils.toArray('.template-card').forEach((card, i) => {
+            gsap.from(card, {
+                y: 60,
+                opacity: 0,
+                duration: 0.8,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                },
+                delay: i * 0.1
+            });
+        });
+        
+        gsap.utils.toArray('.feature-item').forEach((item, i) => {
+            gsap.from(item, {
+                y: 40,
+                opacity: 0,
+                duration: 0.6,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: item,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                },
+                delay: i * 0.1
+            });
+        });
+        
+        // Section headers animation
+        gsap.utils.toArray('.section-header').forEach(header => {
+            gsap.from(header.children, {
+                y: 40,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.1,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: header,
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+        
+        // CTA animation
+        gsap.from('.cta-title', {
+            y: 60,
+            opacity: 0,
+            duration: 1,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '.cta',
+                start: 'top 70%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+    </script>
+</body>
+</html>

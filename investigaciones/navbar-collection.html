@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar Collection | AnimaUI</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23c9a962' rx='12' width='100' height='100'/></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        :root {
+            --color-bg: #0c0c0c;
+            --color-bg-secondary: #141414;
+            --color-text: #f5f5f3;
+            --color-text-muted: #888888;
+            --color-accent: #c9a962;
+            --color-blue: #1a5f7a;
+        }
+        
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            margin: 0;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Syne', sans-serif;
+        }
+        
+        /* Main Navigation (for this page) */
+        .main-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 2rem;
+            backdrop-filter: blur(10px);
+            background: rgba(12, 12, 12, 0.95);
+            border-bottom: 1px solid rgba(201, 169, 98, 0.1);
+        }
+        
+        .main-nav-link {
+            color: var(--color-text-muted);
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+        
+        .main-nav-link:hover {
+            color: var(--color-accent);
+        }
+        
+        /* Page Header */
+        .page-header {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-secondary) 100%);
+        }
+        
+        .page-header h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .page-header p {
+            color: var(--color-text-muted);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Navbar Showcase Container */
+        .navbar-showcase {
+            position: relative;
+            margin: 2rem;
+            border: 1px solid rgba(201, 169, 98, 0.2);
+            overflow: hidden;
+            background: var(--color-bg-secondary);
+            min-height: 400px;
+        }
+        
+        .navbar-label {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            background: var(--color-accent);
+            color: var(--color-bg);
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            z-index: 10;
+        }
+        
+        /* Common Navbar Styles */
+        .demo-nav {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .demo-logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--color-text);
+        }
+        
+        .demo-logo .accent {
+            color: var(--color-accent);
+        }
+        
+        .demo-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .demo-links a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.3s;
+        }
+        
+        .demo-links a:hover {
+            color: var(--color-text);
+        }
+        
+        .demo-cta {
+            background: var(--color-accent);
+            color: var(--color-bg);
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .demo-cta:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Navbar 1: Simple */
+        .nav-simple {
+            background: var(--color-bg);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Navbar 2: Centered Logo */
+        .nav-centered {
+            background: var(--color-bg);
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            padding: 1.5rem 2rem;
+            align-items: center;
+        }
+        
+        .nav-centered .demo-links-left {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-centered .demo-links-right {
+            display: flex;
+            gap: 2rem;
+            justify-content: flex-end;
+        }
+        
+        .nav-centered .demo-logo {
+            text-align: center;
+        }
+        
+        /* Navbar 3: Transparent */
+        .nav-transparent-wrapper {
+            background: url('https://picsum.photos/1920/600?random=nav1') center/cover;
+            min-height: 300px;
+            position: relative;
+        }
+        
+        .nav-transparent {
+            background: transparent;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+        }
+        
+        .nav-transparent .demo-links a,
+        .nav-transparent .demo-logo {
+            color: var(--color-text);
+        }
+        
+        .nav-transparent .demo-cta {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--color-text);
+        }
+        
+        /* Navbar 4: Pill Style */
+        .nav-pill-wrapper {
+            background: var(--color-bg);
+            padding: 2rem;
+        }
+        
+        .nav-pill {
+            background: var(--color-bg-secondary);
+            border: 1px solid rgba(201, 169, 98, 0.1);
+            border-radius: 100px;
+            padding: 0.75rem 1rem 0.75rem 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .nav-pill .demo-cta {
+            border-radius: 100px;
+        }
+        
+        /* Navbar 5: Split */
+        .nav-split {
+            background: var(--color-bg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0;
+        }
+        
+        .nav-split-left {
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-split-logo {
+            background: var(--color-accent);
+            padding: 1.5rem 2rem;
+        }
+        
+        .nav-split-logo .demo-logo {
+            color: var(--color-bg);
+        }
+        
+        .nav-split-links {
+            padding: 0 2rem;
+        }
+        
+        .nav-split-right {
+            padding: 1.5rem 2rem;
+        }
+        
+        /* Navbar 6: Mega Menu */
+        .nav-mega {
+            background: var(--color-bg);
+            position: relative;
+        }
+        
+        .nav-mega-trigger {
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .nav-mega-trigger::after {
+            content: '';
+            display: inline-block;
+            width: 0;
+            height: 0;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-top: 4px solid currentColor;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        
+        .mega-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 2rem;
+            right: 2rem;
+            background: var(--color-bg-secondary);
+            border: 1px solid rgba(201, 169, 98, 0.1);
+            padding: 2rem;
+            display: none;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            z-index: 100;
+        }
+        
+        .nav-mega:hover .mega-dropdown {
+            display: grid;
+        }
+        
+        .mega-column h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+        }
+        
+        .mega-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .mega-column ul li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .mega-column ul li a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.3s;
+        }
+        
+        .mega-column ul li a:hover {
+            color: var(--color-text);
+        }
+        
+        /* Navbar 7: Sidebar Toggle */
+        .nav-sidebar-wrapper {
+            background: var(--color-bg);
+            min-height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-sidebar-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+        }
+        
+        .hamburger {
+            width: 30px;
+            height: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        
+        .hamburger span {
+            width: 100%;
+            height: 2px;
+            background: var(--color-text);
+            transition: all 0.3s;
+        }
+        
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+        
+        .sidebar-menu {
+            position: absolute;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100%;
+            background: var(--color-bg-secondary);
+            padding: 5rem 2rem 2rem;
+            transition: right 0.4s ease;
+            z-index: 50;
+        }
+        
+        .sidebar-menu.active {
+            right: 0;
+        }
+        
+        .sidebar-menu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .sidebar-menu ul li {
+            margin-bottom: 1.5rem;
+        }
+        
+        .sidebar-menu ul li a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-size: 1.25rem;
+            font-family: 'Syne', sans-serif;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .sidebar-menu ul li a:hover {
+            color: var(--color-accent);
+        }
+        
+        /* Navbar 8: Animated Underline */
+        .nav-underline {
+            background: var(--color-bg);
+        }
+        
+        .nav-underline .demo-links a {
+            position: relative;
+            padding-bottom: 4px;
+        }
+        
+        .nav-underline .demo-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-underline .demo-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Navbar 9: Glass Morphism */
+        .nav-glass-wrapper {
+            background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-accent) 100%);
+            min-height: 300px;
+            padding: 2rem;
+        }
+        
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1rem;
+            padding: 1rem 2rem;
+        }
+        
+        .nav-glass .demo-cta {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 0.5rem;
+        }
+        
+        /* Navbar 10: Bordered */
+        .nav-bordered {
+            background: var(--color-bg);
+            border: 2px solid var(--color-accent);
+            margin: 1rem;
+        }
+        
+        .nav-bordered .demo-links a:hover {
+            color: var(--color-accent);
+        }
+        
+        /* Navbar 11: Floating */
+        .nav-floating-wrapper {
+            background: var(--color-bg-secondary);
+            min-height: 300px;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .nav-floating {
+            position: absolute;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--color-bg);
+            border: 1px solid rgba(201, 169, 98, 0.2);
+            border-radius: 1rem;
+            padding: 1rem 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Navbar 12: Stacked */
+        .nav-stacked {
+            background: var(--color-bg);
+            flex-direction: column;
+            gap: 1rem;
+            padding: 2rem;
+        }
+        
+        .nav-stacked-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+        
+        .nav-stacked-bottom {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            width: 100%;
+        }
+        
+        .nav-stacked-bottom a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-stacked-bottom a:hover {
+            color: var(--color-accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Navigation (for this page) -->
+    <nav class="main-nav">
+        <div class="flex justify-between items-center max-w-7xl mx-auto">
+            <a href="../index.html" class="text-xl font-bold" style="font-family: 'Syne', sans-serif;">
+                Anima<span style="color: var(--color-accent);">UI</span>
+            </a>
+            <div class="flex gap-8">
+                <a href="hero-sections.html" class="main-nav-link text-sm uppercase tracking-wider">Heroes</a>
+                <a href="footer-collection.html" class="main-nav-link text-sm uppercase tracking-wider">Footers</a>
+                <a href="404-pages.html" class="main-nav-link text-sm uppercase tracking-wider">404s</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Page Header -->
+    <header class="page-header">
+        <h1>Navbar Collection</h1>
+        <p>12 navigation bar designs for modern websites, from minimal to complex mega menus.</p>
+    </header>
+    
+    <!-- Navbar 1: Simple -->
+    <div class="navbar-showcase">
+        <span class="navbar-label">Simple</span>
+        <nav class="demo-nav nav-simple">
+            <a href="#" class="demo-logo">Brand<span class="accent">.</span></a>
+            <ul class="demo-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Work</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <a href="#" class="demo-cta">Get Started</a>
+        </nav>
+    </div>
+    
+    <!-- Navbar 2: Centered Logo -->
+    <div class="navbar-showcase">
+        <span class="navbar-label">Centered</span>
+        <nav class="nav-centered">
+            <div class="demo-links-left demo-links">
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Services</a>
+            </div>
+            <a href="#" class="demo-logo">Brand<span class="accent">.</span></a>
+            <div class="demo-links-right demo-links">
+                <a href="#">Work</a>
+                <a href="#">Blog</a>
+                <a href="#">Contact</a>
+            </div>
+        </nav>
+    </div>
+    
+    <!-- Navbar 3: Transparent -->
+    <div class="navbar-showcase nav-transparent-wrapper">
+        <span class="navbar-label">Transparent</span>
+        <nav class="demo-nav nav-transparent">
+            <a href="#" class="demo-logo">Brand<span class="accent">.</span></a>
+            <ul class="demo-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <a href="#" class="demo-cta">Get Started</a>
+        </nav>
+    </div>
+    
+    <!-- Navbar 4: Pill Style -->
+    <div class="navbar-showcase nav-pill-wrapper">
+        <span class="navbar-label">Pill</span>
+        <nav class="demo-nav nav-pill">
+            <a href="#" class="demo-logo">Brand<span class="accent">.</span></a>
+            <ul class="demo-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <a href="#" class="demo-cta">Get Started</a>
+        </nav>
+    </div>
+    
+    <!-- Navbar 5: Split -->
+    <div class="navbar-showcase">
+        <span class="navbar-label">Split</span>
+        <nav class="nav-split">
+            <div class="nav-split-left">
+                <div class="nav-split-logo">
+                    <a href="#" class="demo-logo">Brand</a>
+                </div>
+                <div class="nav-split-links">
+                    <ul class="demo-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Work</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="nav-split-right">
+                <a href="#" class="demo-cta">Contact Us</a>
+            </div>
+        </nav>
+    </div>
+    
+    <!-- Navbar 6: Mega Menu -->
+    <div class="navbar-showcase" style="min-height: 450px;">
+        <span class="navbar-label">Mega Menu</span>
+        <nav class="demo-nav nav-mega">
+            <a href="#" class="demo-logo">Brand<span class="accent">.</span></a>
+            <ul class="demo-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#" class="nav-mega-trigger">Products</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <a href="#" class="demo-cta">Get Started</a>
+            
+            <div class="mega-dropdown">
+                <div class="mega-column">
+                    <h4>Features</h4>
+                    <ul>
+                        <li><a href="#">Analytics</a></li>
+                        <li><a href="#">Automation</a></li>
+                        <li><a href="#">Integration</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+                <div class="mega-column">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="#">Enterprise</a></li>
+                        <li><a href="#">Small Business</a></li>
+                        <li><a href="#">Startups</a></li>
+                        <li><a href="#">Agencies</a></li>
+                    </ul>
+                </div>
+                <div class="mega-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Community</a></li>
+                    </ul>
+                </div>
+                <div class="mega-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+    
+    <!-- Navbar 7: Sidebar Toggle -->
+    <div class="navbar-showcase nav-sidebar-wrapper">
+        <span class="navbar-label">Sidebar</span>
+        <div class="nav-sidebar-top">
+            <a href="#" class="demo-logo">Brand<span class="accent">.</span></a>
+            <div class="hamburger" id="hamburger1">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <div class="sidebar-menu" id="sidebar1">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Work</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Navbar 8: Animated Underline -->
+    <div class="navbar-showcase">
+        <span class="navbar-label">Underline</span>
+        <nav class="demo-nav nav-underline">
+            <a href="#" class="demo-logo">Brand<span class="accent">.</span></a>
+            <ul class="demo-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Work</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <a href="#" class="demo-cta">Get Started</a>
+        </nav>
+    </div>
+    
+    <!-- Navbar 9: Glass Morphism -->
+    <div class="navbar-showcase nav-glass-wrapper">
+        <span class="navbar-label">Glass</span>
+        <nav class="demo-nav nav-glass">
+            <a href="#" class="demo-logo">Brand<span class="accent">.</span></a>
+            <ul class="demo-links">
+                <li><a href="#" style="color: var(--color-text);">Home</a></li>
+                <li><a href="#" style="color: var(--color-text);">About</a></li>
+                <li><a href="#" style="color: var(--color-text);">Services</a></li>
+                <li><a href="#" style="color: var(--color-text);">Contact</a></li>
+            </ul>
+            <a href="#" class="demo-cta">Get Started</a>
+        </nav>
+    </div>
+    
+    <!-- Navbar 10: Bordered -->
+    <div class="navbar-showcase" style="padding: 2rem;">
+        <span class="navbar-label">Bordered</span>
+        <nav class="demo-nav nav-bordered">
+            <a href="#" class="demo-logo">Brand<span class="accent">.</span></a>
+            <ul class="demo-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Work</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <a href="#" class="demo-cta">Get Started</a>
+        </nav>
+    </div>
+    
+    <!-- Navbar 11: Floating -->
+    <div class="navbar-showcase nav-floating-wrapper">
+        <span class="navbar-label">Floating</span>
+        <nav class="demo-nav nav-floating">
+            <a href="#" class="demo-logo">Brand<span class="accent">.</span></a>
+            <ul class="demo-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <a href="#" class="demo-cta">Get Started</a>
+        </nav>
+    </div>
+    
+    <!-- Navbar 12: Stacked -->
+    <div class="navbar-showcase">
+        <span class="navbar-label">Stacked</span>
+        <nav class="demo-nav nav-stacked">
+            <div class="nav-stacked-top">
+                <a href="#" class="demo-logo">Brand<span class="accent">.</span></a>
+                <a href="#" class="demo-cta">Get Started</a>
+            </div>
+            <div class="nav-stacked-bottom">
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Services</a>
+                <a href="#">Work</a>
+                <a href="#">Blog</a>
+                <a href="#">Contact</a>
+            </div>
+        </nav>
+    </div>
+    
+    <script>
+        // Animate showcases on scroll
+        const showcases = document.querySelectorAll('.navbar-showcase');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    gsap.from(entry.target, {
+                        y: 60,
+                        opacity: 0,
+                        duration: 0.8,
+                        ease: "power3.out"
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+        
+        showcases.forEach(showcase => observer.observe(showcase));
+        
+        // Hamburger menu toggle
+        const hamburger1 = document.getElementById('hamburger1');
+        const sidebar1 = document.getElementById('sidebar1');
+        
+        hamburger1.addEventListener('click', () => {
+            hamburger1.classList.toggle('active');
+            sidebar1.classList.toggle('active');
+        });
+        
+        // Floating nav hover effect
+        const floatingNav = document.querySelector('.nav-floating');
+        if (floatingNav) {
+            floatingNav.addEventListener('mouseenter', () => {
+                gsap.to(floatingNav, {
+                    y: -5,
+                    boxShadow: '0 25px 50px rgba(0, 0, 0, 0.4)',
+                    duration: 0.3,
+                    ease: "power2.out"
+                });
+            });
+            floatingNav.addEventListener('mouseleave', () => {
+                gsap.to(floatingNav, {
+                    y: 0,
+                    boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)',
+                    duration: 0.3,
+                    ease: "power2.out"
+                });
+            });
+        }
+        
+        // CTA button hover effects
+        document.querySelectorAll('.demo-cta').forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                gsap.to(btn, {
+                    scale: 1.05,
+                    duration: 0.2,
+                    ease: "power2.out"
+                });
+            });
+            btn.addEventListener('mouseleave', () => {
+                gsap.to(btn, {
+                    scale: 1,
+                    duration: 0.2,
+                    ease: "power2.out"
+                });
+            });
+        });
+    </script>
+</body>
+</html>
